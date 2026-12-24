@@ -1,4 +1,10 @@
-# 來源與第三方權利聲明 · v1.6.0
+# Safe Diva Mod Manager · Credits
+
+<a id="zh-tw"></a>
+
+[繁體中文](#zh-tw) · [English](#en) · [日本語](#ja)
+
+## 來源與第三方權利聲明 · v1.6.0
 
 管理器程式依 GNU GPL v3 發布。原作者及所有貢獻者保有各自權利。2026-12-24 至 25 由 rray1003 維護的修改涉及下載與前置模組、隔離解壓、安全掃描、封鎖、驗證、存檔、相容性提示、測試、圖像及安裝程式。此分支自行負責變更。上游歷史文件中舊版本號和通用範本僅供追溯，下列清單對應本次發行。
 
@@ -6,7 +12,7 @@
 - 直接來源 [enomoto-r02/DivaModManager-by-Enomoto](https://github.com/enomoto-r02/DivaModManager-by-Enomoto/tree/0d3e5f78b56f5a85c360dd696b6b1c5e76271bd1) 1.3.1.35，包含 WPF 介面、管理邏輯、資料夾結構與 BASE 路徑索引。索引僅記錄檔名與路徑。
 - [本分支](https://github.com/rray1003/Safe-Diva-Mod-Manager) 的 make_assets.py 產生公開版全部 PNG、GIF 及 ICO，保留部分舊檔名供程式引用。隨附 Anek Latin 字型未修改。
 
-## 元件清單
+### 元件清單
 
 | 來源及作者 | 用途 | 授權 |
 |---|---|---|
@@ -25,6 +31,76 @@
 | [Inno Setup 6.7.3](https://jrsoftware.org/isinfo.php) · Jordan Russell、Martijn Laan | 安裝及解除安裝 | [Inno Setup License](notices/Inno-Setup.txt) |
 | [ChineseTraditional.isl](https://github.com/jrsoftware/issrc/blob/main/Files/Languages/ChineseTraditional.isl) · GoneTone、Anbang LI、Enfong Tsao、Samuel Lee | 安裝介面翻譯 | 保留檔頭署名及 Inno Setup 條款 |
 
-## 連線與相容性
+### 連線與相容性
 
 [GameBanana](https://gamebanana.com/) 與 [DivaModArchive](https://divamodarchive.com/) 提供線上模組資訊及下載。[DivaModLoader](https://github.com/blueskythlikesclouds/DivaModLoader) 另行取得。這些服務的內容、作者上傳的檔案及 SEGA、Crypton Future Media 等權利人的遊戲和角色資產均不由本專案授權。Windows Hello、Microsoft Defender 由使用者的作業系統提供。存檔路徑參考 [SteamDB](https://steamdb.info/app/1761390/ufs/) 與 [GameBanana 社群指南](https://gamebanana.com/tuts/15701)。
+
+<a id="en"></a>
+
+[繁體中文](#zh-tw) · [English](#en) · [日本語](#ja)
+
+## Credits and third-party notices · v1.6.0
+
+The manager is distributed under GNU GPL v3. The original authors and contributors retain their rights. On 24–25 December 2026, rray1003's fork changed downloads, dependency handling, isolated extraction, scanning, blocking, authentication, save protection, compatibility warnings, tests, graphics and setup. This fork is responsible for those changes. Historical upstream version numbers and templates are retained for reference. The table covers this release.
+
+- Original work by [TekkaGB and contributors](https://github.com/TekkaGB/DivaModManager), Diva Mod Manager v1.3.1.
+- Direct base [Enomoto 1.3.1.35](https://github.com/enomoto-r02/DivaModManager-by-Enomoto/tree/0d3e5f78b56f5a85c360dd696b6b1c5e76271bd1) includes the WPF interface, management logic, folder structure and BASE index of filenames and paths only.
+- [This fork](https://github.com/rray1003/Safe-Diva-Mod-Manager) generates all public PNG, GIF and ICO assets with `make_assets.py`. Some filenames are retained for compatibility. Anek Latin fonts are unmodified.
+
+### Components
+
+| Source and authors | Purpose | License |
+|---|---|---|
+| [7-Zip 26.01](https://www.7-zip.org/) © 1999–2026 Igor Pavlov | Unmodified external archive tools 7z.exe and 7z.dll. [Corresponding source](https://github.com/ip7z/7zip/releases/download/26.01/7z2601-src.tar.xz) | [GNU LGPL, BSD, unRAR restrictions and other terms](notices/7-Zip.txt) · [Full LGPL](notices/DOC/copying.txt) |
+| [Ben.Demystifier 0.4.1](https://www.nuget.org/packages/Ben.Demystifier/0.4.1) · Ben Adams | Exception details | [Apache 2.0](notices/Ben.txt) |
+| [FontAwesome5 2.1.11](https://www.nuget.org/packages/FontAwesome5/2.1.11) · MartinTopfstedt, © 2021 Codinion | WPF icons | [MIT](notices/FontAwesome5.txt) |
+| [Font Awesome Free](https://fontawesome.com/license/free) · Fonticons, Inc. | Icons and fonts | [CC BY 4.0, SIL OFL 1.1, MIT](notices/Font-Awesome-Free.txt) |
+| [Anek Latin](https://github.com/EkType/Anek) · © 2021 The Anek Project Authors | UI font and text in graphics | [SIL OFL 1.1](notices/Anek.txt) |
+| [gong-wpf-dragdrop 4.0.0](https://www.nuget.org/packages/gong-wpf-dragdrop/4.0.0) · Jan Karger, Steven Kirk and contributors | Drag and drop | [BSD 3-Clause](notices/gong.txt) |
+| [Octokit 14.0.0](https://www.nuget.org/packages/Octokit/14.0.0) · GitHub, Inc. | GitHub data | [MIT](notices/Octokit.txt) |
+| [SharpCompress 0.50.12](https://www.nuget.org/packages/SharpCompress/0.50.12) · © 2025 Adam Hathcock | Archive manifest checks | [MIT](notices/SharpCompress.txt) |
+| [Tomlyn 0.19.0](https://www.nuget.org/packages/Tomlyn/0.19.0) · Alexandre Mutel | TOML settings | [BSD 2-Clause](notices/Tomlyn.txt) |
+| [WpfAnimatedGif 2.0.2](https://www.nuget.org/packages/WpfAnimatedGif/2.0.2) · Thomas Levesque | GIF display | [Apache 2.0](notices/WpfAnimatedGif.txt) |
+| [.NET / Windows Desktop 10.0.16](https://github.com/dotnet/dotnet/tree/70751fcf866e05a69b085a8d9e233b5da81aef80) · Microsoft and contributors | Bundled runtime | MIT and third-party terms in the installed Licenses folder (dotnet.txt, dotnet-notices.txt, windowsdesktop.txt) |
+| [Windows SDK .NET 10.0.22621.57](https://www.nuget.org/packages/Microsoft.Windows.SDK.NET.Ref/10.0.22621.57) · Microsoft | Windows API and WinRT support | [Windows SDK terms](https://aka.ms/WinSDKLicenseURL) · [CsWinRT MIT](notices/CsWinRT.txt) |
+| [Inno Setup 6.7.3](https://jrsoftware.org/isinfo.php) · Jordan Russell, Martijn Laan | Installation and uninstallation | [Inno Setup License](notices/Inno-Setup.txt) |
+| [ChineseTraditional.isl](https://github.com/jrsoftware/issrc/blob/main/Files/Languages/ChineseTraditional.isl) · GoneTone, Anbang LI, Enfong Tsao, Samuel Lee | Installer translation | Retain header credits and Inno Setup terms |
+
+### Online services and compatibility
+
+[GameBanana](https://gamebanana.com/) and [DivaModArchive](https://divamodarchive.com/) provide mod information and downloads. [DivaModLoader](https://github.com/blueskythlikesclouds/DivaModLoader) is obtained separately. This project grants no rights to service content, uploaded files, or game and character assets owned by SEGA, Crypton Future Media or others. Windows provides Windows Hello and Microsoft Defender. Save locations reference [SteamDB](https://steamdb.info/app/1761390/ufs/) and the [GameBanana community guide](https://gamebanana.com/tuts/15701).
+
+<a id="ja"></a>
+
+[繁體中文](#zh-tw) · [English](#en) · [日本語](#ja)
+
+## クレジットと第三者の権利表示 · v1.6.0
+
+管理ツールは GNU GPL 第 3 版に基づいて配布します。原作者と各コントリビューターはそれぞれの権利を保持します。2026 年 12 月 24～25 日に rray1003 が管理する本フォークで、ダウンロード、前提 MOD、隔離領域への展開、スキャン、ブロック、認証、セーブ保護、互換性の警告、テスト、画像、インストーラーを変更しました。変更に関する責任は本フォークが負います。上流の旧バージョン表記と汎用テンプレートは履歴の参照用に残しています。今回の配布内容は下表のとおりです。
+
+- 原作は [TekkaGB とコントリビューター](https://github.com/TekkaGB/DivaModManager) による Diva Mod Manager v1.3.1 です。
+- 直接のベースは [Enomoto 版 1.3.1.35](https://github.com/enomoto-r02/DivaModManager-by-Enomoto/tree/0d3e5f78b56f5a85c360dd696b6b1c5e76271bd1) です。WPF 画面、管理処理、フォルダー構成、BASE の索引を引き継いでいます。索引にはファイル名とパスだけが含まれます。
+- [本フォーク](https://github.com/rray1003/Safe-Diva-Mod-Manager) の公開版の PNG、GIF、ICO はすべて `make_assets.py` で生成しています。参照の互換性のため一部の旧ファイル名を保持しています。同梱の Anek Latin フォントは変更していません。
+
+### 構成要素
+
+| 配布元・作者 | 用途 | ライセンス |
+|---|---|---|
+| [7-Zip 26.01](https://www.7-zip.org/) © 1999–2026 Igor Pavlov | 外部の 7z.exe と 7z.dll を変更せずに使用してアーカイブを処理。[対応するソースコード](https://github.com/ip7z/7zip/releases/download/26.01/7z2601-src.tar.xz) | [GNU LGPL、BSD、unRAR の制限など](notices/7-Zip.txt) · [LGPL 全文](notices/DOC/copying.txt) |
+| [Ben.Demystifier 0.4.1](https://www.nuget.org/packages/Ben.Demystifier/0.4.1) · Ben Adams | 例外情報 | [Apache 2.0](notices/Ben.txt) |
+| [FontAwesome5 2.1.11](https://www.nuget.org/packages/FontAwesome5/2.1.11) · MartinTopfstedt、© 2021 Codinion | WPF アイコン | [MIT](notices/FontAwesome5.txt) |
+| [Font Awesome Free](https://fontawesome.com/license/free) · Fonticons, Inc. | アイコンとフォント | [CC BY 4.0、SIL OFL 1.1、MIT](notices/Font-Awesome-Free.txt) |
+| [Anek Latin](https://github.com/EkType/Anek) · © 2021 The Anek Project Authors | 画面および画像内の文字 | [SIL OFL 1.1](notices/Anek.txt) |
+| [gong-wpf-dragdrop 4.0.0](https://www.nuget.org/packages/gong-wpf-dragdrop/4.0.0) · Jan Karger、Steven Kirk とコントリビューター | ドラッグ＆ドロップ | [BSD 3-Clause](notices/gong.txt) |
+| [Octokit 14.0.0](https://www.nuget.org/packages/Octokit/14.0.0) · GitHub, Inc. | GitHub の情報取得 | [MIT](notices/Octokit.txt) |
+| [SharpCompress 0.50.12](https://www.nuget.org/packages/SharpCompress/0.50.12) · © 2025 Adam Hathcock | アーカイブ内の一覧検査 | [MIT](notices/SharpCompress.txt) |
+| [Tomlyn 0.19.0](https://www.nuget.org/packages/Tomlyn/0.19.0) · Alexandre Mutel | TOML 設定 | [BSD 2-Clause](notices/Tomlyn.txt) |
+| [WpfAnimatedGif 2.0.2](https://www.nuget.org/packages/WpfAnimatedGif/2.0.2) · Thomas Levesque | GIF 表示 | [Apache 2.0](notices/WpfAnimatedGif.txt) |
+| [.NET / Windows Desktop 10.0.16](https://github.com/dotnet/dotnet/tree/70751fcf866e05a69b085a8d9e233b5da81aef80) · Microsoft とコントリビューター | 同梱ランタイム | MIT および第三者の条項。インストール先の Licenses 内の dotnet.txt、dotnet-notices.txt、windowsdesktop.txt を参照 |
+| [Windows SDK .NET 10.0.22621.57](https://www.nuget.org/packages/Microsoft.Windows.SDK.NET.Ref/10.0.22621.57) · Microsoft | Windows API と WinRT のサポート | [Windows SDK の条項](https://aka.ms/WinSDKLicenseURL) · [CsWinRT MIT](notices/CsWinRT.txt) |
+| [Inno Setup 6.7.3](https://jrsoftware.org/isinfo.php) · Jordan Russell、Martijn Laan | インストールとアンインストール | [Inno Setup License](notices/Inno-Setup.txt) |
+| [ChineseTraditional.isl](https://github.com/jrsoftware/issrc/blob/main/Files/Languages/ChineseTraditional.isl) · GoneTone、Anbang LI、Enfong Tsao、Samuel Lee | インストーラーの翻訳 | ファイル冒頭のクレジットと Inno Setup の条件を保持 |
+
+### オンラインサービスと互換性
+
+[GameBanana](https://gamebanana.com/) と [DivaModArchive](https://divamodarchive.com/) は MOD 情報とダウンロードを提供します。[DivaModLoader](https://github.com/blueskythlikesclouds/DivaModLoader) は別途取得します。本プロジェクトのライセンスは、各サービスのコンテンツ、投稿ファイル、SEGA やクリプトン・フューチャー・メディアなどが権利を持つゲームやキャラクターの素材には及びません。Windows Hello と Microsoft Defender は OS が提供します。セーブ先は [SteamDB](https://steamdb.info/app/1761390/ufs/) と [GameBanana のコミュニティガイド](https://gamebanana.com/tuts/15701) を参考にしています。
