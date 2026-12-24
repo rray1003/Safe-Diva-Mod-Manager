@@ -14,8 +14,21 @@ Copy-Item "$packages/microsoft.netcore.app.runtime.win-x64/$version/THIRD-PARTY-
 Copy-Item "$packages/microsoft.windowsdesktop.app.runtime.win-x64/$version/LICENSE" dist/Licenses/windowsdesktop.txt
 Copy-Item notices dist/Licenses -Recurse -Force
 Copy-Item THIRD_PARTY.md dist/Licenses -Force
-tar.exe -acf SafeDivaModManager-source.zip --exclude="dmm/.git" --exclude="dmm/DivaModManager/obj" --exclude="dmm/DivaModManager/bin" --exclude="dmm/DivaModManager/Assets/MoDefenser.ico" dmm SafeDivaModManager.iss ChineseTraditional.isl Build.ps1 Sign.ps1 BUILD.md Readme-TW.txt README.md LICENSE THIRD_PARTY.md notices make_assets.py
-if($LASTEXITCODE){throw 'source archive failed'}
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+$root = $PSScriptRoot.TrimEnd('\') + '\'
+$zip = Join-Path $root 'SafeDivaModManager-source.zip'
+if(Test-Path -LiteralPath $zip){Remove-Item -LiteralPath $zip}
+$archive = [IO.Compression.ZipFile]::Open($zip,[IO.Compression.ZipArchiveMode]::Create,[Text.Encoding]::UTF8)
+try {
+    $inputs = 'dmm','notices','SafeDivaModManager.iss','ChineseTraditional.isl','Build.ps1','Sign.ps1','BUILD.md','Readme-TW.txt','README.md','LICENSE','THIRD_PARTY.md','make_assets.py','.gitignore'
+    foreach($inputPath in $inputs){
+        foreach($file in Get-ChildItem -LiteralPath $inputPath -File -Recurse -Force){
+            $entry = $file.FullName.Substring($root.Length).Replace('\','/')
+            if($entry -match '(^|/)(\.git|\.vs|obj|bin)/|\.(pfx|pem|key|cer|p12|user)$'){continue}
+            [void][IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive,$file.FullName,$entry)
+        }
+    }
+} finally { $archive.Dispose() }
 if($env:SDMM_SIGNING_CERT){
     & .\Sign.ps1 -File (Resolve-Path dist\DivaModManager.dll)
     & .\Sign.ps1 -File (Resolve-Path dist\DivaModManager.exe)
