@@ -1,0 +1,13 @@
+/dist/
+/qa/
+/dmm/**/bin/
+/dmm/**/obj/
+*.zip
+*.pfx
+*.pem
+*.key
+*.p12
+*.cer
+*.log
+.env
+signing-id.txt
