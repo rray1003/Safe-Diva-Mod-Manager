@@ -17,7 +17,7 @@ namespace DivaModManager;
 internal static class LocalTranslation
 {
     internal const string FileName="Qwen3-1.7B-Q8_0.gguf";
-    const string Digest="061B54DAADE076B5D3362DAC252678D17DA8C68F07560BE70818CACE6590CB1A";
+    internal const string Digest="061B54DAADE076B5D3362DAC252678D17DA8C68F07560BE70818CACE6590CB1A";
     static readonly SemaphoreSlim Gate=new(1);
     static LLamaWeights weights;
     static ModelParams settings;
@@ -35,7 +35,8 @@ internal static class LocalTranslation
     static void Load()
     {
         if(weights!=null)return;
-        string file=Path.Combine(AppContext.BaseDirectory,FileName);
+        string file=TranslationAssets.ModelPath;
+        LLama.Native.NativeLibraryConfig.All.WithSearchDirectory(TranslationAssets.EnginePath);
         using var stream=File.OpenRead(file);
         if(Convert.ToHexString(SHA256.HashData(stream))!=Digest)throw new InvalidDataException("GGUF SHA-256");
         settings=new ModelParams(file){GpuLayerCount=99,ContextSize=2048,Threads=Math.Min(3,Math.Max(1,Environment.ProcessorCount/2)),BatchThreads=Math.Min(3,Environment.ProcessorCount)};

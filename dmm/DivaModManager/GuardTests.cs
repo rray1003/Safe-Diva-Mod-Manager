@@ -16,6 +16,11 @@ using DivaModManager.Common.Config;
 namespace DivaModManager;
 internal static class GuardTests
 {
+    sealed class ModelStub : System.Net.Http.HttpMessageHandler
+    {
+        protected override Task<System.Net.Http.HttpResponseMessage> SendAsync(System.Net.Http.HttpRequestMessage request,System.Threading.CancellationToken token)
+            =>Task.FromResult(new System.Net.Http.HttpResponseMessage{Content=new System.Net.Http.ByteArrayContent(new byte[]{1,2,3})});
+    }
     static string dir=AppContext.BaseDirectory;
     static string log=Path.Combine(dir,"qa.txt");
     static int count;
@@ -450,6 +455,21 @@ internal static class GuardTests
             Is(release.Version==new Version(1,8,0),"New release found");
             Is(ManagerUpdate.Parse(data,release.Version)==null && ManagerUpdate.Parse(data,new Version(2,0,0))==null,"No reinstall or downgrade");
             Is(!ManagerUpdate.Verify(release,Convert.FromHexString(release.Digest),new byte[384]),"Forged update signature rejected");
+            using(var mock=new System.Net.Http.HttpClient(new ModelStub())){
+                string modelSample=Path.Combine(dir,"test-model.bin");
+                string goodDigest=Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(new byte[]{1,2,3}));
+                Task FetchSample(long size,string expected,System.Threading.CancellationToken ct=default)=>TranslationAssets.Fetch(mock,"https://example.invalid/model",modelSample,size,expected,_=>{},ct);
+                await FetchSample(3,goodDigest);
+                Is(File.ReadAllBytes(modelSample).SequenceEqual(new byte[]{1,2,3}),"Verified optional file installed");
+                File.WriteAllText(modelSample,"keep");
+                foreach(var invalid in new[]{(3,new string('0',64)),(4,goodDigest),(2,goodDigest)}){
+                    try{await FetchSample(invalid.Item1,invalid.Item2);throw new Exception("Bad model accepted");}catch(InvalidDataException){}
+                    Is(File.ReadAllText(modelSample)=="keep","Wrong digest or size preserves existing model");
+                }
+                try{await FetchSample(3,goodDigest,new System.Threading.CancellationToken(true));throw new Exception("Cancellation ignored");}catch(OperationCanceledException){}
+                Is(File.ReadAllText(modelSample)=="keep"&&!Directory.EnumerateFiles(dir,"test-model.bin.*.part").Any(),"Cancellation leaves no partial download");
+            }
+
             Is(Locale.T("Download")=="下載"&&Locale.T("Warning")=="警告","Chinese catalog loads");
             Is((await LocalTranslation.Translate("Install DivaModLoader before installing this mod.","TW",default))=="請先安裝 DivaModLoader，再安裝此模組。","Prerequisite order preserved");
             Is((await LocalTranslation.Translate("Delete this folder after launching.","TW",default)).Contains("Original"),"Unverified destructive instruction left unchanged");
@@ -461,7 +481,9 @@ internal static class GuardTests
                 Is(fake.Title.Contains(Locale.Pick("安裝已暫停","Installation paused","導入を一時停止しました")),"Guard dialog "+code);
                 var options=new Grid();
                 Locale.Options(options);
-                Is(options.Children.Count==2,"Options "+code);
+                Is(options.Children.OfType<WrapPanel>().Any() && options.Children.OfType<TextBlock>().Any(),"Options "+code);
+                var preference=options.Children.OfType<CheckBox>().Single();
+                Is(preference.IsChecked==ManagerUpdate.Automatic && Grid.GetRow(preference)==1 && !string.IsNullOrWhiteSpace(preference.Content as string),"Automatic update option "+code);
                 var document=new System.Windows.Documents.FlowDocument(new System.Windows.Documents.Paragraph(new System.Windows.Documents.Run("test")));
                 Locale.Add(document,"Some description");
                 Is(document.Blocks.Count==2,"Translation control "+code);

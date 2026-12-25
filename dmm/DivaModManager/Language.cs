@@ -63,7 +63,12 @@ internal static class Locale
         var label=new TextBlock{Text="語言 / Language / 言語",VerticalAlignment=VerticalAlignment.Center,Foreground=Brushes.White,FontSize=16};
         var combo=new ComboBox{Width=155,Height=32,Margin=new Thickness(16,0,20,0),Style=null,ItemsSource=new[]{"繁體中文","English","日本語"},SelectedIndex=Code=="TW"?0:Code=="EN"?1:2};
         var auto=new CheckBox{Style=null,Content=Pick("自動翻譯模組說明（離線）","Auto-translate mod details offline","MOD 説明の自動翻訳（オフライン）"),Foreground=Brushes.White,IsChecked=Auto,VerticalAlignment=VerticalAlignment.Center,FontSize=16};
-        row.Children.Add(label);row.Children.Add(combo);row.Children.Add(auto);
+        var updates=new CheckBox{Style=null,Content=Pick("自動更新並重啟","Auto-update and restart","自動更新と再起動"),Foreground=Brushes.White,IsChecked=ManagerUpdate.Automatic,Margin=new Thickness(12,0,0,0),VerticalAlignment=VerticalAlignment.Center,FontSize=16};
+        updates.Click+=(_,_)=>{
+            try{ManagerUpdate.Automatic=updates.IsChecked==true;}
+            catch(Exception e){updates.IsChecked=ManagerUpdate.Automatic;MessageBox.Show(e.Message);}
+        };
+        row.Children.Add(label);row.Children.Add(combo);row.Children.Add(auto);Grid.SetRow(updates,1);Grid.SetColumn(updates,2);Grid.SetColumnSpan(updates,2);grid.Children.Add(updates);
         var note=new TextBlock{Foreground=Brushes.LightGray,TextWrapping=TextWrapping.Wrap,Margin=new Thickness(10,4,10,0),FontSize=15,Text=Pick("切換語言後請重新啟動。機器翻譯可能有誤，安裝與存檔操作請核對原文。","Restart to apply a language change. Check the original before installing or changing saves.","言語の変更は再起動後に反映されます。導入やセーブ操作の前には原文を確認してください。")};
         Grid.SetRow(note,3);Grid.SetColumnSpan(note,4);grid.Children.Add(note);
         void Save(){
@@ -95,13 +100,31 @@ internal static class Locale
         var start=Pick("顯示譯文 · 繁中","Show English translation","日本語訳を表示");
         button.Content=start;
         CancellationTokenSource pending=null;
-        bool requested=Auto;
+        bool requested=Auto && TranslationAssets.Available;
+        bool repair=false;
+        async Task<bool> Prepare(CancellationTokenSource job){
+            bool consent=repair||!TranslationAssets.Available;
+            if(consent && MessageBox.Show(Window.GetWindow(panel),Pick(
+                "下載離線翻譯模型和運算元件嗎？首次最多約 1.87 GB，來自 Hugging Face 與 NuGet。取消仍可閱讀原文。",
+                "Download offline translation files from Hugging Face and NuGet (up to 1.87 GB)? You can still read the original without them.",
+                "Hugging Face と NuGet から翻訳用ファイル（最大約 1.87 GB）を取得しますか？取得しなくても原文を読めます。"),
+                "Qwen3-1.7B",MessageBoxButton.YesNo,MessageBoxImage.Question,MessageBoxResult.No)!=MessageBoxResult.Yes)return false;
+            var progress=new Progress<string>(v=>{if(pending==job)button.Content=v+Pick(" · 按此取消"," · Cancel"," · キャンセル");});
+            try{await Task.Run(()=>TranslationAssets.Prepare(consent,progress,job.Token),job.Token);}
+            catch(InvalidDataException){repair=true;throw;}
+            repair=false;
+            return true;
+        }
         async void Run(){
             if(pending!=null||!requested)return;
-            var job=pending=new CancellationTokenSource(TimeSpan.FromMinutes(3));
+            var job=pending=new CancellationTokenSource(TimeSpan.FromHours(8));
             button.Content=Pick("離線翻譯中… 按此取消","Translating offline… Cancel","オフライン翻訳中… キャンセル");
             try{
                 await Task.Delay(450,job.Token);
+                if(!await Prepare(job)){button.Content=start;return;}
+                job.Token.ThrowIfCancellationRequested();
+                job.CancelAfter(TimeSpan.FromMinutes(3));
+                button.Content=Pick("離線翻譯中… 按此取消","Translating offline… Cancel","オフライン翻訳中… キャンセル");
                 string result=await Task.Run(()=>LocalTranslation.Translate(text,Code,job.Token),job.Token);
                 if(pending!=job)return;
                 job.Token.ThrowIfCancellationRequested();

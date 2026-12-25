@@ -1,4 +1,6 @@
 using System;
+using System.Diagnostics;
+using DivaModManager.Features.Extract;
 using System.IO;
 using System.Linq;
 using System.Net.Http;
@@ -51,6 +53,20 @@ internal sealed class ManagerUpdate
         layer.Children.Add(new Border{Background=new SolidColorBrush(Color.FromRgb(25,39,51)),CornerRadius=new CornerRadius(12),Padding=new Thickness(24,8,24,8),HorizontalAlignment=HorizontalAlignment.Center,VerticalAlignment=VerticalAlignment.Center,Child=layout});
         return layer;
     }
+    internal static ProcessStartInfo InstallerStart(string installer,int parent){
+        var start=new ProcessStartInfo(installer){UseShellExecute=false,WorkingDirectory=AppContext.BaseDirectory};
+        foreach(var arg in new[]{"/SILENT","/NORESTART","/SP-","/LANG="+(Code=="TW"?"chinesetraditional":Code=="JP"?"japanese":"english"),"/SDMMUPDATE="+parent,"/DIR="+Path.TrimEndingDirectorySeparator(AppContext.BaseDirectory)})
+            start.ArgumentList.Add(arg);
+        return start;
+    }
+    static string Disabled=>Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"SafeDivaModManager","updates-disabled");
+    internal static bool Automatic{
+        get=>!File.Exists(Disabled);
+        set{
+            if(value){if(File.Exists(Disabled))File.Delete(Disabled);}
+            else{Directory.CreateDirectory(Path.GetDirectoryName(Disabled));File.WriteAllText(Disabled,"1");}
+        }
+    }
     bool running;
     readonly Window owner;
     readonly Grid root;
@@ -73,18 +89,22 @@ internal sealed class ManagerUpdate
                 if(manual)MessageBox.Show(owner,Pick("目前已是最新版。","You are up to date.","最新版です。"),"Safe Diva Mod Manager");
                 return;
             }
-            if(token.IsCancellationRequested||!owner.IsEnabled)return;
+            if(token.IsCancellationRequested||!owner.IsEnabled||(!manual&&!Automatic))return;
             string title=$"Safe Diva Mod Manager {latest.Version} ({latest.Size/1e6:F0} MB)";
-            if(MessageBox.Show(owner,Pick("下載新版至桌面？驗證通過後請自行啟動安裝程式。","Download to the desktop? Launch setup manually after verification.","デスクトップへダウンロードしますか？検証後に手動でセットアップを開いてください。"),title,MessageBoxButton.YesNo,MessageBoxImage.Question,MessageBoxResult.No)!=MessageBoxResult.Yes)return;
+            if(manual && MessageBox.Show(owner,Pick("要立即更新並重新啟動管理器嗎？","Update and restart the manager now?","更新して管理ツールを再起動しますか？"),title,MessageBoxButton.YesNo,MessageBoxImage.Question,MessageBoxResult.No)!=MessageBoxResult.Yes)return;
             var label=new TextBlock{Text=title,Foreground=Brushes.White,HorizontalAlignment=HorizontalAlignment.Center,VerticalAlignment=VerticalAlignment.Top,Margin=new Thickness(0,16,0,0),FontSize=16};
             var progress=new ProgressBar{Height=14,VerticalAlignment=VerticalAlignment.Center,Foreground=Brushes.Turquoise};
             var cancel=new Button{Content=Pick("取消下載","Cancel download","ダウンロードを中止"),Style=null,HorizontalAlignment=HorizontalAlignment.Center,VerticalAlignment=VerticalAlignment.Bottom,Padding=new Thickness(18,6,18,6),Margin=new Thickness(0,0,0,8)};
             cancel.Click+=(_,_)=>stop.Cancel();
             layer=Overlay(progress,label,cancel);
             root.Children.Add(layer);cancel.Focus();
-            var folder=Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
-            if(string.IsNullOrEmpty(folder))throw new DirectoryNotFoundException();
-            temp=Path.Combine(folder,Guid.NewGuid().ToString("N")+".partial");
+            string folder=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"SafeDivaModManager","Updates");
+            Directory.CreateDirectory(folder);
+            foreach(var old in Directory.EnumerateFiles(folder,"update-*.exe")){
+                if(Guid.TryParseExact(Path.GetFileNameWithoutExtension(old)[7..],"N",out _))
+                    try{File.Delete(old);}catch(IOException){}catch(UnauthorizedAccessException){}
+            }
+            temp=Path.Combine(folder,"update-"+Guid.NewGuid().ToString("N")+".partial");
             var signature=await client.GetByteArrayAsync(latest.Url(Setup+".sig"),token);
             if(!Verify(latest,Convert.FromHexString(latest.Digest),signature))throw new InvalidDataException();
             stop.CancelAfter(TimeSpan.FromHours(2));
@@ -109,16 +129,23 @@ internal sealed class ManagerUpdate
             if(received!=latest.Size)throw new InvalidDataException();
             label.Text=Pick("正在驗證 SHA-256 與發行簽章…","Verifying SHA-256 and signature…","SHA-256 と署名を検証中…");
             progress.Value=100;
-            using(var held=File.OpenRead(temp)){
-                byte[] actual=await SHA256.HashDataAsync(held,token);
-                if(!Verify(latest,actual,signature))throw new InvalidDataException();
+            string installer=Path.ChangeExtension(temp,"exe");
+            File.Move(temp,installer);
+            temp=installer;
+            using var held=File.OpenRead(installer);
+            byte[] actual=await SHA256.HashDataAsync(held,token);
+            if(!Verify(latest,actual,signature))throw new InvalidDataException();
+            label.Text=Pick("工作完成後將自動更新並重啟…","Updating and restarting when idle…","処理終了後に更新して再起動します…");
+            await Task.Delay(3000,token);
+            if(TranslationAssets.Busy || WorkManager.IsBusy || Extractor.MoveCount>0 || !owner.IsEnabled || App.IsAlreadyRunningOtherProcess(false)!=0){
+                MessageBox.Show(owner,Pick("目前有其他工作，已延後更新。請稍後再試。","Busy. Update deferred. Try again later.","処理中のため更新を延期しました。後で再試行してください。"),title);
+                return;
             }
             token.ThrowIfCancellationRequested();
-            string name=$"Safe-Diva-Mod-Manager-{latest.Version}-{Guid.NewGuid().ToString("N")[..6]}-Setup.exe";
-            File.Move(temp,Path.Combine(folder,name));
-            temp=null;
             cancel.IsEnabled=false;
-            MessageBox.Show(owner,Pick("已驗證。請關閉管理器，再執行桌面上的安裝檔。","Verified. Close the manager and run setup on your desktop.","検証完了。管理ツールを閉じ、デスクトップのセットアップを開いてください。")+"\n"+name,title);
+            using var process=Process.Start(InstallerStart(installer,Environment.ProcessId)) ?? throw new IOException();
+            temp=null;
+            owner.Close();
         }catch(OperationCanceledException)when(stop.IsCancellationRequested){}
         catch(Exception){
             if((manual||layer!=null)&&!closed.IsCancellationRequested)MessageBox.Show(owner,Pick("更新失敗，請檢查網路、空間與版本簽章。已保留現有版本。","Update failed. Check connection, disk space and signature. Current version retained.","更新失敗。接続、空き容量、署名を確認してください。現行版を保持しました。"),"Safe Diva Mod Manager");
@@ -129,4 +156,3 @@ internal sealed class ManagerUpdate
         }
     }
 }
-

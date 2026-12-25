@@ -1,8 +1,8 @@
 ﻿[Setup]
 AppId=SafeDivaModManager.DMM.Guard
 AppName=Safe Diva Mod Manager
-AppVersion=1.7.0
-AppVerName=Safe Diva Mod Manager 1.7
+AppVersion=1.7.1
+AppVerName=Safe Diva Mod Manager 1.7.1
 AppPublisher=Safe Diva Mod Manager
 DefaultDirName={localappdata}\Programs\Safe Diva Mod Manager
 DefaultGroupName=Safe Diva Mod Manager
@@ -21,13 +21,13 @@ SignedUninstaller=yes
 #endif
 Compression=lzma2/fast
 SolidCompression=yes
-OutputDir=..\..\outputs\v1.7.0
+OutputDir=..\..\outputs\v1.7.1
 OutputBaseFilename=Safe-Diva-Mod-Manager-Setup
 ChangesAssociations=yes
 CloseApplications=no
 RestartApplications=no
 VersionInfoDescription=Safe Diva Mod Manager 安裝程式
-VersionInfoVersion=1.7.0.0
+VersionInfoVersion=1.7.1.0
 ShowLanguageDialog=yes
 [Languages]
 Name: "chinesetraditional"; MessagesFile: "ChineseTraditional.isl"; InfoBeforeFile: "Readme-TW.txt"
@@ -59,11 +59,10 @@ japanese.SDFailed=関連付けに失敗しました。管理画面からダウ�
 Name: "desktopicon"; Description: "{cm:SDDesktop}"
 Name: "oneclick"; Description: "{cm:SDLinks}"
 [Files]
-Source: "..\Qwen3-1.7B-Q8_0.gguf"; DestDir: "{app}"; Flags: ignoreversion nocompression
 Source: "Readme-EN.txt"; DestDir: "{app}"; Flags: ignoreversion
 Source: "Readme-JP.txt"; DestDir: "{app}"; Flags: ignoreversion
 Source: "README.md"; DestDir: "{app}"; Flags: ignoreversion
-Source: "dist\*"; Excludes: "DivaModManager.exe,*.pdb"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "dist\*"; Excludes: "DivaModManager.exe,*.pdb,*.gguf,*.nupkg,runtimes\win-x64\native\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs
 Source: "dist\DivaModManager.exe"; DestDir: "{app}"; DestName: "Safe Diva Mod Manager.exe"; Flags: ignoreversion
 Source: "Readme-TW.txt"; DestDir: "{app}"; Flags: ignoreversion
 Source: "SafeDivaModManager-source.zip"; DestDir: "{app}"; Flags: ignoreversion
@@ -74,6 +73,7 @@ Name: "{group}\{cm:SDDiag}"; Filename: "{app}\Safe Diva Mod Manager.exe"; Parame
 Name: "{group}\{cm:SDGuide}"; Filename: "{app}\README.md"
 Name: "{userdesktop}\Safe Diva Mod Manager"; Filename: "{app}\Safe Diva Mod Manager.exe"; WorkingDir: "{app}"; Tasks: desktopicon
 [Run]
+Filename: "{app}\Safe Diva Mod Manager.exe"; WorkingDir: "{app}"; Flags: nowait skipifnotsilent; Check: IsManagerUpdate
 Filename: "{app}\Safe Diva Mod Manager.exe"; Parameters: "--check"; Description: "{cm:SDCheck}"; Flags: postinstall skipifsilent waituntilterminated
 Filename: "{app}\Safe Diva Mod Manager.exe"; Description: "{cm:SDLaunch}"; WorkingDir: "{app}"; Flags: postinstall skipifsilent nowait unchecked
 [Code]
@@ -81,6 +81,28 @@ const
   ProtocolKey='Software\Classes\DivaModManager';
   CommandKey='Software\Classes\DivaModManager\shell\open\command';
   SavedKey='Software\Safe Diva Mod Manager\Backup';
+function IsManagerUpdate: Boolean;
+begin
+  Result := WizardSilent and (StrToIntDef(ExpandConstant('{param:SDMMUPDATE|0}'),0)>0);
+end;
+function OpenProcess(Access: LongWord; Inherit: Integer; Pid: LongWord): THandle;
+  external 'OpenProcess@kernel32.dll stdcall';
+function WaitForSingleObject(Handle: THandle; Timeout: LongWord): LongWord;
+  external 'WaitForSingleObject@kernel32.dll stdcall';
+function CloseHandle(Handle: THandle): Integer;
+  external 'CloseHandle@kernel32.dll stdcall';
+function InitializeSetup: Boolean;
+var Parent: THandle;
+begin
+  Result := True;
+  if IsManagerUpdate then begin
+    Parent := OpenProcess($00100000,0,StrToInt(ExpandConstant('{param:SDMMUPDATE}')));
+    if Parent<>0 then begin
+      Result := WaitForSingleObject(Parent,60000)=0;
+      CloseHandle(Parent);
+    end else Result := DLLGetLastError=87;
+  end;
+end;
 function Handler: string;
 begin
   Result := ExpandConstant('"{app}\Safe Diva Mod Manager.exe" -download "%1"');
@@ -119,7 +141,7 @@ end;
 procedure CurStepChanged(CurStep: TSetupStep);
 var Current: string;
 begin
-  if CurStep=ssPostInstall then begin
+  if (CurStep=ssPostInstall) and not IsManagerUpdate then begin
     if not FileExists(ExpandConstant('{localappdata}\SafeDivaModManager\language.txt')) then begin
       ForceDirectories(ExpandConstant('{localappdata}\SafeDivaModManager'));
       if ActiveLanguage='japanese' then
@@ -147,4 +169,3 @@ procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 begin
   if CurUninstallStep=usUninstall then Restore;
 end;
-

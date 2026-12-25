@@ -1,8 +1,6 @@
 param([string]$ISCC="ISCC.exe",[string]$dotnet="dotnet.exe",[switch]$PackageOnly)
 $ErrorActionPreference='Stop'
 Set-Location -LiteralPath $PSScriptRoot
-$model=Join-Path $PSScriptRoot '..\Qwen3-1.7B-Q8_0.gguf'
-if((Get-FileHash -LiteralPath $model).Hash -ne '061B54DAADE076B5D3362DAC252678D17DA8C68F07560BE70818CACE6590CB1A'){throw 'Model integrity failure'}
 if(!$PackageOnly){
     & $dotnet publish dmm/DivaModManager -c Release -r win-x64 --self-contained true -o dist
     if($LASTEXITCODE){throw 'publish failed'}
@@ -44,12 +42,12 @@ if($LASTEXITCODE){throw 'package failed'}
 
 
 if($env:SDMM_SIGNING_CERT){
-    $setup=(Resolve-Path ..\..\outputs\v1.7.0\Safe-Diva-Mod-Manager-Setup.exe).Path
+    $setup=(Resolve-Path ..\..\outputs\v1.7.1\Safe-Diva-Mod-Manager-Setup.exe).Path
     $hash=(Get-FileHash $setup).Hash
     $cert=Get-Item -LiteralPath "Cert:\CurrentUser\My\$env:SDMM_SIGNING_CERT"
     $rsa=[System.Security.Cryptography.X509Certificates.RSACertificateExtensions]::GetRSAPrivateKey($cert)
     try{
-        $payload=[Text.Encoding]::ASCII.GetBytes("SDMM|1.7.0|$hash")
+        $payload=[Text.Encoding]::ASCII.GetBytes("SDMM|1.7.1|$hash")
         $sig=$rsa.SignData($payload,[Security.Cryptography.HashAlgorithmName]::SHA256,[Security.Cryptography.RSASignaturePadding]::Pkcs1)
         [IO.File]::WriteAllBytes("$setup.sig",$sig)
     } finally {$rsa.Dispose()}

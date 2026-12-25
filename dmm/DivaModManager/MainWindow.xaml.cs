@@ -334,7 +334,7 @@ namespace DivaModManager
             CheckTemporaryDirectorySize();
 
             Global.IsMainWindowLoaded = true;
-            if(!Global.IsWine && Global.ConfigToml.DivaModManagerUpdateCheck) _=managerUpdate.Check(false);
+            if(!Global.IsWine && ManagerUpdate.Automatic && Global.ConfigToml.DivaModManagerUpdateCheck) _=managerUpdate.Check(false);
 
             if (Global.ConfigJson.IsNew)
                 await ConfigJson.UpdateConfigAsync();

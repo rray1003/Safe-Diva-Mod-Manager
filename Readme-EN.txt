@@ -1,6 +1,6 @@
-﻿Safe Diva Mod Manager 1.7.0
+﻿Safe Diva Mod Manager 1.7.1
 
-Windows 11 22H2+ x64 with Microsoft Defender. Allow 5 GB of free disk space. Setup includes the offline Qwen3-1.7B model (1.83 GB). Switch languages in Options and restart. Machine translations may be incorrect. Check installation order and save instructions against the original. Checks include conflicting DLL builds, song audio IDs and declared serious conflicts. No guarantee of compatibility. Startup checks this fork’s GitHub releases. Approved updates are verified and saved to your desktop for manual installation.
+Windows 11 22H2+ x64 with Microsoft Defender. Click Translate and approve the optional Qwen3-1.7B and engine download (about 1.87 GB) for offline translation. Switch languages in Options and restart. Machine translations may be incorrect. Check installation order and save instructions against the original. Checks include conflicting DLL builds, song audio IDs and declared serious conflicts. No guarantee of compatibility. Startup checks this fork’s GitHub releases. Updates download automatically, verify signatures, install when idle and restart the manager. Disable in Options.
 
 [Download for Windows x64 and get the source](https://github.com/rray1003/Safe-Diva-Mod-Manager/releases) · [Credits and licenses](THIRD_PARTY.md#en) · [Build and test](BUILD.md)
 
@@ -59,4 +59,3 @@ This fork has no official affiliation with or endorsement from SEGA, Crypton Fut
 The manager and modifications are distributed under [GNU GPL v3](LICENSE) without warranty. Preserve credits, licenses and modification dates when redistributing and provide corresponding source as required by the GPL. See the release tag and installed `SafeDivaModManager-source.zip` for source and build scripts. Third-party terms remain in effect. See `Licenses/THIRD_PARTY.md` and `Licenses/notices` in the installation folder or the [English component list](THIRD_PARTY.md#en) for SharpCompress, 7-Zip, Inno Setup and other components.
 
 Use this tool for mods you have permission to use and for your personal saves. No game, character art, music, DLC, player saves or third-party mods are bundled. Names and trademarks belong to their owners and identify compatibility and sources. Follow each author's and platform's terms for downloads and redistribution.
-
