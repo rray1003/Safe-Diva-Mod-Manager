@@ -145,9 +145,26 @@ namespace DivaModManager
             InitializeComponent();
             Locale.Options(OptionGrid);
             managerUpdate=new ManagerUpdate(this,(Grid)Content);
-            var updateButton=new Button{Style=null,Content=Locale.Pick("檢查防護版更新","Check Safe Diva updates","保護版の更新を確認"),FontSize=16,Margin=new Thickness(10,6,10,6)};
+            var updateArrow=ManagerUpdate.RedUpArrow(14,new Thickness(0,0,6,0));
+            var updateLabel=new TextBlock{Text=Locale.Pick("檢查防護版更新","Check Safe Diva updates","保護版の更新を確認"),VerticalAlignment=VerticalAlignment.Center};
+            var updateContent=new StackPanel{Orientation=Orientation.Horizontal,VerticalAlignment=VerticalAlignment.Center,HorizontalAlignment=HorizontalAlignment.Center};
+            updateContent.Children.Add(updateArrow);
+            updateContent.Children.Add(updateLabel);
+            var updateButton=new Button{Style=null,Content=updateContent,FontSize=16,Margin=new Thickness(10,6,10,6)};
             Grid.SetColumn(updateButton,3);
             OptionGrid.Children.Add(updateButton);
+            managerUpdate.AvailableChanged+=release=>{
+                var hasUpdate=release!=null;
+                var vis=hasUpdate?Visibility.Visible:Visibility.Collapsed;
+                var tip=hasUpdate?Locale.Pick($"有新版本 {release.Version} 可供更新",$"Update {release.Version} available",$"新しいバージョン {release.Version} があります"):null;
+                OptionUpdateArrow.Visibility=vis;
+                OptionTab.ToolTip=tip;
+                updateArrow.Visibility=vis;
+                updateLabel.Text=hasUpdate
+                    ?Locale.Pick($"更新至 {release.Version}",$"Update to {release.Version}",$"{release.Version} に更新")
+                    :Locale.Pick("檢查防護版更新","Check Safe Diva updates","保護版の更新を確認");
+                updateButton.ToolTip=tip;
+            };
             updateButton.Click+=async (_,_)=>await managerUpdate.Check(true);
 
             string MeInfo = Logger.GetMeInfo(new StackFrame());
@@ -318,6 +335,7 @@ namespace DivaModManager
         /// <param name="sender"></param>
         /// <param name="e"></param>
         readonly ManagerUpdate managerUpdate;
+        internal ManagerUpdate UpdateManager => managerUpdate;
         private async void MainWindow_Loaded(object sender, RoutedEventArgs e)
         {
             string MeInfo = Logger.GetMeInfo(new StackFrame());
@@ -334,7 +352,7 @@ namespace DivaModManager
             CheckTemporaryDirectorySize();
 
             Global.IsMainWindowLoaded = true;
-            if(!Global.IsWine && ManagerUpdate.Automatic && Global.ConfigToml.DivaModManagerUpdateCheck) _=managerUpdate.Check(false);
+            if(!Global.IsWine) managerUpdate.Start();
 
             if (Global.ConfigJson.IsNew)
                 await ConfigJson.UpdateConfigAsync();

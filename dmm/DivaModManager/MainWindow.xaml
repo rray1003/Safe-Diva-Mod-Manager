@@ -1521,7 +1521,21 @@
             <TabItem Name="ModuleTab" Selector.Selected="ModuleTab_TabSelected" Selector.Unselected="ModuleTab_TabUnselected" FontSize="18" HorizontalAlignment="Center" Header="{sd:Word 56}" Height="30" VerticalAlignment="Bottom" Visibility="Visible">
                 <module:ModuleTab/>
             </TabItem>
-            <TabItem Name="OptionTab" Selector.Selected="OptionTab_TabSelected" FontSize="18" HorizontalAlignment="Center" Header="{sd:Word 57}">
+            <TabItem Name="OptionTab" Selector.Selected="OptionTab_TabSelected" FontSize="18" HorizontalAlignment="Center">
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="{sd:Word 57}" VerticalAlignment="Center"/>
+                        <Path x:Name="OptionUpdateArrow"
+                              Data="M 6,0 L 12,6 L 8.5,6 L 8.5,12 L 3.5,12 L 3.5,6 L 0,6 Z"
+                              Fill="#FF3B30"
+                              Width="12"
+                              Height="12"
+                              Stretch="Uniform"
+                              VerticalAlignment="Center"
+                              Margin="6,0,0,0"
+                              Visibility="Collapsed"/>
+                    </StackPanel>
+                </TabItem.Header>
                 <TabItem.Content>
                     <Grid Name="OptionGrid">
                         <Grid.RowDefinitions>

@@ -499,6 +499,7 @@ internal static class GuardTests
                 Is(Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(embedded))==assetDigest,"Original embedded "+assetPath);
             }
             var property=typeof(Locale).GetProperty("Code",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic);
+            Is(ManagerUpdate.CheckInterval>TimeSpan.Zero,"Periodic update interval configured");
             foreach(var code in new[]{"EN","JP","TW"}){
                 property.SetValue(null,code);
                 var fake=new GuardDialog("example.zip","test",true,true,null,true,true);
@@ -515,6 +516,18 @@ internal static class GuardTests
                 var previewSource=WpfAnimatedGif.ImageBehavior.GetAnimatedSource(view.Preview) as BitmapImage;
                 Is(previewSource?.UriSource?.OriginalString.EndsWith("/Assets/preview_enomoto.png")==true && previewSource.PixelWidth>0,"Default Enomoto preview "+code);
                 Is(view.LaunchButton.Content.ToString()==Locale.Pick("啟動","Launch","起動"),"Main window "+code);
+                bool? decision=null;
+                var prompt=ManagerUpdate.BuildPrompt(view,current,release,v=>decision=v);
+                var promptButtons=((StackPanel)((StackPanel)prompt.Content).Children[^1]).Children.OfType<Button>().ToList();
+                Is(promptButtons.Any(b=>(string)b.Content==Locale.Pick("更新","Update","更新"))
+                    && promptButtons.Any(b=>(string)b.Content==Locale.Pick("稍後","Later","後で")),"Update prompt buttons "+code);
+                promptButtons.Single(b=>(string)b.Content==Locale.Pick("稍後","Later","後で")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                Is(decision==false,"Update prompt later decision "+code);
+                Is(view.OptionUpdateArrow.Visibility==Visibility.Collapsed,"Option arrow initially hidden "+code);
+                view.UpdateManager.SetAvailable(release);
+                Is(view.OptionUpdateArrow.Visibility==Visibility.Visible && ((SolidColorBrush)view.OptionUpdateArrow.Fill).Color==ManagerUpdate.ArrowColor,"Option red up arrow visible "+code);
+                view.UpdateManager.SetAvailable(null);
+                Is(view.OptionUpdateArrow.Visibility==Visibility.Collapsed,"Option arrow clears "+code);
             }
             File.AppendAllText(log,"DONE\n");
         }
