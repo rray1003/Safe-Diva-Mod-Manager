@@ -63,7 +63,7 @@ internal static class Locale
         var label=new TextBlock{Text="語言 / Language / 言語",VerticalAlignment=VerticalAlignment.Center,Foreground=Brushes.White,FontSize=16};
         var combo=new ComboBox{Width=155,Height=32,Margin=new Thickness(16,0,20,0),Style=null,ItemsSource=new[]{"繁體中文","English","日本語"},SelectedIndex=Code=="TW"?0:Code=="EN"?1:2};
         var auto=new CheckBox{Style=null,Content=Pick("自動翻譯模組說明（離線）","Auto-translate mod details offline","MOD 説明の自動翻訳（オフライン）"),Foreground=Brushes.White,IsChecked=Auto,VerticalAlignment=VerticalAlignment.Center,FontSize=16};
-        var updates=new CheckBox{Style=null,Content=Pick("自動更新並重啟","Auto-update and restart","自動更新と再起動"),Foreground=Brushes.White,IsChecked=ManagerUpdate.Automatic,Margin=new Thickness(12,0,0,0),VerticalAlignment=VerticalAlignment.Center,FontSize=16};
+        var updates=new CheckBox{Style=null,Content=Pick("自動檢查並提示更新","Auto-check and prompt for updates","更新を自動確認して通知"),Foreground=Brushes.White,IsChecked=ManagerUpdate.Automatic,Margin=new Thickness(12,0,0,0),VerticalAlignment=VerticalAlignment.Center,FontSize=16};
         updates.Click+=(_,_)=>{
             try{ManagerUpdate.Automatic=updates.IsChecked==true;}
             catch(Exception e){updates.IsChecked=ManagerUpdate.Automatic;MessageBox.Show(e.Message);}
