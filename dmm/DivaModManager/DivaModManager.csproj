@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
@@ -6,7 +6,8 @@
     <Product>Safe Diva Mod Manager</Product>
     <Title>Safe Diva Mod Manager</Title>
     <Description>Safe Diva Mod Manager · Diva Mod Manager 防護版</Description>
-    <Version>1.6.0</Version>
+    <Version>1.7.0</Version>
+    <FileVersion>1.7.0.0</FileVersion>
     <RootNamespace>DivaModManager</RootNamespace>
     <UseWPF>true</UseWPF>
     <NoWarn>$(NoWarn);XDG0003</NoWarn>
@@ -105,6 +106,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="LLamaSharp" Version="0.25.0" />
+    <PackageReference Include="LLamaSharp.Backend.Vulkan.Windows" Version="0.25.0" GeneratePathProperty="true" ExcludeAssets="all" />
+    <PackageReference Include="LLamaSharp.Backend.Cpu" Version="0.25.0" GeneratePathProperty="true" ExcludeAssets="all" />
+    <Content Include="$(PkgLLamaSharp_Backend_Cpu)/runtimes/win-x64/native/**/*.dll;$(PkgLLamaSharp_Backend_Vulkan_Windows)/runtimes/win-x64/native/**/*.dll" Link="runtimes/win-x64/native/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest"/>
+    <EmbeddedResource Include="Resources\UI.tsv" />
     <PackageReference Include="Ben.Demystifier" Version="0.4.1" />
     <PackageReference Include="FontAwesome5" Version="2.1.11" />
     <PackageReference Include="gong-wpf-dragdrop" Version="4.0.0" />
@@ -240,4 +246,3 @@
   </ItemGroup>
 
 </Project>
-

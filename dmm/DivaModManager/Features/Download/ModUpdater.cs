@@ -239,8 +239,8 @@ namespace DivaModManager.Features.Download
             }
             progressBox.progressBar.Value = progress.Percentage * 100;
             progressBox.taskBarItem.ProgressValue = progress.Percentage;
-            progressBox.Title = progress.CanResume ? "四線下載  ·  關閉可暫停，重選同一檔案可續傳" : "Safe Diva Mod Manager  ·  下載進度";
-            progressBox.progressTitle.Text = progress.Activity ?? $"正在下載 {progress.FileName}";
+            progressBox.Title = progress.CanResume ? Locale.Pick("四線下載  ·  關閉可暫停，重選同一檔案可續傳","4 connections · Close to pause, reselect to resume","4 接続・閉じて一時停止、再選択で再開") : Locale.Pick("Safe Diva Mod Manager  ·  下載進度","Safe Diva Mod Manager · Download","Safe Diva Mod Manager · ダウンロード");
+            progressBox.progressTitle.Text = progress.Activity ?? Locale.Pick($"正在下載 {progress.FileName}",$"Downloading {progress.FileName}",$"ダウンロード中 {progress.FileName}");
             if(progress.Activity!=null) Logger.WriteLine(progress.Activity,LoggerType.Info);
             progressBox.progressBar.IsIndeterminate = progress.TotalBytes <= 0 && progress.Percentage < 1;
             progressBox.progressText.Text = progress.Display;
@@ -417,8 +417,8 @@ namespace DivaModManager.Features.Download
                     progressBox = new ProgressBox(cancellationToken);
                     progressBox.progressBar.Value = 0;
                     progressBox.finished = false;
-                    progressBox.Title = "Safe Diva Mod Manager  ·  下載進度";
-                progressBox.progressTitle.Text = "正在連線至下載站…";
+                    progressBox.Title = Locale.Pick("Safe Diva Mod Manager  ·  下載進度","Safe Diva Mod Manager · Download","Safe Diva Mod Manager · ダウンロード");
+                progressBox.progressTitle.Text = Locale.Pick("正在連線至下載站…","Connecting to download server…","ダウンロード先に接続中…");
                     progressBox.Show();
                     progressBox.Activate();
                     // Write and download the file
@@ -482,8 +482,8 @@ namespace DivaModManager.Features.Download
                     progressBox = new ProgressBox(cancellationToken);
                     progressBox.progressBar.Value = 0;
                     progressBox.finished = false;
-                    progressBox.Title = "Safe Diva Mod Manager  ·  下載進度";
-                progressBox.progressTitle.Text = "正在連線至下載站…";
+                    progressBox.Title = Locale.Pick("Safe Diva Mod Manager  ·  下載進度","Safe Diva Mod Manager · Download","Safe Diva Mod Manager · ダウンロード");
+                progressBox.progressTitle.Text = Locale.Pick("正在連線至下載站…","Connecting to download server…","ダウンロード先に接続中…");
                     progressBox.Show();
                     progressBox.Activate();
                     // Write and download the file

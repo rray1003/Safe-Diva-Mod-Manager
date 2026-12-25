@@ -1,6 +1,8 @@
 param([string]$ISCC="ISCC.exe",[string]$dotnet="dotnet.exe",[switch]$PackageOnly)
 $ErrorActionPreference='Stop'
 Set-Location -LiteralPath $PSScriptRoot
+$model=Join-Path $PSScriptRoot '..\Qwen3-1.7B-Q8_0.gguf'
+if((Get-FileHash -LiteralPath $model).Hash -ne '061B54DAADE076B5D3362DAC252678D17DA8C68F07560BE70818CACE6590CB1A'){throw 'Model integrity failure'}
 if(!$PackageOnly){
     & $dotnet publish dmm/DivaModManager -c Release -r win-x64 --self-contained true -o dist
     if($LASTEXITCODE){throw 'publish failed'}
@@ -20,7 +22,7 @@ $zip = Join-Path $root 'SafeDivaModManager-source.zip'
 if(Test-Path -LiteralPath $zip){Remove-Item -LiteralPath $zip}
 $archive = [IO.Compression.ZipFile]::Open($zip,[IO.Compression.ZipArchiveMode]::Create,[Text.Encoding]::UTF8)
 try {
-    $inputs = 'dmm','notices','SafeDivaModManager.iss','ChineseTraditional.isl','Build.ps1','Sign.ps1','BUILD.md','Readme-TW.txt','README.md','LICENSE','THIRD_PARTY.md','make_assets.py','.gitignore'
+    $inputs = 'dmm','notices','SafeDivaModManager.iss','ChineseTraditional.isl','Build.ps1','Sign.ps1','BUILD.md','Readme-TW.txt','Readme-EN.txt','Readme-JP.txt','README.md','LICENSE','THIRD_PARTY.md','make_assets.py','.gitignore'
     foreach($inputPath in $inputs){
         foreach($file in Get-ChildItem -LiteralPath $inputPath -File -Recurse -Force){
             $entry = $file.FullName.Substring($root.Length).Replace('\','/')
@@ -40,3 +42,15 @@ if($env:SDMM_SIGNING_CERT){
 }
 if($LASTEXITCODE){throw 'package failed'}
 
+
+if($env:SDMM_SIGNING_CERT){
+    $setup=(Resolve-Path ..\..\outputs\v1.7.0\Safe-Diva-Mod-Manager-Setup.exe).Path
+    $hash=(Get-FileHash $setup).Hash
+    $cert=Get-Item -LiteralPath "Cert:\CurrentUser\My\$env:SDMM_SIGNING_CERT"
+    $rsa=[System.Security.Cryptography.X509Certificates.RSACertificateExtensions]::GetRSAPrivateKey($cert)
+    try{
+        $payload=[Text.Encoding]::ASCII.GetBytes("SDMM|1.7.0|$hash")
+        $sig=$rsa.SignData($payload,[Security.Cryptography.HashAlgorithmName]::SHA256,[Security.Cryptography.RSASignaturePadding]::Pkcs1)
+        [IO.File]::WriteAllBytes("$setup.sig",$sig)
+    } finally {$rsa.Dispose()}
+}

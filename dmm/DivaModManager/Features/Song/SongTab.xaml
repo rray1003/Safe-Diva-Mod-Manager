@@ -23,40 +23,40 @@
             <RowDefinition MinHeight="200"/>
         </Grid.RowDefinitions>
         <ComboBox Grid.Column="0" Margin="5" FontFamily="{StaticResource DmmFont}" Name="ModFilterComboBox" DropDownClosed="ModFilterComboBox_DropDownClosed">
-            <ComboBoxItem Content="Mod Filter" IsSelected="True"/>
-            <ComboBoxItem Content="BASE"/>
-            <ComboBoxItem Content="Mod"/>
+            <ComboBoxItem ContentTemplate="{StaticResource LabelTemplate}" Content="Mod Filter" IsSelected="True"/>
+            <ComboBoxItem ContentTemplate="{StaticResource LabelTemplate}" Content="BASE"/>
+            <ComboBoxItem ContentTemplate="{StaticResource LabelTemplate}" Content="Mod"/>
         </ComboBox>
         <ComboBox Grid.Column="1" Margin="5" FontFamily="{StaticResource DmmFont}" Name="TypeFilterComboBox" DropDownClosed="TypeFilterComboBox_DropDownClosed">
-            <ComboBoxItem Content="Type Filter" IsSelected="True"/>
-            <ComboBoxItem Content="Song"/>
-            <ComboBoxItem Content="Another Song"/>
+            <ComboBoxItem ContentTemplate="{StaticResource LabelTemplate}" Content="Type Filter" IsSelected="True"/>
+            <ComboBoxItem ContentTemplate="{StaticResource LabelTemplate}" Content="Song"/>
+            <ComboBoxItem ContentTemplate="{StaticResource LabelTemplate}" Content="Another Song"/>
         </ComboBox>
         <ComboBox Grid.Column="2" Margin="5" FontFamily="{StaticResource DmmFont}" Name="KeyFilterComboBox" DropDownClosed="KeyFilterComboBox_DropDownClosed">
-            <ComboBoxItem Content="Key Filter" IsSelected="True"/>
-            <ComboBoxItem Content="xxx.xxx.another_song"/>
-            <ComboBoxItem Content="xxx.xxx.arranger"/>
-            <ComboBoxItem Content="xxx.xxx.chara"/>
-            <ComboBoxItem Content="xxx.xxx.extra"/>
-            <ComboBoxItem Content="xxx.xxx.illustrator"/>
-            <ComboBoxItem Content="xxx.xxx.level"/>
-            <ComboBoxItem Content="xxx.xxx.lyrics"/>
-            <ComboBoxItem Content="xxx.xxx.movie_file_name"/>
-            <ComboBoxItem Content="xxx.xxx.music"/>
-            <ComboBoxItem Content="xxx.xxx.script_file_name"/>
-            <ComboBoxItem Content="xxx.xxx.song_name"/>
-            <ComboBoxItem Content="xxx.xxx.song_name_en"/>
-            <ComboBoxItem Content="xxx.xxx.song_name_en2"/>
-            <ComboBoxItem Content="xxx.xxx.song_name_reading"/>
-            <ComboBoxItem Content="xxx.xxx.song_name_reading_en"/>
-            <ComboBoxItem Content="xxx.xxx.song_name_ro"/>
-            <ComboBoxItem Content="xxx.xxx.type"/>
-            <ComboBoxItem Content="xxx.xxx.vocal_disp_name"/>
-            <ComboBoxItem Content="xxx.xxx.vocal_disp_name_en"/>
+            <ComboBoxItem ContentTemplate="{StaticResource LabelTemplate}" Content="Key Filter" IsSelected="True"/>
+            <ComboBoxItem ContentTemplate="{StaticResource LabelTemplate}" Content="xxx.xxx.another_song"/>
+            <ComboBoxItem ContentTemplate="{StaticResource LabelTemplate}" Content="xxx.xxx.arranger"/>
+            <ComboBoxItem ContentTemplate="{StaticResource LabelTemplate}" Content="xxx.xxx.chara"/>
+            <ComboBoxItem ContentTemplate="{StaticResource LabelTemplate}" Content="xxx.xxx.extra"/>
+            <ComboBoxItem ContentTemplate="{StaticResource LabelTemplate}" Content="xxx.xxx.illustrator"/>
+            <ComboBoxItem ContentTemplate="{StaticResource LabelTemplate}" Content="xxx.xxx.level"/>
+            <ComboBoxItem ContentTemplate="{StaticResource LabelTemplate}" Content="xxx.xxx.lyrics"/>
+            <ComboBoxItem ContentTemplate="{StaticResource LabelTemplate}" Content="xxx.xxx.movie_file_name"/>
+            <ComboBoxItem ContentTemplate="{StaticResource LabelTemplate}" Content="xxx.xxx.music"/>
+            <ComboBoxItem ContentTemplate="{StaticResource LabelTemplate}" Content="xxx.xxx.script_file_name"/>
+            <ComboBoxItem ContentTemplate="{StaticResource LabelTemplate}" Content="xxx.xxx.song_name"/>
+            <ComboBoxItem ContentTemplate="{StaticResource LabelTemplate}" Content="xxx.xxx.song_name_en"/>
+            <ComboBoxItem ContentTemplate="{StaticResource LabelTemplate}" Content="xxx.xxx.song_name_en2"/>
+            <ComboBoxItem ContentTemplate="{StaticResource LabelTemplate}" Content="xxx.xxx.song_name_reading"/>
+            <ComboBoxItem ContentTemplate="{StaticResource LabelTemplate}" Content="xxx.xxx.song_name_reading_en"/>
+            <ComboBoxItem ContentTemplate="{StaticResource LabelTemplate}" Content="xxx.xxx.song_name_ro"/>
+            <ComboBoxItem ContentTemplate="{StaticResource LabelTemplate}" Content="xxx.xxx.type"/>
+            <ComboBoxItem ContentTemplate="{StaticResource LabelTemplate}" Content="xxx.xxx.vocal_disp_name"/>
+            <ComboBoxItem ContentTemplate="{StaticResource LabelTemplate}" Content="xxx.xxx.vocal_disp_name_en"/>
         </ComboBox>
         <ComboBox Grid.Column="3" Margin="5" FontFamily="{StaticResource DmmFont}" Name="ConflictFilterComboBox" DropDownClosed="ConflictFilterComboBox_DropDownClosed" Visibility="Collapsed">
-            <ComboBoxItem Content="Conflict Filter" IsSelected="True"/>
-            <ComboBoxItem Content="ON"/>
+            <ComboBoxItem ContentTemplate="{StaticResource LabelTemplate}" Content="Conflict Filter" IsSelected="True"/>
+            <ComboBoxItem ContentTemplate="{StaticResource LabelTemplate}" Content="ON"/>
         </ComboBox>
         <DataGrid
             Grid.Row="1"
@@ -115,13 +115,13 @@
                 </Style>
             </DataGrid.ColumnHeaderStyle>
             <DataGrid.Columns>
-                <DataGridTextColumn Header="Mod Name" Binding="{Binding ModName}" MinWidth="30" Width="320" />
-                <DataGridTextColumn Header="Another Song" Binding="{Binding TypeValue}" MinWidth="30" Width="90" />
-                <DataGridTextColumn Header="Song ID" Binding="{Binding SongID}" MinWidth="30" Width="60" />
-                <DataGridTextColumn Header="Key" Binding="{Binding Key}" MinWidth="30" Width="300" />
-                <DataGridTextColumn Header="Value" Binding="{Binding Value}" MinWidth="30" Width="450" />
-                <DataGridTextColumn Header="Line" Binding="{Binding Line}" MinWidth="30" Width="60" />
-                <DataGridTextColumn Header="Song File Path" Binding="{Binding SongFilePath}" MinWidth="30" Width="360" />
+                <DataGridTextColumn HeaderTemplate="{StaticResource LabelTemplate}" Header="Mod Name" Binding="{Binding ModName}" MinWidth="30" Width="320" />
+                <DataGridTextColumn HeaderTemplate="{StaticResource LabelTemplate}" Header="Another Song" Binding="{Binding TypeValue}" MinWidth="30" Width="90" />
+                <DataGridTextColumn HeaderTemplate="{StaticResource LabelTemplate}" Header="Song ID" Binding="{Binding SongID}" MinWidth="30" Width="60" />
+                <DataGridTextColumn HeaderTemplate="{StaticResource LabelTemplate}" Header="Key" Binding="{Binding Key}" MinWidth="30" Width="300" />
+                <DataGridTextColumn HeaderTemplate="{StaticResource LabelTemplate}" Header="Value" Binding="{Binding Value}" MinWidth="30" Width="450" />
+                <DataGridTextColumn HeaderTemplate="{StaticResource LabelTemplate}" Header="Line" Binding="{Binding Line}" MinWidth="30" Width="60" />
+                <DataGridTextColumn HeaderTemplate="{StaticResource LabelTemplate}" Header="Song File Path" Binding="{Binding SongFilePath}" MinWidth="30" Width="360" />
             </DataGrid.Columns>
         </DataGrid>
         <!--

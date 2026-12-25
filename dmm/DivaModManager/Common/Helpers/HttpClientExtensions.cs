@@ -54,7 +54,7 @@ namespace DivaModManager.Common.Helpers
             IProgress<DownloadProgress> progress = null, CancellationToken cancellationToken = default, long expectedSize = 0)
         {
             if (!Uri.TryCreate(requestUri, UriKind.Absolute, out var address) || address.Scheme != "https")
-                throw new IOException("僅接受 HTTPS 下載。");
+                throw new IOException(Locale.Pick("僅接受 HTTPS 下載。","Only HTTPS downloads are allowed.","HTTPS のみ使用できます。"));
             try
             {
                 if (client==Archives && expectedSize>=33554432 && address.Host=="gamebanana.com" &&
@@ -78,7 +78,7 @@ namespace DivaModManager.Common.Helpers
             }
             catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
             {
-                throw new IOException("下載連線逾時，請稍後重試。");
+                throw new IOException(Locale.Pick("下載連線逾時，請稍後重試。","Download timed out. Retry later.","タイムアウトしました。後で再試行してください。"));
             }
 
             async Task Transfer(bool split)
@@ -93,11 +93,11 @@ namespace DivaModManager.Common.Helpers
                 var length = first.Content.Headers.ContentLength;
                 var tag = first.Headers.ETag;
                 if (url.Scheme != "https" || first.StatusCode != HttpStatusCode.OK || length == 0)
-                    throw new IOException("下載站未提供完整的 HTTPS 檔案。");
+                    throw new IOException(Locale.Pick("下載站未提供完整的 HTTPS 檔案。","The host did not provide a complete HTTPS download.","HTTPS のファイルを完全に取得できませんでした。"));
                 if (expectedSize > 0 && length.HasValue && expectedSize != length)
-                    throw new IOException("下載大小與 GameBanana 記錄不符。");
+                    throw new IOException(Locale.Pick("下載大小與 GameBanana 記錄不符。","Download size differs from the GameBanana listing.","GameBanana の記録とサイズが一致しません。"));
                 var limit = Features.Extract.Shield.Limit;
-                if (length > limit || expectedSize > limit) throw new IOException("下載磁碟空間不足。");
+                if (length > limit || expectedSize > limit) throw new IOException(Locale.Pick("下載磁碟空間不足。","Insufficient space for download.","ダウンロード用の容量が不足しています。"));
                 var file = destination as FileStream;
                 int parts = split && file != null && file.Position == 0 && length >= 2097152 &&
                     tag is { IsWeak: false } && tag.Tag != "*" && !first.Content.Headers.ContentEncoding.Any() &&
@@ -129,7 +129,7 @@ namespace DivaModManager.Common.Helpers
                         progress?.Report(new DownloadProgress(ratio, written, length ?? 0, fileName)
                             {
                                 Speed = speed, Connections = active,
-                                Summary = done ? $"下載完成  {url.Host}  ·  等待回應 {connected/1000d:F2} 秒  ·  傳輸與寫入 {(now-connected)/1000d:F2} 秒  ·  平均 {speed:F2} MB/s  ·  {(active==1?"單線":"分段")}" : null
+                                Summary = done ? $"{Locale.Pick("下載完成","Complete","完了")}  {url.Host}  ·  {Locale.Pick("等待回應","Response","応答")} {connected/1000d:F2} s  ·  {Locale.Pick("傳輸與寫入","Transfer","転送")} {(now-connected)/1000d:F2} s  ·  {Locale.Pick("平均","Average","平均")} {speed:F2} MB/s  ·  {(active==1?Locale.Pick("單線","Single","単一"):Locale.Pick("分段","Segmented","分割"))}" : null
                             });
                     }
                 }
@@ -221,7 +221,7 @@ namespace DivaModManager.Common.Helpers
                             if (n == 0)
                             {
                                 lock(sync) { if(moved[index]) return; }
-                                if (end.HasValue) throw new EndOfStreamException("下載提前中斷。");
+                                if (end.HasValue) throw new EndOfStreamException(Locale.Pick("下載提前中斷。","Download ended early.","ダウンロードが途中で終了しました。"));
                                 break;
                             }
                             if (parts > 1)
@@ -234,7 +234,7 @@ namespace DivaModManager.Common.Helpers
                                 }
                                 if (n<=0) break;
                             }
-                            if (offset > limit - n) throw new IOException("下載磁碟空間不足。");
+                            if (offset > limit - n) throw new IOException(Locale.Pick("下載磁碟空間不足。","Insufficient space for download.","ダウンロード用の容量が不足しています。"));
 #if MODE_TESTS
                             writes.Start();
 #endif
@@ -320,7 +320,7 @@ namespace DivaModManager.Common.Helpers
                 cancellationToken.ThrowIfCancellationRequested();
                 await destination.FlushAsync(token).ConfigureAwait(false);
                 if (written == 0 || (expectedSize>0 && written!=expectedSize) || (length.HasValue && written != length) || destination.Length != written)
-                    throw new IOException("下載大小不符。");
+                    throw new IOException(Locale.Pick("下載大小不符。","Download size mismatch.","サイズが一致しません。"));
                 if (parts > 1) destination.Position = written;
                 Report(0, true);
             }

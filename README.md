@@ -4,7 +4,9 @@
 
 [繁體中文](#zh-tw) · [English](#en) · [日本語](#ja)
 
-## 繁體中文 · Safe Diva Mod Manager 1.6.0
+## 繁體中文 · Safe Diva Mod Manager 1.7.0
+
+安裝及防護介面可切換繁中、英文、日文。選項中變更語言後請重新啟動。離線翻譯使用 Qwen3-1.7B，請核對原文。相容性檢查會比對兩個模組的同名 DLL 版本、同一歌曲 ID 的相異音訊與明列重大衝突。啟動時檢查防護版 GitHub 更新，確認下載後會驗證並儲存至桌面，需手動安裝。
 
 **給《初音未來 Project DIVA Mega Mix+》Windows 玩家的非官方模組管理器。** 在模組寫入遊戲資料夾前檢查下載內容，協助找出缺少的前置模組，並保留可還原的本機存檔版本。
 
@@ -26,7 +28,7 @@
 4. 安裝前檢查壓縮檔與暫存內容。可封鎖模組或作者。嘗試刪除風險檔案後會完整複掃。部分警告須經 Windows Hello 驗證才可略過，Defender 確認的威脅不能略過。
 5. 從本管理器啟動遊戲並保持開啟，才能在執行期間監看支援的存檔。還原前關閉遊戲與 Steam，在 Option → 存檔備份 選擇正確的帳號及版本。
 
-**掃描有誤判和漏判的可能，未證實 99% 攔截率。** 靜態檢查無法預測所有當機、惡意行為或同大小的存檔重置。本機備份可能與原檔一起受損。尚未完成遊戲與 Steam 實機驗證。請用本頁 Releases 更新防護版，內建上游更新檢查仍指向 Enomoto。
+**掃描有誤判和漏判的可能，未證實 99% 攔截率。** 靜態檢查無法預測所有當機、惡意行為或同大小的存檔重置。本機備份可能與原檔一起受損。尚未完成遊戲與 Steam 實機驗證。核心更新仍提供 Enomoto 上游檢查，請勿用上游版覆蓋防護版。
 
 ### 授權與用途
 
@@ -34,7 +36,7 @@
 
 僅供管理有權使用的模組與備份個人存檔。未附遊戲本體、角色立繪、音樂、DLC、玩家存檔或第三方模組。遊戲、角色、服務名稱及商標歸各權利人所有，僅用於說明相容性及來源。模組下載或再散布須另遵守作者與平台條款。
 
-原管理介面以英文及日文為主，安裝程式與防護提示使用繁體中文。下載 `Safe-Diva-Mod-Manager-Setup.exe` 後，請用 `SHA256SUMS.txt` 核對雜湊。
+下載 `Safe-Diva-Mod-Manager-Setup.exe` 後，請用 `SHA256SUMS.txt` 核對雜湊。
 
 ### 開始使用
 
@@ -79,11 +81,13 @@
 
 [繁體中文](#zh-tw) · [English](#en) · [日本語](#ja)
 
-## English · Safe Diva Mod Manager 1.6.0
+## English · Safe Diva Mod Manager 1.7.0
 
-[Download for Windows x64 and get the source](https://github.com/rray1003/Safe-Diva-Mod-Manager/releases/tag/v1.6.0) · [Credits and licenses](THIRD_PARTY.md#en) · [Build and test](BUILD.md)
+Choose Traditional Chinese, English or Japanese in Options and restart. Qwen3-1.7B translates offline. Check the original. Compatibility checks compare conflicting DLL builds, song IDs with different audio and declared serious conflicts. Startup checks this fork’s GitHub Releases. Approved updates are verified and saved on your desktop for manual installation.
 
-This unofficial mod manager for **Hatsune Miku: Project DIVA Mega Mix+** checks downloaded files before they enter the game folder, helps find missing dependencies and keeps local save versions you can restore. The main interface is largely in English and Japanese. The installer and protection prompts use Traditional Chinese. Match the labels below to the buttons on screen.
+[Download for Windows x64 and get the source](https://github.com/rray1003/Safe-Diva-Mod-Manager/releases) · [Credits and licenses](THIRD_PARTY.md#en) · [Build and test](BUILD.md)
+
+This unofficial mod manager for **Hatsune Miku: Project DIVA Mega Mix+** checks downloaded files before they enter the game folder, helps find missing dependencies and keeps local save versions you can restore. The main interface is largely in English and Japanese.  Match the labels below to the buttons on screen.
 
 **Keep an offline backup of saves, settings and mods.** Scans can miss threats or flag legitimate mods. A 99% detection rate has not been demonstrated. Testing with the live game and Steam is incomplete. Static checks cannot predict every crash, malicious action or save reset.
 
@@ -143,11 +147,13 @@ Use this tool for mods you have permission to use and for your personal saves. N
 
 [繁體中文](#zh-tw) · [English](#en) · [日本語](#ja)
 
-## 日本語 · Safe Diva Mod Manager 1.6.0
+## 日本語 · Safe Diva Mod Manager 1.7.0
 
-[Windows x64 版とソースコードをダウンロード](https://github.com/rray1003/Safe-Diva-Mod-Manager/releases/tag/v1.6.0) · [クレジットとライセンス](THIRD_PARTY.md#ja) · [ビルドとテスト（英語）](BUILD.md)
+オプションで繁体字中国語、英語、日本語を選んで再起動してください。オフライン翻訳は Qwen3-1.7B を使用します。原文も確認してください。同名 DLL の相違、同じ楽曲 ID に対する異なる音源、明記された重大な競合を確認します。起動時に本フォークの更新を確認し、承認後に検証してデスクトップへ保存します。導入は手動です。
 
-『**初音ミク Project DIVA MEGA39’s+**』の Windows 向け非公式 MOD 管理ツールです。ゲームフォルダーにファイルを書き込む前にダウンロード内容を検査し、不足している前提 MOD の確認を支援します。ローカルのセーブデータは世代別に保存し、必要なときに復元できます。従来の管理画面は主に英語と日本語で、インストーラーと保護機能のメッセージは繁体字中国語です。以下では、画面上のボタン名に日本語の意味を添えています。
+[Windows x64 版とソースコードをダウンロード](https://github.com/rray1003/Safe-Diva-Mod-Manager/releases) · [クレジットとライセンス](THIRD_PARTY.md#ja) · [ビルドとテスト（英語）](BUILD.md)
+
+『**初音ミク Project DIVA MEGA39’s+**』の Windows 向け非公式 MOD 管理ツールです。ゲームフォルダーにファイルを書き込む前にダウンロード内容を検査し、不足している前提 MOD の確認を支援します。ローカルのセーブデータは世代別に保存し、必要なときに復元できます。以下では、画面上のボタン名に日本語の意味を添えています。
 
 **セーブデータ、設定、MOD はあらかじめオフラインの媒体にもバックアップしてください。** 誤検知や見逃しがあり、検出率 99% は実証されていません。ゲーム本体と Steam を使った実機検証も完了していません。静的な検査だけですべてのクラッシュ、悪意のある動作、セーブデータの初期化を予測することはできません。
 

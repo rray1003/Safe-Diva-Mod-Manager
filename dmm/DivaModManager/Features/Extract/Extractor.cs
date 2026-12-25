@@ -310,9 +310,9 @@ namespace DivaModManager.Features.Extract
             {
                 var target=Path.TrimEndingDirectorySeparator(Path.GetFullPath(extract.UpdateTarget));
                 if(!Path.GetFullPath(Global.ModsFolder).Equals(Path.GetDirectoryName(target),StringComparison.OrdinalIgnoreCase) || !Directory.Exists(target))
-                    throw new InvalidDataException("更新位置與所選模組不符。");
+                    throw new InvalidDataException(Locale.Pick("更新位置與所選模組不符。","Update path does not match the selected mod.","更新先が選択した MOD と異なります。"));
                 dest.FullPathResult=target;
-                if(FileHelper.TryFindUnsafeFileSystemReference(target,out _)) throw new InvalidDataException("更新目標含不安全的連結。");
+                if(FileHelper.TryFindUnsafeFileSystemReference(target,out _)) throw new InvalidDataException(Locale.Pick("更新目標含不安全的連結。","Unsafe link in update destination.","更新先に危険なリンクがあります。"));
             }
             SaveVault.CheckTarget(dest.FullPathResult);
             Shield.NoLinks(dest.FullPathResult);
@@ -337,11 +337,11 @@ namespace DivaModManager.Features.Extract
             if(extract.Type==TYPE.CLEAN_UPDATE && extract.Site!=SITE.DML) {
                 long required=check.Files.Values.Sum(f=>f.Length);
                 if(new DriveInfo(Path.GetPathRoot(dest.FullPathResult)).AvailableFreeSpace < required)
-                    throw new InvalidDataException("目標磁碟空間不足，已保留舊模組。");
+                    throw new InvalidDataException(Locale.Pick("目標磁碟空間不足，已保留舊模組。","Insufficient space. Existing mod retained.","空き容量不足のため既存の MOD を保持しました。"));
             }
             if(extract.Type==TYPE.CLEAN_UPDATE && extract.Site!=SITE.DML)
                 Impact.CheckUpdate(dest.FullPathResult);
-            if(SaveVault.Running)throw new InvalidDataException("遊戲已啟動，為保護存檔已停止安裝。");
+            if(SaveVault.Running)throw new InvalidDataException(Locale.Pick("遊戲已啟動，為保護存檔已停止安裝。","Game running. Installation stopped to protect saves.","ゲーム起動中のためセーブ保護のために導入を中止しました。"));
             var modDirDeleteResult = FileHelper.DeleteDirectoryForCleanUpdate(extract);
 
             // modsフォルダに移動
@@ -1782,7 +1782,7 @@ namespace DivaModManager.Features.Extract
                         return false;
                     }
                     //mv.FileAndDirectoryCountResult = FileHelper.GetFilesAndDirectoriesCount(mv.FullPathResult, extract.SkipFileWhenSizeCheckPathList);
-                    if(FileHelper.TryFindUnsafeFileSystemReference(mv.FullPathResult,out _)) throw new InvalidDataException("解壓縮內容含不安全的連結。");
+                    if(FileHelper.TryFindUnsafeFileSystemReference(mv.FullPathResult,out _)) throw new InvalidDataException(Locale.Pick("解壓縮內容含不安全的連結。","Unsafe link in extracted files.","展開後のファイルに危険なリンクがあります。"));
                     mv.FullPathResultInfo = FileHelper.GetFilesAndDirectoriesCount(mv.FullPathResult, extract.SkipFileWhenSizeCheckPathList);
                     //mv.FileAndDirectoryCountResult = extract.FileAndDirectoryCountResult.Count();
                     //mv.DirectorySizeResult = FileHelper.GetDirectorySize(mv.FullPathResult, extract.SkipFileWhenSizeCheckPathList);

@@ -1,4 +1,4 @@
-using DivaModManager.Common.Config;
+﻿using DivaModManager.Common.Config;
 using DivaModManager.Common.Helpers;
 using DivaModManager.Common.MessageWindow;
 using DivaModManager.Features.Debug;
@@ -63,7 +63,7 @@ namespace DivaModManager
             {
                 Dispatcher.InvokeAsync(async ()=>{
                     try {GuardDialog.Tell(await Diagnostics.Check());}
-                    catch(Exception ex){GuardDialog.Tell("防護自我檢查未通過。請先排除問題再使用。\n"+ex.Message);}
+                    catch(Exception ex){GuardDialog.Tell(Locale.Pick("防護自我檢查未通過。請先排除問題再使用。\n","Self-check failed. Resolve this issue before use.\n","セルフチェック失敗。解決してから使用してください。\n")+ex.Message);}
                     Shutdown();
                 });
                 return;
@@ -354,20 +354,9 @@ namespace DivaModManager
         /// </summary>
         private static void SetLanguage()
         {
-            if (Global.ConfigToml.LanguageDialog)
-            {
-                var ret = WindowHelper.DMMWindowOpenAsync(28);
-                if (ret.Result == WindowHelper.WindowCloseStatus.Cancel)
-                    Environment.Exit(0);
-                else if (ret.Result == WindowHelper.WindowCloseStatus.Yes || ret.Result == WindowHelper.WindowCloseStatus.YesCheck)
-                    Global.ConfigToml.Language = ConfigTomlDmm.Lang.JP.ToString().ToUpper();
-                else
-                    Global.ConfigToml.Language = ConfigTomlDmm.Lang.EN.ToString().ToUpper();
-                if (ret.Result == WindowHelper.WindowCloseStatus.YesCheck || ret.Result == WindowHelper.WindowCloseStatus.NoCheck)
-                    Global.ConfigToml.LanguageDialog = false;
-            }
+            Global.ConfigToml.Language = Locale.Code=="JP"?"JP":"EN";
+            Global.ConfigToml.LanguageDialog = false;
         }
-
 
         private static void InitHttpClientSetting()
         {

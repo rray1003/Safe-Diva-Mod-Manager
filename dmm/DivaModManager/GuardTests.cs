@@ -412,6 +412,62 @@ internal static class GuardTests
             Reject(()=>SaveVault.Snapshot(),"Invalid previous snapshot not replaced");
             Is(File.ReadAllText(save)=="more progress-"+relative,"Save intact after corrupt backup refused");
             timer.Stop();
+            var cm=Path.Combine(root,"compat");
+            var oldMod=Directory.CreateDirectory(Path.Combine(cm,"old")).FullName;
+            var incomingDir=Directory.CreateDirectory(Path.Combine(root,"incoming")).FullName;
+            var oldCfg=Path.Combine(oldMod,"config.toml");
+            var newCfg=Path.Combine(incomingDir,"config.toml");
+            File.WriteAllText(oldCfg,"enabled = true\nname = 'A'");
+            File.WriteAllText(newCfg,"name = 'B'\n[conflicts]\nA = 'cosmetic'");
+            var configs=new[]{newCfg};
+            Is(Compatibility.Inspect(cm,configs,null).Count==0,"Cosmetic conflict ignored");
+            File.WriteAllText(newCfg,"name = 'B'\n[conflicts]\nA = 'crash'");
+            Is(Compatibility.Inspect(cm,configs,null).Count==1,"Clean non-executable mod with declared crash conflict detected");
+            Is(Compatibility.Inspect(cm,configs,oldMod).Count==0,"Update does not conflict with itself");
+            File.WriteAllText(oldCfg,"enabled = false\nname = 'A'");
+            Is(Compatibility.Inspect(cm,configs,null).Count==0,"Disabled mod ignored");
+            foreach(var folder in new[]{oldMod,incomingDir}){
+                File.WriteAllText(Path.Combine(folder,"config.toml"),"enabled = true\ndll = ['same.dll']");
+                File.WriteAllText(Path.Combine(folder,"same.dll"),"demo");
+                Directory.CreateDirectory(Path.Combine(folder,"rom"));
+                File.WriteAllText(Path.Combine(folder,"rom","mod_pv_db.txt"),"pv_001.song_file_name=test.ogg");
+            }
+            Is(Compatibility.Inspect(cm,configs,null).Count==0,"Identical DLLs and PV definitions ignored");
+            File.WriteAllText(Path.Combine(incomingDir,"same.dll"),"different");
+            Is(Compatibility.Inspect(cm,configs,null).Count==1,"Conflicting declared DLLs detected");
+            File.WriteAllText(Path.Combine(incomingDir,"rom","mod_pv_db.txt"),"pv_001.song_file_name=other.ogg");
+            Is(Compatibility.Inspect(cm,configs,null).Count==2,"Conflicting song ID and audio detected");
+            var bar=new ProgressBar{Height=14,VerticalAlignment=VerticalAlignment.Center};
+            var overlay=ManagerUpdate.Overlay(bar,new TextBlock(),new Button());
+            foreach(var size in new[]{new Size(1280,720),new Size(1701,977),new Size(1024,768)}){
+                overlay.Measure(size);overlay.Arrange(new Rect(size));overlay.UpdateLayout();
+                var center=bar.TranslatePoint(new Point(bar.ActualWidth/2,bar.ActualHeight/2),overlay);
+                Is(bar.ActualWidth>0 && Math.Abs(center.X-size.Width/2)<1 && Math.Abs(center.Y-size.Height/2)<1,"Update progress centered "+size);
+            }
+            var current=new Version(1,7,0);
+            var data=System.Text.Json.JsonSerializer.Serialize(new{tag_name="v1.8.0",draft=false,prerelease=false,assets=new[]{new{name=ManagerUpdate.Setup,size=123456,digest="sha256:"+new string('1',64)},new{name=ManagerUpdate.Setup+".sig",size=384,digest=""}}});
+            var release=ManagerUpdate.Parse(data,current);
+            Is(release.Version==new Version(1,8,0),"New release found");
+            Is(ManagerUpdate.Parse(data,release.Version)==null && ManagerUpdate.Parse(data,new Version(2,0,0))==null,"No reinstall or downgrade");
+            Is(!ManagerUpdate.Verify(release,Convert.FromHexString(release.Digest),new byte[384]),"Forged update signature rejected");
+            Is(Locale.T("Download")=="下載"&&Locale.T("Warning")=="警告","Chinese catalog loads");
+            Is((await LocalTranslation.Translate("Install DivaModLoader before installing this mod.","TW",default))=="請先安裝 DivaModLoader，再安裝此模組。","Prerequisite order preserved");
+            Is((await LocalTranslation.Translate("Delete this folder after launching.","TW",default)).Contains("Original"),"Unverified destructive instruction left unchanged");
+            Is(!LocalTranslation.Check("Do not delete your save files.","刪除存檔。","TW"),"Missing negation rejected");
+            var property=typeof(Locale).GetProperty("Code",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic);
+            foreach(var code in new[]{"EN","JP","TW"}){
+                property.SetValue(null,code);
+                var fake=new GuardDialog("example.zip","test",true,true,null,true,true);
+                Is(fake.Title.Contains(Locale.Pick("安裝已暫停","Installation paused","導入を一時停止しました")),"Guard dialog "+code);
+                var options=new Grid();
+                Locale.Options(options);
+                Is(options.Children.Count==2,"Options "+code);
+                var document=new System.Windows.Documents.FlowDocument(new System.Windows.Documents.Paragraph(new System.Windows.Documents.Run("test")));
+                Locale.Add(document,"Some description");
+                Is(document.Blocks.Count==2,"Translation control "+code);
+                var view=new MainWindow();
+                Is(view.LaunchButton.Content.ToString()==Locale.Pick("啟動","Launch","起動"),"Main window "+code);
+            }
             File.AppendAllText(log,"DONE\n");
         }
         catch(Exception ex){File.AppendAllText(log,"FAIL "+ex.ToString());}

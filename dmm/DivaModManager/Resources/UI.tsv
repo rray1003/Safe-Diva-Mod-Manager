@@ -1,0 +1,331 @@
+More Info	詳細說明	詳細
+Download	下載	ダウンロード
+Open Version Info	開啟版本資訊	バージョン情報
+Open MM+ Folder	開啟遊戲資料夾	ゲームフォルダーを開く
+Open DMM Folder	開啟管理器資料夾	管理ツールのフォルダーを開く
+Go to GitHub	前往 GitHub	GitHub を開く
+Join the Discord!	加入 Discord	Discord に参加
+Go to GitHub Sponsors	前往 GitHub 贊助頁	GitHub で支援
+Mods	模組	MOD
+Loadouts	模組配置	構成
+Setup	設定	設定
+Launch	啟動	起動
+Executable	執行檔	実行ファイル
+Console	主控台	コンソール
+DML Console Enabled	啟用 DML 主控台	DML コンソールを有効化
+True	是	はい
+False	否	いいえ
+Core Update	核心更新	本体更新
+Updates to DivaModLoader and DivaModManager by Enomoto.	更新 DivaModLoader 與 Enomoto 上游版管理器。	DivaModLoader と Enomoto 版を更新します。
+Search...	搜尋…	検索…
+Search	搜尋	検索
+Search Target Column	搜尋欄位	検索対象
+Name & Note	名稱和備註	名前とメモ
+Name	名稱	名前
+Note	備註	メモ
+ALL	全部	すべて
+Enabled Filter	啟用狀態篩選	有効状態で絞り込み
+Enabled	啟用	有効
+Disabled	停用	無効
+Category Filter	類別篩選	カテゴリで絞り込み
+Visible	顯示	表示
+Visible Column	顯示欄位	表示列
+Priority	優先度	優先度
+Version	版本	版
+Site	來源	配信元
+Category	類別	分類
+Size	大小	容量
+ScreenShot	截圖	画面保存
+Drop files to install mod	拖入檔案以安裝模組	ファイルをドロップして導入
+Configure Mod	設定模組	MOD 設定
+Rename Mod Folder	重新命名模組資料夾	MOD フォルダー名を変更
+Open Mod Folder	開啟模組資料夾	MOD フォルダーを開く
+Open HomePage	開啟模組首頁	配布ページを開く
+Fetch Metadata	取得模組資訊	情報を取得
+Clean Update Mod	清除舊版並更新	クリーン更新
+Delete Mod	刪除模組	MOD を削除
+Move To Top	移至最上方	先頭へ移動
+Move To Bottom	移至最下方	末尾へ移動
+Close	關閉	閉じる
+Alt. Downloads	其他下載來源	別の配布元
+Go to gamebanana.com	開啟 GameBanana	GameBanana を開く
+Cache Use	快取用量	キャッシュ使用量
+Clear Cache	清除快取	キャッシュ削除
+Page 1	第 1 頁	1 ページ
+Retry	重試	再試行
+Go to divamodarchive.com	開啟 DivaModArchive	DivaModArchive を開く
+Module	服裝	モジュール
+Option	選項	オプション
+One-Click Install	一鍵安裝	ワンクリック導入
+Save backups	存檔備份	セーブのバックアップ
+Blocklist	封鎖清單	ブロック一覧
+Settings BackUp	備份設定	設定をバックアップ
+Debug	偵錯	デバッグ
+OK	確定	OK
+Yes	是	はい
+No	否	いいえ
+Don't show this message again	下次不再顯示	次回から表示しない
+Cancel	取消	キャンセル
+Multiple downloads were found, choose one:	有多個可下載的檔案，請選擇一個：	ダウンロードするファイルを選択してください
+Would you like to install?	要安裝嗎？	インストールしますか？
+(Checking file size...)	正在確認檔案大小…	サイズ確認中…
+ProgressBox	進度	進行状況
+Mod Filter	模組篩選	MOD 絞り込み
+BASE	原版	標準
+Mod	模組	MOD
+Type Filter	類型篩選	種類
+module	服裝	モジュール
+custumize	自訂	カスタマイズ
+Chara Filter	角色篩選	キャラクター
+OTHER	其他	その他
+Key Filter	欄位篩選	キー
+Conflict Filter	衝突篩選	競合
+ON	開啟	有効
+Load Priority	載入順序	読み込み順
+Mod Name	模組名稱	MOD 名
+Chara	角色	キャラ
+Key	鍵名	キー
+Value	值	値
+Module File Path	服裝檔案路徑	モジュールのパス
+Line	行	行
+Song	歌曲	楽曲
+Another Song	其他版本	別バージョン
+Song ID	歌曲 ID	楽曲 ID
+Song File Path	歌曲檔案路徑	楽曲のパス
+Save	儲存	保存
+Author	作者	作者
+Date	日期	日付
+Description	說明	説明
+Preview	預覽	プレビュー
+Browse	瀏覽	参照
+Create	建立	作成
+Confirm	確認	確認
+Caution	注意	注意
+Changelog	更新紀錄	変更履歴
+Would you like to update?	要更新嗎？	更新しますか？
+Skip Update	略過更新	更新をスキップ
+I heard it a while ago	已經知道了	確認済み
+If you feel like it.	有機會的話	気が向いたら
+Open Folder	開啟資料夾	フォルダーを開く
+Open GitHub Page	開啟 GitHub	GitHub を開く
+Replace	取代	置き換え
+understood	我知道了	了解
+Update	更新	更新
+New Install	另外安裝	新規導入
+No\n(Not displaying original data)	否（不顯示原始資料）	いいえ
+support you someday.	日後再支持	また今度
+Don't show this message again.	下次不再顯示	次回から表示しない
+Mod Page	模組頁面	MOD ページ
+Latest	最新	最新
+Popular	熱門	人気
+Recent	近期	最近
+Featured	精選	注目
+All	全部	すべて
+Confirm deletion	確認刪除	削除を確定
+Cancel installation	取消安裝	導入を中止
+Try removing risky files	嘗試刪除風險檔案	危険なファイルの除去を試す
+Ignore warning and install	無視警告繼續安裝	警告を無視して導入
+Block this mod	封鎖此模組	この MOD をブロック
+Block this author	封鎖此作者	この作者をブロック
+Unblock selected	解除所選封鎖	選択した項目のブロックを解除
+No blocked mods or authors	尚未封鎖任何模組或作者	ブロックはありません
+Open backup folder	開啟備份資料夾	保存先を開く
+Back up now	立即備份	今すぐバックアップ
+Restore selected file	還原所選檔案	選択したファイルを復元
+Choose a backup and file. Close the game and Steam first. Check the account and mod version. Files are restored to their original location only.	選擇備份時間與檔案。還原前請關閉遊戲與 Steam，確認帳號和模組版本。還原只寫回原位置。	世代とファイルを選択してください。復元前にゲームと Steam を閉じ、アカウントと MOD のバージョンを確認してください。元の場所にのみ復元します。
+No backup yet. Select Back up now to check saves.	尚未建立備份。可按「立即備份」檢查現有存檔。	バックアップがありません。「今すぐバックアップ」で確認できます。
+Download all	一鍵下載全部	一括ダウンロード
+Copy name	複製名稱	名前をコピー
+Copied	已複製	コピー済み
+Pause installation	暫停安裝	導入を一時停止
+Skip missing items	略過缺少項目	不足項目をスキップ
+Dependencies	前置模組	前提 MOD
+Installation paused	安裝已暫停	導入を一時停止しました
+Pre-install check	安裝前檢查	導入前チェック
+High-risk files found	模組含高風險檔案	危険性の高いファイルを検出
+Installation stopped	已停止安裝	導入を中止しました
+These may be legitimate components. Defender reported no threats, but safety is not guaranteed. Use Windows Hello for a one-time override only if you trust the source.	這些檔案可能是模組的正常元件。Defender 未回報威脅，但無法保證安全。只有在信任來源時，才使用 Windows Hello 驗證並放行這一次。	正常な構成要素の場合もあります。Defender は脅威を検出しませんでしたが、安全は保証できません。配布元を信頼できる場合のみ Windows Hello で今回の導入を許可してください。
+Confirm deletion removes this download. Cancel keeps the archive without installing it.	「確認刪除」會移除本次下載。取消會保留壓縮檔，不會安裝。	削除を確定すると今回のダウンロードを削除します。中止すると導入せずに保持します。
+The original imported file will be kept.	這是手動匯入的檔案，原檔會保留。	手動で取り込んだ元ファイルは保持されます。
+Only temporary files are cleaned. The original archive and remaining files are scanned again, including save and game checks. Any remaining risk stops installation.	只會從暫存副本移除可清理項目。清理後完整複掃原壓縮檔與剩餘內容，並檢查存檔及遊戲相容性。若仍有風險就停止。	一時コピーだけを処理します。元のアーカイブと残ったファイルを再検査し、セーブとゲームへの影響を確認します。危険が残れば中止します。
+If the threat is confirmed again, the entire downloaded archive will be deleted. Installed mods will be left untouched.	若重掃仍確認威脅，將刪除本次下載的整個壓縮檔，不會安裝或刪除已裝模組。	再検査でも脅威を検出した場合、今回のアーカイブ全体を削除します。既存の MOD は変更しません。
+No author ID is available. Author blocking is unavailable.	來源未提供作者 ID，無法封鎖作者。	作者 ID がないため作者をブロックできません。
+Confirm deletion or cancel installation to save your selection. Unblock in Options → Blocklist.	勾選後按「確認刪除」或「取消安裝」就會儲存。可到 Option → 封鎖清單解除。	削除を確定するか導入を中止すると選択が保存されます。オプションのブロック一覧で解除できます。
+Verify your identity in Windows Security.	請在 Windows 安全性視窗完成驗證。	Windows セキュリティで認証してください。
+Windows Hello unavailable. Set up a PIN in Windows sign-in options.	目前無法使用 Windows Hello。請先在 Windows 登入選項中設定 PIN。	Windows Hello が使用できません。サインイン オプションで PIN を設定してください。
+Verification failed or cancelled. Installation remains blocked.	驗證取消或未通過，仍然攔截。	認証失敗またはキャンセルのためブロックを継続します。
+Windows Hello did not complete. Installation remains blocked.	Windows Hello 驗證未完成，仍然攔截。	Windows Hello が完了していないためブロックを継続します。
+Continue installation	繼續安裝	導入を続行
+{0}	{0}	{0}
+{0} may not be found or may be a different version than the last one used.	找不到 {0}，或版本與上次使用時不同。	{0} may not be found or may be a different version than the last one used.
+{0} tabs are about to be opened.	即將開啟 {0} 個分頁。	{0} tabs are about to be opened.
+{data}	{data}	{data}
+"Alternate File Sources" were found for {0}}!	找到 {0} 的其他下載來源！	"Alternate File Sources" were found for {0}}!
+必ず起動前にDML、DMMの各設定ファイルなどをバックアップを取ってください。\n起動後は設定ファイルが置き換わります。\nバックアップを取るファイルがどれなのか分からない場合は起動しないでください。\n\nPlease be sure to back up the DML and DMM configuration files before starting the program.\nThe configuration file will be replaced after startup.\nIf you do not know which files to back up, do not start the program.	啟動前請務必備份 DML 與 DMM 設定檔。啟動後設定檔將被取代。若不確定該備份哪些檔案，請先不要啟動。	必ず起動前にDML、DMMの各設定ファイルなどをバックアップを取ってください。\n起動後は設定ファイルが置き換わります。\nバックアップを取るファイルがどれなのか分からない場合は起動しないでください。\n\nPlease be sure to back up the DML and DMM configuration files before starting the program.\nThe configuration file will be replaced after startup.\nIf you do not know which files to back up, do not start the program.
+次回からこのメッセージを表示しない / Don't show this message again.	下次不再顯示這則訊息	次回からこのメッセージを表示しない / Don't show this message again.
+初音ミク Project DIVA Mega Mix+ が見つかりませんでした。\nDivaMegaMix.exeを選択してください。\n\nHatsune Miku Project DIVA Mega Mix+ could not be found.\nPlease select DivaMegaMix.exe	找不到《初音未來 Project DIVA Mega Mix+》。請選擇 DivaMegaMix.exe。	初音ミク Project DIVA Mega Mix+ が見つかりませんでした。\nDivaMegaMix.exeを選択してください。\n\nHatsune Miku Project DIVA Mega Mix+ could not be found.\nPlease select DivaMegaMix.exe
+初期設定 / Setup	初始設定	初期設定 / Setup
+言語を選択 / Select Language	選擇語言	言語を選択 / Select Language
+設定ファイルのバックアップは取りましたね？\n起動後は設定ファイルが置き換わります。\n（まだ間に合います）\n\nHave you backed up your configuration files? \nThe configuration files will be replaced after startup. \n(You still have time)	已備份設定檔了嗎？啟動後設定檔會被取代。現在仍可先備份。	設定ファイルのバックアップは取りましたね？\n起動後は設定ファイルが置き換わります。\n（まだ間に合います）\n\nHave you backed up your configuration files? \nThe configuration files will be replaced after startup. \n(You still have time)
+A folder with the name of the mod you are trying to download already exists,\nbut we don't know if it's the same mod or a different version.\nDo you want to continue downloading?	已有同名資料夾，無法確認是否為同一模組或不同版本。要繼續下載嗎？	A folder with the name of the mod you are trying to download already exists,\nbut we don't know if it's the same mod or a different version.\nDo you want to continue downloading?
+A folder with the name of the mod you are trying to download already exists.	已有與要下載的模組同名的資料夾。	A folder with the name of the mod you are trying to download already exists.
+Add New Loadout	新增模組配置	Add New Loadout
+Adds a new loadout starting with all mods in the same current enabled state in alphanumeric order	依英數順序建立配置，沿用所有模組目前的啟用狀態	Adds a new loadout starting with all mods in the same current enabled state in alphanumeric order
+An unexpected error occurred while extracting the file.	解壓縮時發生未預期的錯誤。	An unexpected error occurred while extracting the file.
+API rate limit exceeded.	已超過 API 請求頻率限制。	API rate limit exceeded.
+Are you trying to install {0}?	要安裝 {0} 嗎？	Are you trying to install {0}?
+Automatic detection failed.	自動偵測失敗。	Automatic detection failed.
+Cancel	取消	Cancel
+Changes the name of the current loadout	變更目前配置的名稱	Changes the name of the current loadout
+Config.toml detected something unexpected.	config.toml 內容異常。	Config.toml detected something unexpected.
+config.toml exists in multiple directories.\nDo you want to continue processing anyway?	多個目錄中都有 config.toml。仍要繼續嗎？	config.toml exists in multiple directories.\nDo you want to continue processing anyway?
+config.toml is missing (NO_CONFIG_TOML)	缺少 config.toml（NO_CONFIG_TOML）	config.toml is missing (NO_CONFIG_TOML)
+config.toml is multipipe. (MULTI_CONFIG_TOML)	有多份 config.toml（MULTI_CONFIG_TOML）	config.toml is multipipe. (MULTI_CONFIG_TOML)
+config.toml missing.	缺少 config.toml。	config.toml missing.
+config.toml was found, but it is in a different folder.\nPlease check to see if it is in a duplicated folder.	在其他目錄找到 config.toml，請檢查資料夾是否重複巢狀。	config.toml was found, but it is in a different folder.\nPlease check to see if it is in a duplicated folder.
+Copy Current loadout	複製目前配置	Copy Current loadout
+Could not save mod file (mirror URL may exist)	無法儲存模組檔案，可能有其他下載連結。	Could not save mod file (mirror URL may exist)
+Delete Current Loadout	刪除目前配置	Delete Current Loadout
+Deletes current loadout and switches to first available one	刪除目前配置並切換到第一個可用配置	Deletes current loadout and switches to first available one
+Deployed to "{0}". \nPlease manually overwrite the existing application files.	已解壓至「{0}」。請手動更新檔案，避免用上游版覆蓋防護版。	Deployed to "{0}". \nPlease manually overwrite the existing application files.
+Did you notice?	你注意到了嗎？	Did you notice?
+DivaModLoader is not installed.	尚未安裝 DivaModLoader。	DivaModLoader is not installed.
+Do you want to continue downloading? \nClicking "No" will take you to the Mod page.	要繼續下載嗎？選「否」會開啟模組頁面。	Do you want to continue downloading? \nClicking "No" will take you to the Mod page.
+Do you want to continue the download?	要繼續下載嗎？	Do you want to continue the download?
+Do you want to delete the extracted folder in the temporary folder?	要刪除暫存區內的解壓資料夾嗎？	Do you want to delete the extracted folder in the temporary folder?
+Do you want to delete your current loadout?: {0}	要刪除目前的配置「{0}」嗎？	Do you want to delete your current loadout?: {0}
+Do you want to delete?	確定要刪除嗎？	Do you want to delete?
+Do you want to enable the one-click install feature?	要啟用一鍵安裝嗎？	Do you want to enable the one-click install feature?
+Do you want to enable the one-click install\nfeature available on GameBanana and DivaModArchive pages?\n(This will register the registry)\n\nThis registry is also referenced by tools other than this one (such as Rust4diva).	要啟用 GameBanana 和 DivaModArchive 的一鍵安裝嗎？這會寫入登錄檔，Rust4diva 等其他工具也會使用此設定。	Do you want to enable the one-click install\nfeature available on GameBanana and DivaModArchive pages?\n(This will register the registry)\n\nThis registry is also referenced by tools other than this one (such as Rust4diva).
+Do you want to exit setup?	要離開設定嗎？	Do you want to exit setup?
+Do you want to extract the necessary data from Hatsune Miku Project DIVA Mega Mix+?	要從《初音未來 Project DIVA Mega Mix+》擷取必要資料嗎？	Do you want to extract the necessary data from Hatsune Miku Project DIVA Mega Mix+?
+Do you want to remove the one-click install\nfeature available on GameBanana and DivaModArchive pages?\n(It will be removed from the registry)\n\nThis registry is also referenced by tools other than this one (such as Rust4diva).	要移除 GameBanana 和 DivaModArchive 的一鍵安裝功能嗎？這會移除登錄項目，Rust4diva 等其他工具也會使用此設定。	Do you want to remove the one-click install\nfeature available on GameBanana and DivaModArchive pages?\n(It will be removed from the registry)\n\nThis registry is also referenced by tools other than this one (such as Rust4diva).
+Does nothing.	不執行任何操作。	Does nothing.
+Don't be surprised.	請留意	Don't be surprised.
+Download MML\n(Open GitHub)	下載 MML（開啟 GitHub）	Download MML\n(Open GitHub)
+Edit Loadouts	編輯模組配置	Edit Loadouts
+Error	錯誤	Error
+Extract the ".{2}" file using the included {0}({1}).	使用內附的 {0}（{1}）解壓縮「.{2}」檔案。	Extract the ".{2}" file using the included {0}({1}).
+Failed to detect the optimal update.	無法判斷最合適的更新版本。	Failed to detect the optimal update.
+Failed to extract the compressed file (EXCEPTION)	解壓失敗（EXCEPTION）	Failed to extract the compressed file (EXCEPTION)
+Failed to extract the compressed file (SIZE_UNMATCH)	解壓失敗，大小不符（SIZE_UNMATCH）	Failed to extract the compressed file (SIZE_UNMATCH)
+Failed to extract the compressed file (SIZE_ZERO)	解壓失敗，大小為零（SIZE_ZERO）	Failed to extract the compressed file (SIZE_ZERO)
+Failed to extract the compressed file. (UNSUPPORTED)	解壓失敗，不支援此格式（UNSUPPORTED）	Failed to extract the compressed file. (UNSUPPORTED)
+Failed to extract the file. (DANGEROUS_FILE)	解壓失敗，含危險檔案（DANGEROUS_FILE）	Failed to extract the file. (DANGEROUS_FILE)
+Failed to write {0}	無法寫入 {0}	Failed to write {0}
+If this data is {0}, it will be overwritten to the specified directory.\nIf not, it will be moved to the same directory as the normal mod.	若資料為 {0}，會覆寫指定資料夾。其他資料將移至一般模組目錄。	If this data is {0}, it will be overwritten to the specified directory.\nIf not, it will be moved to the same directory as the normal mod.
+If you enable this mod, the game may fail to start.\nPlease rename the folder.	啟用此模組可能導致遊戲無法啟動。請重新命名資料夾。	If you enable this mod, the game may fail to start.\nPlease rename the folder.
+If you want to open the tab, edit the configuration file and restart.	若要開啟此分頁，請編輯設定檔並重新啟動。	If you want to open the tab, edit the configuration file and restart.
+In this debug mode, a text log will be opened upon successful completion. \nIf you find a bug, we would be very grateful if you could re-create the bug and send the log output\nafter completion to the developer personally via DM or similar. \n	偵錯模式完成後會開啟文字記錄。若遇到問題，請嘗試重現並私訊開發者提供已去除個資的記錄。	In this debug mode, a text log will be opened upon successful completion. \nIf you find a bug, we would be very grateful if you could re-create the bug and send the log output\nafter completion to the developer personally via DM or similar. \n
+Incorrect mod configuration (config.toml in a different folder)	模組結構錯誤，config.toml 位於其他資料夾。	Incorrect mod configuration (config.toml in a different folder)
+Information	資訊	Information
+Is it okay to end?\nIf you forcefully end, there is a possibility that the Mod files will become inconsistent.	確定要結束嗎？強制結束可能造成模組檔案不一致。	Is it okay to end?\nIf you forcefully end, there is a possibility that the Mod files will become inconsistent.
+Is MikuMikuLibrary installed?	已安裝 MikuMikuLibrary 嗎？	Is MikuMikuLibrary installed?
+Is that okay?	確定嗎？	Is that okay?
+It looks like you have {0} installed. Would you like to use it to extract ".{1}" files?\nUsing it will speed up the decompression process.	偵測到 {0}。要用它解壓「.{1}」檔案以加快速度嗎？	It looks like you have {0} installed. Would you like to use it to extract ".{1}" files?\nUsing it will speed up the decompression process.
+It may be a mod that you don't need.	此模組可能已不再需要。	It may be a mod that you don't need.
+Last update date of current version: {1}\nLast update date of version you are trying to install: {2}	目前版本最後更新於 {1}，待安裝版本最後更新於 {2}。	Last update date of current version: {1}\nLast update date of version you are trying to install: {2}
+Launch through Executable	直接啟動執行檔	Launch through Executable
+Launch through Steam	透過 Steam 啟動	Launch through Steam
+Launcher Options for Project DIVA Mega Mix+	Project DIVA Mega Mix+ 啟動選項	Launcher Options for Project DIVA Mega Mix+
+Launches the executable directly	直接執行遊戲程式	Launches the executable directly
+LinuxまたはMac OS、Steam Deckの仮想環境で\n簡単な動作確認はしておりますが、入念なチェックはしておりません。\n一部機能の制限をかけている場合や動作が不安定な機能があります。\n\n自己責任でご使用ください。\n\nI have carried out only basic functionality tests.\nin virtual environments on Linux or macOS and on the Steam Deck.\nhowever, I have not performed thorough checks.\nCertain features may be restricted or unstable.\n\nUse at your own risk.	上游僅在 Linux、macOS 虛擬環境及 Steam Deck 做過基本測試，功能可能受限或不穩定，請自行評估風險。	LinuxまたはMac OS、Steam Deckの仮想環境で\n簡単な動作確認はしておりますが、入念なチェックはしておりません。\n一部機能の制限をかけている場合や動作が不安定な機能があります。\n\n自己責任でご使用ください。\n\nI have carried out only basic functionality tests.\nin virtual environments on Linux or macOS and on the Steam Deck.\nhowever, I have not performed thorough checks.\nCertain features may be restricted or unstable.\n\nUse at your own risk.
+Looking for support!	支持開發	Looking for support!
+MikuMikuLibrary.dll is normally included in MikuMikuModel.7z.\nAfter downloading the file, continue with the setup.	MikuMikuLibrary.dll 通常包含在 MikuMikuModel.7z 中。請下載後繼續設定。	MikuMikuLibrary.dll is normally included in MikuMikuModel.7z.\nAfter downloading the file, continue with the setup.
+Mod configuration is incorrect (DOUBLE FOLDER)	模組結構錯誤，資料夾重複巢狀。	Mod configuration is incorrect (DOUBLE FOLDER)
+Mod configuration is incorrect (file exists in upper folder)	模組結構錯誤，上層資料夾含有其他檔案。	Mod configuration is incorrect (file exists in upper folder)
+multiple config.toml	有多份 config.toml	multiple config.toml
+Note: Directory paths that may contain personal information have been masked,\nbut this may not be perfect. \nPlease briefly check and search the log\nto make sure that no personal information is included.	可能包含個資的路徑已遮蔽，但仍可能遺漏。請先檢查記錄中是否含有個人資料。	Note: Directory paths that may contain personal information have been masked,\nbut this may not be perfect. \nPlease briefly check and search the log\nto make sure that no personal information is included.
+Open Directory	開啟資料夾	Open Directory
+Open Mod	開啟模組	Open Mod
+Please be careful when managing your save data.	管理存檔時請務必小心。	Please be careful when managing your save data.
+Please download the latest MikuMikuModel.7z.	請下載最新版 MikuMikuModel.7z。	Please download the latest MikuMikuModel.7z.
+Please install DivaModLoader by dropping the DivaModLoader file\nor by pressing the Update Check button.\n(If this error message appears even after dropping DivaModLoader,\nplease install it by pressing the Update Check button.)	請拖入 DivaModLoader 檔案或按「檢查更新」安裝。若拖入後仍顯示此錯誤，請使用「檢查更新」。	Please install DivaModLoader by dropping the DivaModLoader file\nor by pressing the Update Check button.\n(If this error message appears even after dropping DivaModLoader,\nplease install it by pressing the Update Check button.)
+Please make sure you clear the search in the mod list before proceeding.	請先清除模組清單中的搜尋條件。	Please make sure you clear the search in the mod list before proceeding.
+Please re-download the mod \nor check the page from which it was downloaded.	請重新下載模組，或檢查原下載頁面。	Please re-download the mod \nor check the page from which it was downloaded.
+Please read before asking a question.	提問前請先閱讀。	Please read before asking a question.
+Please try installing one or more mods!	請先安裝至少一個模組。	Please try installing one or more mods!
+Processing completed.	處理完成。	Processing completed.
+Processing failed.	處理失敗。	Processing failed.
+Remove the one-click install feature?	要移除一鍵安裝功能嗎？	Remove the one-click install feature?
+Rename Current Loadout	重新命名目前配置	Rename Current Loadout
+Run setup again?	要重新設定嗎？	Run setup again?
+Select Updata	選擇更新	Select Updata
+The {0} related settings used by the tool have been initialized.	已重設工具使用的 {0} 相關設定。	The {0} related settings used by the tool have been initialized.
+The contents may be the same as the following folder:\nFolder name:\n{0}	內容可能與下列資料夾相同：{0}	The contents may be the same as the following folder:\nFolder name:\n{0}
+The current {0} may be the same or newer version. \nProcessing will be stopped.	目前的 {0} 可能為相同或更新的版本，已停止處理。	The current {0} may be the same or newer version. \nProcessing will be stopped.
+The current version may be newer.\nWould you like to replace the current mod with the older version?\nOr install it as a separate mod?\n(Current version: {0}, version you attempted to install: {1})	目前版本可能較新。要以舊版取代，還是另外安裝？目前版本為 {0}，待安裝版本為 {1}。	The current version may be newer.\nWould you like to replace the current mod with the older version?\nOr install it as a separate mod?\n(Current version: {0}, version you attempted to install: {1})
+The currently displayed screen may differ from the settings.\nPlease try again later, \nor check that {0} is not open by another process.	畫面可能與設定不符。請稍後再試，或確認其他程式未開啟 {0}。	The currently displayed screen may differ from the settings.\nPlease try again later, \nor check that {0} is not open by another process.
+The extracted data will be placed in the {0} folder of this tool.\nThis process does not alter the data of the Hatsune Miku Project DIVA Mega Mix+ game.	擷取的資料會放入本工具的 {0} 資料夾，不會修改遊戲原始資料。	The extracted data will be placed in the {0} folder of this tool.\nThis process does not alter the data of the Hatsune Miku Project DIVA Mega Mix+ game.
+The extraction process has completed, but the file may not have been extracted correctly\nbecause its original size is different. \nDo you want to continue? \n\nIf you receive this error message repeatedly, please contact the developer.	解壓已完成，但檔案大小與預期不符。仍要繼續嗎？若反覆出現，請聯絡開發者。	The extraction process has completed, but the file may not have been extracted correctly\nbecause its original size is different. \nDo you want to continue? \n\nIf you receive this error message repeatedly, please contact the developer.
+The file path after decompression exceeds the OS(Windows) limit (PATH_LENGTH_OVER_LIMIT)	解壓後路徑超過 Windows 限制（PATH_LENGTH_OVER_LIMIT）	The file path after decompression exceeds the OS(Windows) limit (PATH_LENGTH_OVER_LIMIT)
+The functionality of this mod has been incorporated into {0}, so it may no longer be necessary. \nFor more information, please see the distributor's page.	此模組功能已整合至 {0}，可能不再需要。詳情請見發布頁。	The functionality of this mod has been incorporated into {0}, so it may no longer be necessary. \nFor more information, please see the distributor's page.
+The included {0} cannot be found.\nPlease re-download the tool.\n(Currently, only the included {0} version is supported.)	找不到內附的 {0}，請重新下載本工具。目前僅支援內附的 {0} 版本。	The included {0} cannot be found.\nPlease re-download the tool.\n(Currently, only the included {0} version is supported.)
+The mod name contains Japanese characters.	模組名稱含日文字元。	The mod name contains Japanese characters.
+The move process could not be performed because there are files and folders in the folder above config.toml. \nDo you want to delete the extracted folder in the temporary folder?	config.toml 的上層含有檔案或資料夾，無法移動。要刪除暫存區的解壓資料夾嗎？	The move process could not be performed because there are files and folders in the folder above config.toml. \nDo you want to delete the extracted folder in the temporary folder?
+The process is running in the background.	背景作業正在執行。	The process is running in the background.
+The selected {0} mods will be deleted. Are you sure?	將刪除選取的 {0} 個模組。確定嗎？	The selected {0} mods will be deleted. Are you sure?
+The selected {0} mods will be deleted. Are you sure? \nNote: These will be deleted directly, not in the trash.\n\nThis action cannot be undone.	將直接刪除選取的 {0} 個模組，不會移至資源回收筒，且無法復原。確定嗎？	The selected {0} mods will be deleted. Are you sure? \nNote: These will be deleted directly, not in the trash.\n\nThis action cannot be undone.
+The setup is not complete yet.	設定尚未完成。	The setup is not complete yet.
+The size of the compressed file or folder is zero.\nProcessing will end.	壓縮檔或資料夾大小為零，已停止處理。	The size of the compressed file or folder is zero.\nProcessing will end.
+The size of the directory you are trying to delete\nexceeds the set value {0}. \nPlease check to see if an unintended directory is being\ndeleted due to a malfunction of the tool! \n\nDirectory name to delete: {1}\nSize of the directory you are trying to delete: {2}	待刪除的目錄超過設定上限 {0}。請確認未誤選目錄！目錄為 {1}，大小為 {2}。	The size of the directory you are trying to delete\nexceeds the set value {0}. \nPlease check to see if an unintended directory is being\ndeleted due to a malfunction of the tool! \n\nDirectory name to delete: {1}\nSize of the directory you are trying to delete: {2}
+The size of your temporary folder has exceeded {0}.\n(Current size of temporary folder: {1}\n\nYou can change the size of the temporary folder that displays this warning in {2} of DMM.	暫存資料夾已超過 {0}，目前大小為 {1}。可在 DMM 的 {2} 調整警告門檻。	The size of your temporary folder has exceeded {0}.\n(Current size of temporary folder: {1}\n\nYou can change the size of the temporary folder that displays this warning in {2} of DMM.
+The temporary folder is large	暫存資料夾過大	The temporary folder is large
+The tool encountered logic that it did not anticipate!\nIf this message appears repeatedly, please contact the developer.\nI'll be happy with my head in my hands.\n\n(Sorry, but processing will be interrupted.)	發生未預期的狀況，已中止處理。若反覆出現，請聯絡開發者。	The tool encountered logic that it did not anticipate!\nIf this message appears repeatedly, please contact the developer.\nI'll be happy with my head in my hands.\n\n(Sorry, but processing will be interrupted.)
+The transfer process was terminated midway. \nIf the transfer was incomplete, please manually unzip the compressed folder and place it there. \n\n(Mod folder name: "{0}", Transfer process time: {1} seconds)	傳輸中斷。請檢查壓縮檔和目標目錄。模組資料夾為「{0}」，傳輸耗時 {1} 秒。	The transfer process was terminated midway. \nIf the transfer was incomplete, please manually unzip the compressed folder and place it there. \n\n(Mod folder name: "{0}", Transfer process time: {1} seconds)
+The update download is complete.	更新下載完成。	The update download is complete.
+the version at the URL may be newer. \nWould you like to update or download a new version? \n(Closing this message will cancel)	連結中的版本可能較新。要更新還是另行下載？關閉視窗即可取消。	the version at the URL may be newer. \nWould you like to update or download a new version? \n(Closing this message will cancel)
+There are 0 mods in the list!	清單中沒有模組！	There are 0 mods in the list!
+There are multiple mods with the same content	多個模組的內容相同	There are multiple mods with the same content
+There are no mod files in the folder.	資料夾內沒有模組檔案。	There are no mod files in the folder.
+There is a mysterious button, but it has no particular meaning to the user. \nHowever, in this mode, when you exit the tool, a text log that is not normally output will be output. \n(The log is initialized every time)	此偵錯模式會在退出工具時輸出文字記錄，每次啟動會重設記錄。	There is a mysterious button, but it has no particular meaning to the user. \nHowever, in this mode, when you exit the tool, a text log that is not normally output will be output. \n(The log is initialized every time)
+There may be duplicate folders.\nDo you want to move to the Mods folder\nwith the correct structure?\nPress No to abort and open the extracted folder.	可能有重複巢狀資料夾。要依正確結構移至 Mods 嗎？選「否」將中止並開啟解壓資料夾。	There may be duplicate folders.\nDo you want to move to the Mods folder\nwith the correct structure?\nPress No to abort and open the extracted folder.
+This action cannot be undone.	此操作無法復原。	This action cannot be undone.
+This feature was created primarily for the purpose of asking other users questions,\nbut in principle, no one knows about "conflicts between multiple mods." \nPlease understand that "conflicts between multiple mods" are\ngenerally something you will have to resolve yourself. \n\nThe basic idea is to first disable all mods to resolve conflicts between multiple mods,\nthen enable them one by one and check that they work, carefully identifying "which mod is causing the conflict." \nIn particular, if you have a large number of mods enabled, you will often not get a response even if you ask for help.	模組衝突通常需要自行排查。請先停用全部模組，再逐一啟用測試，找出衝突來源。提問時請提供可重現問題的最小模組組合。	This feature was created primarily for the purpose of asking other users questions,\nbut in principle, no one knows about "conflicts between multiple mods." \nPlease understand that "conflicts between multiple mods" are\ngenerally something you will have to resolve yourself. \n\nThe basic idea is to first disable all mods to resolve conflicts between multiple mods,\nthen enable them one by one and check that they work, carefully identifying "which mod is causing the conflict." \nIn particular, if you have a large number of mods enabled, you will often not get a response even if you ask for help.
+This file ({1}) is different from a normal mod file and may affect the overall operation of the mod. \nDo you want to update it?	此檔案（{1}）與一般模組不同，可能影響整體運作。要更新嗎？	This file ({1}) is different from a normal mod file and may affect the overall operation of the mod. \nDo you want to update it?
+This file is at risk of being extracted\nto an unexpected directory.\nThis tool will not extract it.\n\nPlease be careful if you extract it yourself.	此檔案可能解壓至非預期目錄，工具拒絕解壓。自行處理時請格外小心。	This file is at risk of being extracted\nto an unexpected directory.\nThis tool will not extract it.\n\nPlease be careful if you extract it yourself.
+This lists the Module that are currently ON.	列出已啟用的服裝模組。	This lists the Module that are currently ON.
+This lists the Song that are currently ON.	列出已啟用的歌曲。	This lists the Song that are currently ON.
+This logic is currently under development.	此功能仍在開發中。	This logic is currently under development.
+This logic is probably never going to be performed and is being considered for removal.	此功能可能不會使用，正考慮移除。	This logic is probably never going to be performed and is being considered for removal.
+This mod cannot be unzipped because the extracted file path is too long.\n\nStandard Windows maximum path length: {0} characters.\nExtracted path length: {1} characters.\n\nPlease move the directory where this tool is stored, or ask the mod author to shorten the folder name.	解壓後路徑過長。Windows 標準上限為 {0} 個字元，實際為 {1} 個字元。請移動本工具或請作者縮短資料夾名稱。	This mod cannot be unzipped because the extracted file path is too long.\n\nStandard Windows maximum path length: {0} characters.\nExtracted path length: {1} characters.\n\nPlease move the directory where this tool is stored, or ask the mod author to shorten the folder name.
+This mod contains adult content. Do you wish to continue? (Not for minors)	此模組包含成人內容，未成年人不宜。要繼續嗎？	This mod contains adult content. Do you wish to continue? (Not for minors)
+This mod may contain content that some users may find offensive or inappropriate. Do you wish to continue?	此模組可能含令人不適或不恰當的內容。要繼續嗎？	This mod may contain content that some users may find offensive or inappropriate. Do you wish to continue?
+This mod may have another file source.\nDo you want to open the mod page?	此模組可能有其他下載來源。要開啟模組頁面嗎？	This mod may have another file source.\nDo you want to open the mod page?
+This mod may have no effect even if it is turned on.	此模組即使啟用也可能無效。	This mod may have no effect even if it is turned on.
+This mod uses separate save data when enabled, so it may appear as if your save data has been erased.	啟用此模組會使用獨立存檔，原本的進度可能看起來像是被清除了。	This mod uses separate save data when enabled, so it may appear as if your save data has been erased.
+This operation cannot be performed until the current process is completed.	目前作業完成前無法執行此操作。	This operation cannot be performed until the current process is completed.
+This process may take a considerable amount of time.\nIs that alright?	此作業可能耗時較久。確定要繼續嗎？	This process may take a considerable amount of time.\nIs that alright?
+This tab cannot be opened because the setup is not complete.\nPlease check the text log at the bottom of the screen and complete the setup.	設定尚未完成，無法開啟此分頁。請查看畫面下方記錄並完成設定。	This tab cannot be opened because the setup is not complete.\nPlease check the text log at the bottom of the screen and complete the setup.
+This tab is currently unavailable due to configuration.	目前設定停用了此分頁。	This tab is currently unavailable due to configuration.
+To display the existing {0} of Hatsune Miku Project DIVA Mega Mix+, you must use MikuMikuLibrary(MikuMikuLibrary.dll) to extract the original data.\nIs MikuMikuLibrary(MikuMikuLibrary.dll) installed?	顯示遊戲既有的 {0} 需要使用 MikuMikuLibrary.dll 擷取原始資料。已安裝 MikuMikuLibrary 嗎？	To display the existing {0} of Hatsune Miku Project DIVA Mega Mix+, you must use MikuMikuLibrary(MikuMikuLibrary.dll) to extract the original data.\nIs MikuMikuLibrary(MikuMikuLibrary.dll) installed?
+Unable to download {0} using API.\nDo you want to open the {0} download page?	無法透過 API 下載 {0}。要開啟 {0} 的下載頁面嗎？	Unable to download {0} using API.\nDo you want to open the {0} download page?
+under development	開發中	under development
+Unsupported extension. Supported extensions are "zip", "rar", and "7z".	不支援此副檔名。支援 ZIP、RAR 和 7Z。	Unsupported extension. Supported extensions are "zip", "rar", and "7z".
+Update rollout complete.	更新部署完成。	Update rollout complete.
+Use {0} to extract the {1} file?	要使用 {0} 解壓 {1} 嗎？	Use {0} to extract the {1} file?
+Use {0}({1}) for decompression	使用 {0}（{1}）解壓縮	Use {0}({1}) for decompression
+Uses the Steam shortcut to launch	使用 Steam 捷徑啟動	Uses the Steam shortcut to launch
+Version Information	版本資訊	Version Information
+Wait a minute!	請稍候！	Wait a minute!
+Warning	警告	Warning
+We apologize for the inconvenience, but please download and update manually from the release page.	請從發布頁手動下載及更新。	We apologize for the inconvenience, but please download and update manually from the release page.
+We have entered a logic that was not originally intended to be included!	進入未預期的處理流程！	We have entered a logic that was not originally intended to be included!
+Welcome to the {0} tab!	歡迎使用 {0} 分頁！	Welcome to the {0} tab!
+Which version would you like to download?	要下載哪個版本？	Which version would you like to download?
+Would you like to back up\nthe current configuration files (DMM, DML)? \n\nNote: There is no function to automatically load backups. \nIf a configuration file is corrupted,\nyou will need to manually rename it to restore it. \nMod configuration files are not backed up.	要備份目前 DMM、DML 的設定檔嗎？設定損壞時須手動重新命名以還原，無自動載入功能。這不包含模組設定檔。	Would you like to back up\nthe current configuration files (DMM, DML)? \n\nNote: There is no function to automatically load backups. \nIf a configuration file is corrupted,\nyou will need to manually rename it to restore it. \nMod configuration files are not backed up.
+Yes.	是。	Yes.
+You are attempting to install a different version of {0}.	即將安裝 {0} 的其他版本。	You are attempting to install a different version of {0}.
+You can support the development of enomoto from the gift icon in the top‑right corner!\nEven a one‑time donation—rather than monthly—is absolutely welcome!\n(Yes, to the right of the Discord icon!)	可透過右上角 Discord 圖示旁的禮物按鈕贊助 Enomoto 的開發，也可單次贊助。	You can support the development of enomoto from the gift icon in the top‑right corner!\nEven a one‑time donation—rather than monthly—is absolutely welcome!\n(Yes, to the right of the Discord icon!)
+You cannot change the priority of the Mod while searching. Sorry.	搜尋期間無法變更模組優先順序。	You cannot change the priority of the Mod while searching. Sorry.
+You may already own the mod you are trying to download.	要下載的模組可能已存在。	You may already own the mod you are trying to download.
+You may already own the mod you are trying to install.	要安裝的模組可能已存在。	You may already own the mod you are trying to install.
+You may already own the version of the mod you are trying to download.	要下載的模組版本可能已存在。	You may already own the version of the mod you are trying to download.
+エラー / Error	錯誤	エラー / Error
+このツールを64bitマシン専用です。申し訳ありません。\n(もし何らかの方法でこれまで動作していた場合、詳しく教えてください)\n\nSorry, this tool is only for 64-bit machines.\n(If you have somehow managed to get it to work before, please let me know in detail)	此工具僅支援 64 位元電腦。	このツールを64bitマシン専用です。申し訳ありません。\n(もし何らかの方法でこれまで動作していた場合、詳しく教えてください)\n\nSorry, this tool is only for 64-bit machines.\n(If you have somehow managed to get it to work before, please let me know in detail)
+このツールを使用するには、「初音ミク Project DIVA MEGA39's+」がインストールされている必要があります。\nインストールされていることを確認してから再度実行してください。\n\nThis tool requires the installation of DivaMegaMix.exe.\nPlease make sure it is installed and then run it again.	請先安裝包含 DivaMegaMix.exe 的遊戲，再重新執行。	このツールを使用するには、「初音ミク Project DIVA MEGA39's+」がインストールされている必要があります。\nインストールされていることを確認してから再度実行してください。\n\nThis tool requires the installation of DivaMegaMix.exe.\nPlease make sure it is installed and then run it again.
+このツールをWindows専用です。申し訳ありません。\n(もし何らかの方法でこれまで動作していた場合、詳しく教えてください)\n\nSorry, this tool is for Windows only.\n(If you have somehow managed to get it to work before, please let me know in detail)	此工具僅支援 Windows。	このツールをWindows専用です。申し訳ありません。\n(もし何らかの方法でこれまで動作していた場合、詳しく教えてください)\n\nSorry, this tool is for Windows only.\n(If you have somehow managed to get it to work before, please let me know in detail)
+テスト版 / test version	測試版	テスト版 / test version
+メッセージウインドウの表示言語を選択してください。 \nSelect the display language for the message window.	請選擇訊息視窗的顯示語言。	メッセージウインドウの表示言語を選択してください。 \nSelect the display language for the message window.
+よろしいですか？ / Are you sure?	確定嗎？	よろしいですか？ / Are you sure?
+Cache Use	使用快取	キャッシュを使用
