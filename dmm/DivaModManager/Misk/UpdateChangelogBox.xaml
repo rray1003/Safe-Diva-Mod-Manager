@@ -1,10 +1,10 @@
 ﻿<Window x:Class="DivaModManager.Misk.UpdateChangelogBox"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:sd="clr-namespace:DivaModManager" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:DivaModManager.Common.Converters"
-        Title="Changelog" WindowStartupLocation="CenterScreen"
+        Title="{sd:Word 103}" WindowStartupLocation="CenterScreen"
         Background="#202020" ShowActivated="True" SizeToContent="WidthAndHeight" ResizeMode="NoResize"
         MinWidth="350" MinHeight="200">
     <Window.Resources>
@@ -79,19 +79,19 @@
 
         </DataGrid>
         <ScrollViewer Grid.Row="4" MaxHeight="150" VerticalScrollBarVisibility="Auto">
-        <TextBlock MaxWidth="500" Name="UpdateText" Padding="10" Foreground="White" VerticalAlignment="Center"  TextWrapping="Wrap" FontSize="15"/>
+        <StackPanel Name="TranslatedUpdate"><TextBlock MaxWidth="500" Name="UpdateText" Padding="10" Foreground="White" VerticalAlignment="Center"  TextWrapping="Wrap" FontSize="15"/></StackPanel>
         </ScrollViewer>
-        <TextBlock Name="Content" MaxWidth="500" FontFamily="{StaticResource DmmFont}" Grid.Row="5" Padding="10" Foreground="White" TextAlignment="Center" Text="Would you like to update?" VerticalAlignment="Center"  TextWrapping="Wrap" FontSize="16"/>
-        <TextBlock Name="SizeLabel" Grid.ColumnSpan="2" Grid.Row="6" VerticalAlignment="Center" Text="(Checking file size...)" Foreground="#f2f2f2" FontSize="14" FontWeight="SemiBold" TextAlignment="Center" Margin="15, 5, 10, 10"/>
+        <TextBlock Name="Content" MaxWidth="500" FontFamily="{StaticResource DmmFont}" Grid.Row="5" Padding="10" Foreground="White" TextAlignment="Center" Text="{sd:Word 104}" VerticalAlignment="Center"  TextWrapping="Wrap" FontSize="16"/>
+        <TextBlock Name="SizeLabel" Grid.ColumnSpan="2" Grid.Row="6" VerticalAlignment="Center" Text="{sd:Word 70}" Foreground="#f2f2f2" FontSize="14" FontWeight="SemiBold" TextAlignment="Center" Margin="15, 5, 10, 10"/>
         <Grid Grid.Row="7" Grid.Column="1" Margin="15, 10, 10, 15">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
-            <Button x:Name="YesButton" FontFamily="{StaticResource DmmFont}" Content="Yes" Background="#494949" Foreground="#f2f2f2" Height="25" Width="80" VerticalAlignment="Center" HorizontalAlignment="Center" Click="YesButton_Click" IsDefault="True" Grid.Column="0"/>
-            <Button x:Name="NoButton" FontFamily="{StaticResource DmmFont}" Content="No" Background="#494949" Foreground="#f2f2f2" Height="25" Width="80" VerticalAlignment="Center" HorizontalAlignment="Center" Click="NoButton_Click" Grid.Column="1"/>
-            <Button x:Name="SkipButton" FontFamily="{StaticResource DmmFont}" Visibility="Collapsed" Content="Skip Update" Background="#494949" Foreground="#f2f2f2" Height="25" Width="80" VerticalAlignment="Center" HorizontalAlignment="Center" Click="Skip_Button_Click" Grid.Column="2"/>
+            <Button x:Name="YesButton" FontFamily="{StaticResource DmmFont}" Content="{sd:Word 64}" Background="#494949" Foreground="#f2f2f2" Height="25" Width="80" VerticalAlignment="Center" HorizontalAlignment="Center" Click="YesButton_Click" IsDefault="True" Grid.Column="0"/>
+            <Button x:Name="NoButton" FontFamily="{StaticResource DmmFont}" Content="{sd:Word 65}" Background="#494949" Foreground="#f2f2f2" Height="25" Width="80" VerticalAlignment="Center" HorizontalAlignment="Center" Click="NoButton_Click" Grid.Column="1"/>
+            <Button x:Name="SkipButton" FontFamily="{StaticResource DmmFont}" Visibility="Collapsed" Content="{sd:Word 105}" Background="#494949" Foreground="#f2f2f2" Height="25" Width="80" VerticalAlignment="Center" HorizontalAlignment="Center" Click="Skip_Button_Click" Grid.Column="2"/>
         </Grid>
     </Grid>
 </Window>

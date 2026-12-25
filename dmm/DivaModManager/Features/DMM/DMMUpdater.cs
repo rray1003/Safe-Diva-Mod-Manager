@@ -116,7 +116,7 @@ namespace DivaModManager.Features.DMM
                         update.MoveInfoList.Add(mv);
                         if(!await Extractor.ExtractMain(update))return false;
                         var extractDir=mv.FullPathResult;
-                        GuardDialog.Tell("已將 Enomoto 原版解壓至獨立資料夾。原版未包含 Safe Diva Mod Manager 的防護，請勿覆蓋目前的安裝。");
+                        GuardDialog.Tell(Locale.Pick("已將 Enomoto 原版解壓至獨立資料夾。原版未包含 Safe Diva Mod Manager 的防護，請勿覆蓋目前的安裝。","Enomoto's build was extracted separately. It lacks this fork's protection. Do not overwrite this installation.","Enomoto 版を別に展開しました。保護機能がないため本ツールを上書きしないでください。"));
                         if (App.Current.Dispatcher.Invoke(() => WindowHelper.DMMWindowOpen(90)) == WindowHelper.WindowCloseStatus.Yes)
                         {
                             ProcessHelper.TryStartProcess(extractDir);
@@ -165,7 +165,7 @@ namespace DivaModManager.Features.DMM
             catch(Exception e)
             {
                 Shield.Remove(path);
-                if(e is not OperationCanceledException) GuardDialog.Tell("下載原版更新失敗。\n"+e.Message);
+                if(e is not OperationCanceledException) GuardDialog.Tell(Locale.Pick("下載原版更新失敗。\n","Upstream download failed.\n","上流版のダウンロード失敗。\n")+e.Message);
                 return null;
             }
             finally {progressBox.finished=true;progressBox.Close();}

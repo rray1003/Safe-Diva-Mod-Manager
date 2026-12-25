@@ -4,6 +4,7 @@ using Microsoft.Win32;
 using Octokit;
 using System;
 using System.Media;
+using System.Linq;
 using System.Net.Http;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
@@ -46,12 +47,14 @@ namespace DivaModManager.Misk
             }
             ChangesGrid.ItemsSource = update.Changes;
             Title = $"{packageName} Changelog";
-            VersionLabel.Content = $"Update: {update.Title} {update.Version}";
+            VersionLabel.Content = Locale.Pick("更新：","Update: ","更新：") + $"{update.Title} {update.Version}";
             Text.Text = text;
             // Format/Remove html tags
-            update.Text = update.Text.Replace("<br>", "\n").Replace("&nbsp;", " ");
+            update.Text = (update.Text ?? "").Replace("<br>", "\n").Replace("&nbsp;", " ");
             UpdateText.Text = Regex.Replace(update.Text, "<.*?>", string.Empty);
-            if (UpdateText.Text.Length == 0)
+            var summary = UpdateText.Text + "\n" + string.Join("\n", update.Changes?.Select(row => row?.Text) ?? Array.Empty<string>());
+            if (!string.IsNullOrWhiteSpace(summary)) TranslatedUpdate.Children.Insert(0,Locale.Panel(summary));
+            if (string.IsNullOrWhiteSpace(UpdateText.Text))
                 UpdateText.Visibility = Visibility.Collapsed;
             if (skip)
                 SkipButton.Visibility = Visibility.Visible;
@@ -95,11 +98,12 @@ namespace DivaModManager.Misk
                 PreviewImage.Visibility = Visibility.Visible;
             }
             Title = $"{packageName} Changelog";
-            VersionLabel.Content = $"Update: {release.Name}";
+            VersionLabel.Content = Locale.Pick("更新：","Update: ","更新：") + $"{release.Name}";
             Text.Text = text;
             // Format/Remove html tags
             UpdateText.Text = release.Body;
-            if (UpdateText.Text.Length == 0)
+            if (!string.IsNullOrWhiteSpace(UpdateText.Text)) TranslatedUpdate.Children.Insert(0,Locale.Panel(UpdateText.Text));
+            if (string.IsNullOrWhiteSpace(UpdateText.Text))
                 UpdateText.Visibility = Visibility.Collapsed;
             if (skip)
                 SkipButton.Visibility = Visibility.Visible;
@@ -154,7 +158,9 @@ namespace DivaModManager.Misk
             Title = $"{packageName}";
             VersionLabel.Visibility = Visibility.Collapsed;
             Text.Text = text;
-            UpdateText.Visibility = Visibility.Collapsed;
+            UpdateText.Text = post.Text;
+            if (!string.IsNullOrWhiteSpace(UpdateText.Text)) TranslatedUpdate.Children.Insert(0,Locale.Panel(UpdateText.Text));
+            else UpdateText.Visibility = Visibility.Collapsed;
             if (skip)
                 SkipButton.Visibility = Visibility.Visible;
             else

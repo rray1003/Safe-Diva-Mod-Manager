@@ -66,9 +66,9 @@ namespace DivaModManager
         #endregion
 
         private FlowDocument defaultFlow = new();
-        private string defaultText = "Welcome to Safe Diva Mod Manager! (Based on DivaModManager by Enomoto)\n\n" +
+        private string defaultText = Locale.Pick("歡迎使用 Safe Diva Mod Manager（基於 Enomoto 版）！\n\n在模組上按右鍵，設定作者、版本和日期，或使用取得中繼資料功能確認 GameBanana 或 DivaModArchive 網址。","Welcome to Safe Diva Mod Manager! (Based on DivaModManager by Enomoto)\n\n" +
             "To show metadata here:\nRight Click Row > Configure Mod and add author, version, and/or date fields" +
-            "\nand/or Right Click Row > Fetch Metadata and confirm the GameBanana or DivaModArchive URL of the mod";
+            "\nand/or Right Click Row > Fetch Metadata and confirm the GameBanana or DivaModArchive URL of the mod","Safe Diva Mod Manager（Enomoto 版ベース）へようこそ！\n\nMOD を右クリックして作者、バージョン、日付を設定するか、メタデータ取得から GameBanana または DivaModArchive の URL を確認してください。");
         ListSortDirection direction = ListSortDirection.Ascending;
         // Modsフォルダ監視
         private DMMFileSystemWatcher ModsWatcher;
@@ -121,7 +121,7 @@ namespace DivaModManager
 
         public MainWindow(StartupEventArgs e) : this()
         {
-            this.Title = $"Safe Diva Mod Manager 1.6  ·  安裝前防護已啟用  |  Enomoto {App.Version}{App.TestVersion}";
+            this.Title = $"Safe Diva Mod Manager 1.7  ·  {Locale.Pick("安裝前防護已啟用","Pre-install checks enabled","導入前チェック有効")}  |  Enomoto {App.Version}{App.TestVersion}";
             if (Logger.Mode == Features.Debug.Logger.DEBUG_MODE.DEVELOPER)
             {
                 this.DebugTabItem.Header = $"Developer";
@@ -143,6 +143,12 @@ namespace DivaModManager
         public MainWindow([CallerMemberName] string caller = "")
         {
             InitializeComponent();
+            Locale.Options(OptionGrid);
+            managerUpdate=new ManagerUpdate(this,(Grid)Content);
+            var updateButton=new Button{Style=null,Content=Locale.Pick("檢查防護版更新","Check Safe Diva updates","保護版の更新を確認"),FontSize=16,Margin=new Thickness(10,6,10,6)};
+            Grid.SetColumn(updateButton,3);
+            OptionGrid.Children.Add(updateButton);
+            updateButton.Click+=async (_,_)=>await managerUpdate.Check(true);
 
             string MeInfo = Logger.GetMeInfo(new StackFrame());
             string ParamInfo = $"caller:{caller}, id:{Thread.CurrentThread.ManagedThreadId}";
@@ -311,6 +317,7 @@ namespace DivaModManager
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
+        readonly ManagerUpdate managerUpdate;
         private async void MainWindow_Loaded(object sender, RoutedEventArgs e)
         {
             string MeInfo = Logger.GetMeInfo(new StackFrame());
@@ -318,12 +325,6 @@ namespace DivaModManager
             Logger.WriteLine(string.Join(" ", MeInfo, $"Start."), LoggerType.Debug, param: ParamInfo);
 
             await App.Current.Dispatcher.InvokeAsync(() => OnFirstOpenAsync());
-            if (!Global.IsWine && Global.ConfigToml.DivaModManagerUpdateCheck)
-            {
-                Logger.WriteLine("Checking for DivaModManager by Enomoto update...", LoggerType.Info);
-                if (await DMMUpdater.CheckForDMMUpdate(new CancellationTokenSource()))
-                    Close();
-            }
             if (!Global.IsWine && Global.ConfigToml.DivaModLoaderUpdateCheck)
             {
                 Logger.WriteLine("Checking for DivaModLoader update...", LoggerType.Info);
@@ -333,6 +334,7 @@ namespace DivaModManager
             CheckTemporaryDirectorySize();
 
             Global.IsMainWindowLoaded = true;
+            if(!Global.IsWine && ManagerUpdate.Automatic && Global.ConfigToml.DivaModManagerUpdateCheck) _=managerUpdate.Check(false);
 
             if (Global.ConfigJson.IsNew)
                 await ConfigJson.UpdateConfigAsync();
@@ -873,9 +875,9 @@ namespace DivaModManager
                     {
                         backup=await Task.Run(SaveVault.Snapshot);
                         await Task.Run(()=>Impact.CheckLaunch(Global.ModsFolder));
-                        if(backup==null && MessageBox.Show(this,"未找到支援的存檔，這次無法建立備份。首次遊玩可能尚無存檔。若原本有進度，請先取消並核對位置。\n\n仍要啟動嗎？","存檔保護",MessageBoxButton.YesNo,MessageBoxImage.Warning,MessageBoxResult.No)!=MessageBoxResult.Yes)return;
+                        if(backup==null && MessageBox.Show(this,Locale.Pick("未找到支援的存檔，這次無法建立備份。首次遊玩可能尚無存檔。若原本有進度，請先取消並核對位置。\n\n仍要啟動嗎？","No supported saves were found. No backup was made. If you had progress, cancel and check the location. A first launch may have no saves.\n\nLaunch anyway?","対応セーブがなくバックアップを作成できません。初回はセーブがない場合があります。進行データがある場合は中止して場所を確認してください。\n\n起動しますか？"),Locale.Pick("存檔保護","Save protection","セーブ保護"),MessageBoxButton.YesNo,MessageBoxImage.Warning,MessageBoxResult.No)!=MessageBoxResult.Yes)return;
                     }
-                    catch(Exception error){GuardDialog.Tell("遊戲啟動前檢查未通過，已停止啟動。\n"+error.Message);return;}
+                    catch(Exception error){GuardDialog.Tell(Locale.Pick("遊戲啟動前檢查未通過，已停止啟動。\n","Pre-launch checks failed. Launch stopped.\n","起動前の検査に失敗したため起動を中止しました。\n")+error.Message);return;}
                     finally{LaunchButton.IsEnabled=true;}
                     Logger.WriteLine($"Launching {path}", LoggerType.Info);
                     var ps = new ProcessStartInfo(path)
@@ -1283,6 +1285,7 @@ namespace DivaModManager
                 //await ModUpdater.CheckForUpdates(Global.config.Configs[Global.config.CurrentGame].ModsFolder, this, false);
 
                 // Update Checkボタンなら設定ファイルを参照しない
+                await managerUpdate.Check(true);
                 Logger.WriteLine("Checking for DivaModManager by Enomoto update...", LoggerType.Info);
                 if (await DMMUpdater.CheckForDMMUpdate(new CancellationTokenSource()))
                     Close();    // DMMeDownloadで展開、手動更新のためCloseしない
@@ -1397,12 +1400,12 @@ namespace DivaModManager
                 var para = new Paragraph();
                 var text = string.Empty;
                 if (config != null && config.ContainsKey("author") && (config["author"] as string).Length > 0)
-                    text += $"Author: {config["author"]}\n";
+                    text += $"{Locale.T("Author")}: {config["author"]}\n";
                 else if (metadata != null)
                 {
                     if (metadata.submitter != null)
                     {
-                        para.Inlines.Add($"Submitter: ");
+                        para.Inlines.Add(Locale.Pick("投稿者：","Submitter: ","投稿者："));
                         if (metadata.avi != null && metadata.avi.ToString().Length > 0)
                         {
                             BitmapImage bm = ImageCacheManager.GetCachedBitmap(metadata.avi);
@@ -1431,12 +1434,12 @@ namespace DivaModManager
                 }
                 if (config != null && config.ContainsKey("version") && (config["version"] as string).Length > 0)
                 {
-                    text += $"Version: {config["version"]}";
+                    text += $"{Locale.T("Version")}: {config["version"]}";
                     if (config.ContainsKey("date") && config["date"].ToString().Length > 0)
                         text += "\n";
                 }
                 if (config != null && config.ContainsKey("date") && config["date"].ToString().Length > 0)
-                    text += $"Date: {config["date"]}";
+                    text += $"{Locale.T("Date")}: {config["date"]}";
                 if (metadata != null && !string.IsNullOrEmpty(metadata.cat))
                 {
                     if (!string.IsNullOrWhiteSpace(text))
@@ -1446,7 +1449,7 @@ namespace DivaModManager
                     }
                     text = string.Empty;
                     para = new Paragraph();
-                    para.Inlines.Add("Category: ");
+                    para.Inlines.Add(Locale.T("Category")+": ");
                     if (metadata.caticon != null && metadata.caticon.ToString().Length > 0)
                     {
                         BitmapImage bm = ImageCacheManager.GetCachedBitmap(metadata.caticon);
@@ -1464,11 +1467,11 @@ namespace DivaModManager
                     text += "\n";
 
                 if (config != null && config.ContainsKey("description") && (config["description"] as string).Length > 0)
-                    text += $"Description: {config["description"]}\n";
+                    text += $"{Locale.T("Description")}: {config["description"]}\n";
                 else if (metadata != null && metadata.description != null && metadata.description.Length > 0)
-                    text += $"Description: {metadata.description}\n";
+                    text += $"{Locale.T("Description")}: {metadata.description}\n";
                 if (metadata != null && metadata.homepage != null && metadata.homepage.ToString().Length > 0)
-                    text += $"Home Page: {metadata.homepage}";
+                    text += Locale.Pick("首頁：","Home Page: ","ホームページ：")+metadata.homepage;
                 if (!string.IsNullOrWhiteSpace(text))
                 {
                     var init = ConvertToFlowParagraph(text);
@@ -1589,6 +1592,8 @@ namespace DivaModManager
                     ThumbnailCountRect.Visibility = Visibility.Visible;
                     ThumbnailCountText.Visibility = Visibility.Visible;
                 }
+                var prose=config!=null && config.TryGetValue("description",out var desc) && desc is string local && local.Length>0 ? local : metadata?.description;
+                Locale.Add(DescriptionWindow.Document,prose);
                 DescriptionWindow.ScrollToHome();
             }
         }
@@ -1889,7 +1894,7 @@ namespace DivaModManager
 
         private async void MoreInfo_Click(object sender, RoutedEventArgs e)
         {
-            GBHomepageButton.Content = $"{(GBTypeBox.SelectedValue as ComboBoxItem).Content.ToString().Trim().TrimEnd('s')} Page";
+            GBHomepageButton.Content = Locale.Code!="EN"?Locale.T("Mod Page"):$"{(GBTypeBox.SelectedValue as ComboBoxItem).Content.ToString().Trim().TrimEnd('s')} Page";
             Button button = sender as Button;
             var item = button.DataContext as GameBananaRecord;
             if (item.IsNsfw)
@@ -1923,8 +1928,10 @@ namespace DivaModManager
             GBMediaPanel.DataContext = button.DataContext;
             GBDescText.ScrollToHome();
             var text = "";
-            text += item.ConvertedText;
+            var body = string.IsNullOrWhiteSpace(item.Text) ? null : item.ConvertedText;
+            text += string.IsNullOrWhiteSpace(body) ? item.Description : body;
             GBDescText.Document = ConvertToFlowDocument(text);
+            Locale.Add(GBDescText.Document,text);
             GBImageLeft.IsEnabled = true;
             GBImageRight.IsEnabled = true;
             GBBigImageLeft.IsEnabled = true;
@@ -1980,7 +1987,7 @@ namespace DivaModManager
                 }
             }
 
-            DMAHomepageButton.Content = $"Mod Page";
+            DMAHomepageButton.Content = Locale.T("Mod Page");
             Button button = sender as Button;
             var item = button.DataContext as DivaModArchivePost;
             DMADescPanel.DataContext = button.DataContext;
@@ -1989,6 +1996,7 @@ namespace DivaModManager
             var text = "";
             text += item.Text;
             DMADescText.Document = ConvertToFlowDocument(text);
+            Locale.Add(DMADescText.Document,text);
             DMAImageLeft.IsEnabled = true;
             DMAImageRight.IsEnabled = true;
             DMABigImageLeft.IsEnabled = true;
@@ -2247,7 +2255,7 @@ namespace DivaModManager
                                     GBLoadingBar.Visibility = Visibility.Collapsed;
                                     GBErrorPanel.Visibility = Visibility.Visible;
                                     GBBrowserRefreshButton.Visibility = Visibility.Visible;
-                                    GBBrowserMessage.Text = "Uh oh! Something went wrong while deserializing the categories...";
+                                    GBBrowserMessage.Text = Locale.Pick("無法解析分類。","Could not read categories.","カテゴリーを読み取れません。");
                                     return;
                                 }
                                 cats[(GameFilter)gameCounter][(Features.Feed.TypeFilter)counter] = cats[(GameFilter)gameCounter][(Features.Feed.TypeFilter)counter].Concat(response).ToList();
@@ -2426,7 +2434,7 @@ namespace DivaModManager
                 GBErrorPanel.Visibility = Visibility.Collapsed;
                 GBLoadingBar.Visibility = Visibility.Visible;
                 GBFeedBox.Visibility = Visibility.Collapsed;
-                GBPageText.Text = $"Page {page}";
+                GBPageText.Text = Locale.Pick($"第 {page} 頁",$"Page {page}",$"{page} ページ");
             });
 
             try
@@ -2497,7 +2505,7 @@ namespace DivaModManager
                     GBErrorPanel.Visibility = Visibility.Visible;
                     GBBrowserRefreshButton.Visibility = Visibility.Collapsed;
                     GBBrowserMessage.Visibility = Visibility.Visible;
-                    GBBrowserMessage.Text = "DivaModManager by Enomoto couldn't find any mods.";
+                    GBBrowserMessage.Text = Locale.Pick("找不到模組。","No mods found.","MOD が見つかりません。");
                 }
                 GBPageBox.ItemsSource = Enumerable.Range(1, (int)FeedGenerator.CurrentFeed.TotalPages);
                 await Dispatcher.InvokeAsync(async () =>
@@ -2554,7 +2562,7 @@ namespace DivaModManager
                 DMAErrorPanel.Visibility = Visibility.Collapsed;
                 DMALoadPanel.Visibility = Visibility.Visible;
                 DMAFeedBox.Visibility = Visibility.Collapsed;
-                DMAPage.Text = $"Page {DMApage}";
+                DMAPage.Text = Locale.Pick($"第 {DMApage} 頁",$"Page {DMApage}",$"{DMApage} ページ");
             });
             try
             {
@@ -2620,7 +2628,7 @@ namespace DivaModManager
                         DMAErrorPanel.Visibility = Visibility.Visible;
                         DMABrowserRefreshButton.Visibility = Visibility.Collapsed;
                         DMABrowserMessage.Visibility = Visibility.Visible;
-                        DMABrowserMessage.Text = "DivaModManager by Enomoto couldn't find any mods.";
+                        DMABrowserMessage.Text = Locale.Pick("找不到模組。","No mods found.","MOD が見つかりません。");
                     }
                     DMAPageBox.ItemsSource = Enumerable.Range(1, (int)DMAFeedGenerator.CurrentFeed.TotalPages);
                     DMAPageBox.SelectedValue = DMApage;

@@ -259,6 +259,7 @@ namespace DivaModManager.Common.MessageWindow
         public string Info_EN { get; set; }
         public string Info()
         {
+            if(Locale.Code=="TW")return WindowList.ReplaceMessage(Locale.T(Info_EN), replaceList);
             if (Global.ConfigToml == null) return WindowList.ReplaceMessage(Info_EN, replaceList);
             else if (Global.ConfigToml.Language == ConfigTomlDmm.Lang.JP.ToString()) return WindowList.ReplaceMessage(Info_JP, replaceList);
             else if (Global.ConfigToml.Language == ConfigTomlDmm.Lang.EN.ToString()) return WindowList.ReplaceMessage(Info_EN, replaceList);
@@ -270,6 +271,7 @@ namespace DivaModManager.Common.MessageWindow
         public string Context_EN { get; set; }
         public string Context()
         {
+            if(Locale.Code=="TW")return WindowList.ReplaceMessage(Locale.T(Context_EN), replaceList);
             if (Global.ConfigToml.Language == ConfigTomlDmm.Lang.JP.ToString())
                 return WindowList.ReplaceMessage(Context_JP, replaceList);
             else if (Global.ConfigToml.Language == ConfigTomlDmm.Lang.EN.ToString())
@@ -286,6 +288,7 @@ namespace DivaModManager.Common.MessageWindow
         public string WindowTitle_EN { get; set; }
         public string WindowTitle()
         {
+            if(Locale.Code=="TW")return WindowList.ReplaceMessage(Locale.T(WindowTitle_EN), replaceList);
             if (Global.ConfigToml == null) return WindowList.ReplaceMessage(WindowTitle_EN, replaceList);
             else if (Global.ConfigToml.Language == ConfigTomlDmm.Lang.JP.ToString()) return WindowList.ReplaceMessage(WindowTitle_JP, replaceList);
             else if (Global.ConfigToml.Language == ConfigTomlDmm.Lang.EN.ToString()) return WindowList.ReplaceMessage(WindowTitle_EN, replaceList);
@@ -298,6 +301,7 @@ namespace DivaModManager.Common.MessageWindow
         public string Button_1_EN { get; set; }
         public string Button_1()
         {
+            if(Locale.Code=="TW")return Locale.T(Button_1_EN);
             if (Global.ConfigToml.Language == ConfigTomlDmm.Lang.JP.ToString()) return Button_1_JP;
             else if (Global.ConfigToml.Language == ConfigTomlDmm.Lang.EN.ToString()) return Button_1_EN;
             else return string.Empty;
@@ -309,6 +313,7 @@ namespace DivaModManager.Common.MessageWindow
         public string Button_2_EN { get; set; }
         public string Button_2()
         {
+            if(Locale.Code=="TW")return Locale.T(Button_2_EN);
             if (Global.ConfigToml.Language == ConfigTomlDmm.Lang.JP.ToString()) return Button_2_JP;
             else if (Global.ConfigToml.Language == ConfigTomlDmm.Lang.EN.ToString()) return Button_2_EN;
             else return string.Empty;
@@ -320,6 +325,7 @@ namespace DivaModManager.Common.MessageWindow
         public string Button_3_EN { get; set; }
         public string Button_3()
         {
+            if(Locale.Code=="TW")return Locale.T(Button_3_EN);
             if (Global.ConfigToml.Language == ConfigTomlDmm.Lang.JP.ToString()) return Button_3_JP;
             else if (Global.ConfigToml.Language == ConfigTomlDmm.Lang.EN.ToString()) return Button_3_EN;
             else return string.Empty;
@@ -331,6 +337,7 @@ namespace DivaModManager.Common.MessageWindow
         public string Check_1_EN { get; set; }
         public string Check_1()
         {
+            if(Locale.Code=="TW")return WindowList.ReplaceMessage(Locale.T(Check_1_EN), replaceList);
             if (Global.ConfigToml.Language == ConfigTomlDmm.Lang.JP.ToString()) return WindowList.ReplaceMessage(Check_1_JP, replaceList);
             else if (Global.ConfigToml.Language == ConfigTomlDmm.Lang.EN.ToString()) return WindowList.ReplaceMessage(Check_1_EN, replaceList);
             else return string.Empty;

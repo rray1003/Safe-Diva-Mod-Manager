@@ -23,43 +23,43 @@
             <RowDefinition MinHeight="200"/>
         </Grid.RowDefinitions>
         <ComboBox Grid.Column="0" Margin="5" FontFamily="{StaticResource DmmFont}" Name="ModFilterComboBox" DropDownClosed="ModFilterComboBox_DropDownClosed">
-            <ComboBoxItem Content="Mod Filter" />
-            <ComboBoxItem Content="BASE"/>
-            <ComboBoxItem Content="Mod" IsSelected="True"/>
+            <ComboBoxItem ContentTemplate="{StaticResource LabelTemplate}" Content="Mod Filter" />
+            <ComboBoxItem ContentTemplate="{StaticResource LabelTemplate}" Content="BASE"/>
+            <ComboBoxItem ContentTemplate="{StaticResource LabelTemplate}" Content="Mod" IsSelected="True"/>
         </ComboBox>
         <ComboBox Grid.Column="1" Margin="5" FontFamily="{StaticResource DmmFont}" Name="TypeFilterComboBox" DropDownClosed="TypeFilterComboBox_DropDownClosed">
-            <ComboBoxItem Content="Type Filter"/>
-            <ComboBoxItem Content="module" IsSelected="True"/>
-            <ComboBoxItem Content="custumize"/>
+            <ComboBoxItem ContentTemplate="{StaticResource LabelTemplate}" Content="Type Filter"/>
+            <ComboBoxItem ContentTemplate="{StaticResource LabelTemplate}" Content="module" IsSelected="True"/>
+            <ComboBoxItem ContentTemplate="{StaticResource LabelTemplate}" Content="custumize"/>
         </ComboBox>
         <!-- todo: enumを参照するようにする -->
         <ComboBox Grid.Column="2" Margin="5" FontFamily="{StaticResource DmmFont}" Name="CharaFilterComboBox" DropDownClosed="CharaFilterComboBox_DropDownClosed">
-            <ComboBoxItem Content="Chara Filter" IsSelected="True"/>
-            <ComboBoxItem Content="MIKU"/>
-            <ComboBoxItem Content="RIN"/>
-            <ComboBoxItem Content="LEN"/>
-            <ComboBoxItem Content="LUKA"/>
-            <ComboBoxItem Content="MEIKO"/>
-            <ComboBoxItem Content="KAITO"/>
-            <ComboBoxItem Content="TETO"/>
-            <ComboBoxItem Content="NERU"/>
-            <ComboBoxItem Content="HAKU"/>
-            <ComboBoxItem Content="SAKINE"/>
-            <ComboBoxItem Content="ALL"/>
-            <ComboBoxItem Content="OTHER"/>
+            <ComboBoxItem ContentTemplate="{StaticResource LabelTemplate}" Content="Chara Filter" IsSelected="True"/>
+            <ComboBoxItem ContentTemplate="{StaticResource LabelTemplate}" Content="MIKU"/>
+            <ComboBoxItem ContentTemplate="{StaticResource LabelTemplate}" Content="RIN"/>
+            <ComboBoxItem ContentTemplate="{StaticResource LabelTemplate}" Content="LEN"/>
+            <ComboBoxItem ContentTemplate="{StaticResource LabelTemplate}" Content="LUKA"/>
+            <ComboBoxItem ContentTemplate="{StaticResource LabelTemplate}" Content="MEIKO"/>
+            <ComboBoxItem ContentTemplate="{StaticResource LabelTemplate}" Content="KAITO"/>
+            <ComboBoxItem ContentTemplate="{StaticResource LabelTemplate}" Content="TETO"/>
+            <ComboBoxItem ContentTemplate="{StaticResource LabelTemplate}" Content="NERU"/>
+            <ComboBoxItem ContentTemplate="{StaticResource LabelTemplate}" Content="HAKU"/>
+            <ComboBoxItem ContentTemplate="{StaticResource LabelTemplate}" Content="SAKINE"/>
+            <ComboBoxItem ContentTemplate="{StaticResource LabelTemplate}" Content="ALL"/>
+            <ComboBoxItem ContentTemplate="{StaticResource LabelTemplate}" Content="OTHER"/>
         </ComboBox>
         <ComboBox Grid.Column="3" Margin="5" FontFamily="{StaticResource DmmFont}" Name="KeyFilterComboBox" DropDownClosed="KeyFilterComboBox_DropDownClosed">
-            <ComboBoxItem Content="Key Filter"/>
-            <ComboBoxItem Content="xxx.xxx.attr"/>
-            <ComboBoxItem Content="xxx.xxx.chara"/>
-            <ComboBoxItem Content="xxx.xxx.cos" IsSelected="True"/>
-            <ComboBoxItem Content="xxx.xxx.id"/>
-            <ComboBoxItem Content="xxx.xxx.name"/>
-            <ComboBoxItem Content="xxx.xxx.sort_index"/>
+            <ComboBoxItem ContentTemplate="{StaticResource LabelTemplate}" Content="Key Filter"/>
+            <ComboBoxItem ContentTemplate="{StaticResource LabelTemplate}" Content="xxx.xxx.attr"/>
+            <ComboBoxItem ContentTemplate="{StaticResource LabelTemplate}" Content="xxx.xxx.chara"/>
+            <ComboBoxItem ContentTemplate="{StaticResource LabelTemplate}" Content="xxx.xxx.cos" IsSelected="True"/>
+            <ComboBoxItem ContentTemplate="{StaticResource LabelTemplate}" Content="xxx.xxx.id"/>
+            <ComboBoxItem ContentTemplate="{StaticResource LabelTemplate}" Content="xxx.xxx.name"/>
+            <ComboBoxItem ContentTemplate="{StaticResource LabelTemplate}" Content="xxx.xxx.sort_index"/>
         </ComboBox>
         <ComboBox Grid.Column="4" Margin="5" FontFamily="{StaticResource DmmFont}" Name="ConflictFilterComboBox" DropDownClosed="ConflictFilterComboBox_DropDownClosed" Visibility="Collapsed">
-            <ComboBoxItem Content="Conflict Filter" IsSelected="True"/>
-            <ComboBoxItem Content="ON"/>
+            <ComboBoxItem ContentTemplate="{StaticResource LabelTemplate}" Content="Conflict Filter" IsSelected="True"/>
+            <ComboBoxItem ContentTemplate="{StaticResource LabelTemplate}" Content="ON"/>
         </ComboBox>
         <DataGrid
             Grid.Row="1"
@@ -117,14 +117,14 @@
                 </Style>
             </DataGrid.ColumnHeaderStyle>
             <DataGrid.Columns>
-                <DataGridTextColumn Header="Load Priority" Binding="{Binding LoadPriority}" MinWidth="30" Width="90" />
-                <DataGridTextColumn Header="Mod Name" Binding="{Binding ModName}" MinWidth="30" Width="320" />
-                <DataGridTextColumn Header="Chara" Binding="{Binding Chara}" MinWidth="30" Width="60" />
-                <DataGridTextColumn Header="Id" Binding="{Binding Id}" MinWidth="30" Width="60" />
-                <DataGridTextColumn Header="Key" Binding="{Binding Key}" MinWidth="30" Width="180" />
-                <DataGridTextColumn Header="Value" Binding="{Binding Value}" MinWidth="30" Width="300" />
-                <DataGridTextColumn Header="Module File Path" Binding="{Binding ModuleFilePath}" MinWidth="30" Width="360" />
-                <DataGridTextColumn Header="Line" Binding="{Binding Line}" MinWidth="30" Width="60" />
+                <DataGridTextColumn HeaderTemplate="{StaticResource LabelTemplate}" Header="Load Priority" Binding="{Binding LoadPriority}" MinWidth="30" Width="90" />
+                <DataGridTextColumn HeaderTemplate="{StaticResource LabelTemplate}" Header="Mod Name" Binding="{Binding ModName}" MinWidth="30" Width="320" />
+                <DataGridTextColumn HeaderTemplate="{StaticResource LabelTemplate}" Header="Chara" Binding="{Binding Chara}" MinWidth="30" Width="60" />
+                <DataGridTextColumn HeaderTemplate="{StaticResource LabelTemplate}" Header="Id" Binding="{Binding Id}" MinWidth="30" Width="60" />
+                <DataGridTextColumn HeaderTemplate="{StaticResource LabelTemplate}" Header="Key" Binding="{Binding Key}" MinWidth="30" Width="180" />
+                <DataGridTextColumn HeaderTemplate="{StaticResource LabelTemplate}" Header="Value" Binding="{Binding Value}" MinWidth="30" Width="300" />
+                <DataGridTextColumn HeaderTemplate="{StaticResource LabelTemplate}" Header="Module File Path" Binding="{Binding ModuleFilePath}" MinWidth="30" Width="360" />
+                <DataGridTextColumn HeaderTemplate="{StaticResource LabelTemplate}" Header="Line" Binding="{Binding Line}" MinWidth="30" Width="60" />
             </DataGrid.Columns>
         </DataGrid>
         <!--

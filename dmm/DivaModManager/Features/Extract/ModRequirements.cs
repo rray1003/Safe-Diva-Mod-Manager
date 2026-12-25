@@ -157,13 +157,13 @@ internal sealed class ModRequirements
             bool batch=false;
             bool proceed=Application.Current.Dispatcher.Invoke(()=>{
 
-                var dialog=new Window { Title="Safe Diva Mod Manager  ·  前置模組", Background=Brushes.White,
+                var dialog=new Window { Title="Safe Diva Mod Manager  ·  "+Locale.T("前置模組"), Background=Brushes.White,
                     FontFamily=new FontFamily("Microsoft JhengHei UI"),FontSize=15,Width=Math.Min(685,SystemParameters.WorkArea.Width-24),Height=440,
                     MinHeight=280, MinWidth=420,WindowStartupLocation=WindowStartupLocation.CenterScreen };
                 var body=new DockPanel{Margin=new Thickness(22)};
-                var title=new TextBlock{Text=missing.Count>0 ? $"找不到 {missing.Count} 個前置項目" : "前置模組比對未完成",
+                var title=new TextBlock{Text=missing.Count>0 ? Locale.Pick($"找不到 {missing.Count} 個前置項目",$"Missing dependencies ({missing.Count})",$"不足している前提 MOD（{missing.Count} 件）") : Locale.Pick("前置模組比對未完成","Dependency check incomplete","前提 MOD の確認が未完了です"),
                     Foreground=Brushes.DarkSlateGray,FontWeight=FontWeights.Bold,FontSize=21};
-                var note=new TextBlock{Text=result+(Incomplete?"部分清單無法讀取。":"")+"一鍵下載會依序掃描並安裝缺少的前置模組，全部完成後繼續原安裝。遇到多個檔案或安全警告會請你確認。請另行確認版本及啟用狀態。",
+                var note=new TextBlock{Text=result+(Incomplete?Locale.Pick("部分清單無法讀取。","Some lists were unreadable. ","一部の一覧を読み取れません。"):"")+Locale.Pick("一鍵下載會依序掃描並安裝缺少的前置模組，全部完成後繼續原安裝。遇到多個檔案或安全警告會請你確認。請另行確認版本及啟用狀態。","Download all scans and installs missing dependencies in order, then resumes installation. Confirm file choices and security prompts. Check versions and enabled status separately.","一括ダウンロードは不足分を順に検査・導入してから元の導入に戻ります。ファイル選択と警告を確認してください。バージョンと有効状態は別途確認してください。"),
                     TextWrapping=TextWrapping.Wrap,Foreground=Brushes.DarkSlateGray,Margin=new Thickness(0,10,0,12)};
                 DockPanel.SetDock(title,Dock.Top);body.Children.Add(title);
                 DockPanel.SetDock(note,Dock.Top);body.Children.Add(note);
@@ -176,20 +176,20 @@ internal sealed class ModRequirements
                     var btn=new Button{Content=label,Style=null,Padding=new Thickness(12,7,12,7),Margin=new Thickness(6,12,0,0)};
                     row.Children.Add(btn);return btn;
                 }
-                var all=Add("一鍵下載全部");
+                var all=Add(Locale.T("一鍵下載全部"));
                 all.Background=new SolidColorBrush(Color.FromRgb(15,102,94));
                 all.Foreground=Brushes.White;
                 all.IsEnabled=missing.Count>0;
                 all.Click+=(_,_)=>{batch=true;dialog.DialogResult=true;};
-                var copy=Add("複製名稱");
+                var copy=Add(Locale.T("複製名稱"));
                 copy.IsEnabled=missing.Count>0;
                 copy.Click+=(_,_)=>{
-                    try{Clipboard.SetText((string)list.SelectedItem);copy.Content="已複製";}
-                    catch(Exception){note.Text="剪貼簿忙碌中，請再試一次。";}
+                    try{Clipboard.SetText((string)list.SelectedItem);copy.Content=Locale.T("已複製");}
+                    catch(Exception){note.Text=Locale.Pick("剪貼簿忙碌中，請再試一次。","Clipboard busy. Try again.","クリップボードが使用中です。再試行してください。");}
                 };
-                list.SelectionChanged+=(_,_)=>copy.Content="複製名稱";
-                Add(missing.Count>0?"略過缺少項目":"繼續安裝").Click+=(_,_)=>dialog.DialogResult=true;
-                var cancel=Add("暫停安裝"); cancel.IsCancel=true;cancel.IsDefault=true;
+                list.SelectionChanged+=(_,_)=>copy.Content=Locale.T("複製名稱");
+                Add(missing.Count>0?Locale.T("略過缺少項目"):Locale.T("繼續安裝")).Click+=(_,_)=>dialog.DialogResult=true;
+                var cancel=Add(Locale.T("暫停安裝")); cancel.IsCancel=true;cancel.IsDefault=true;
                 dialog.Content=body;
                 dialog.Loaded+=(_,_)=>cancel.Focus();
                 return dialog.ShowDialog()==true;
@@ -204,24 +204,24 @@ internal sealed class ModRequirements
                 {
                     var source=sources.GetValueOrDefault(key);
                     if(ancestors.Count>=12 || ancestors.Contains(Link(source)))
-                        throw new InvalidDataException("前置項目循環或層數過深");
+                        throw new InvalidDataException(Locale.Pick("前置項目循環或層數過深","Circular or overly deep dependency chain","依存関係が循環しているか深すぎます"));
                     var success=await Application.Current.Dispatcher.InvokeAsync(()=>
                         new ModDownloader().DownloadRequirement(label,source,ancestors)).Task.Unwrap();
                     if(!success)
                     {
-                        failures.Add(label+"（已取消或遭攔截）");
+                        failures.Add(label+Locale.Pick("（已取消或遭攔截）","(cancelled or blocked)","（中止またはブロック）"));
                         break;
                     }
                     missing.Remove(key);
                 }
                 catch(Exception e)
                 {
-                    failures.Add(label+"（"+(e is InvalidDataException?e.Message:"無法確認來源或連線失敗")+"）");
+                    failures.Add(label+"（"+(e is InvalidDataException?e.Message:Locale.Pick("無法確認來源或連線失敗","Unknown source or connection failure","配布元不明または接続失敗"))+"）");
                 }
             }
             Refresh();
             if(missing.Count==0)return true;
-            result="未完成 "+string.Join("、",failures.Take(2))+"。\n可複製名稱手動搜尋。已完成的項目會保留。\n";
+            result=Locale.Pick("未完成 ","Unfinished ","未完了 ")+string.Join("、",failures.Take(2))+Locale.Pick("。\n可複製名稱手動搜尋。已完成的項目會保留。\n",".\nCopy the name to search manually. Completed items are kept.\n","。\n名前をコピーして検索できます。完了した項目は保持します。\n");
         }
         return true;
     }

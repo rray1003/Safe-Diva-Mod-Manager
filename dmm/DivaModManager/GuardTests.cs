@@ -16,6 +16,11 @@ using DivaModManager.Common.Config;
 namespace DivaModManager;
 internal static class GuardTests
 {
+    sealed class ModelStub : System.Net.Http.HttpMessageHandler
+    {
+        protected override Task<System.Net.Http.HttpResponseMessage> SendAsync(System.Net.Http.HttpRequestMessage request,System.Threading.CancellationToken token)
+            =>Task.FromResult(new System.Net.Http.HttpResponseMessage{Content=new System.Net.Http.ByteArrayContent(new byte[]{1,2,3})});
+    }
     static string dir=AppContext.BaseDirectory;
     static string log=Path.Combine(dir,"qa.txt");
     static int count;
@@ -412,6 +417,79 @@ internal static class GuardTests
             Reject(()=>SaveVault.Snapshot(),"Invalid previous snapshot not replaced");
             Is(File.ReadAllText(save)=="more progress-"+relative,"Save intact after corrupt backup refused");
             timer.Stop();
+            var cm=Path.Combine(root,"compat");
+            var oldMod=Directory.CreateDirectory(Path.Combine(cm,"old")).FullName;
+            var incomingDir=Directory.CreateDirectory(Path.Combine(root,"incoming")).FullName;
+            var oldCfg=Path.Combine(oldMod,"config.toml");
+            var newCfg=Path.Combine(incomingDir,"config.toml");
+            File.WriteAllText(oldCfg,"enabled = true\nname = 'A'");
+            File.WriteAllText(newCfg,"name = 'B'\n[conflicts]\nA = 'cosmetic'");
+            var configs=new[]{newCfg};
+            Is(Compatibility.Inspect(cm,configs,null).Count==0,"Cosmetic conflict ignored");
+            File.WriteAllText(newCfg,"name = 'B'\n[conflicts]\nA = 'crash'");
+            Is(Compatibility.Inspect(cm,configs,null).Count==1,"Clean non-executable mod with declared crash conflict detected");
+            Is(Compatibility.Inspect(cm,configs,oldMod).Count==0,"Update does not conflict with itself");
+            File.WriteAllText(oldCfg,"enabled = false\nname = 'A'");
+            Is(Compatibility.Inspect(cm,configs,null).Count==0,"Disabled mod ignored");
+            foreach(var folder in new[]{oldMod,incomingDir}){
+                File.WriteAllText(Path.Combine(folder,"config.toml"),"enabled = true\ndll = ['same.dll']");
+                File.WriteAllText(Path.Combine(folder,"same.dll"),"demo");
+                Directory.CreateDirectory(Path.Combine(folder,"rom"));
+                File.WriteAllText(Path.Combine(folder,"rom","mod_pv_db.txt"),"pv_001.song_file_name=test.ogg");
+            }
+            Is(Compatibility.Inspect(cm,configs,null).Count==0,"Identical DLLs and PV definitions ignored");
+            File.WriteAllText(Path.Combine(incomingDir,"same.dll"),"different");
+            Is(Compatibility.Inspect(cm,configs,null).Count==1,"Conflicting declared DLLs detected");
+            File.WriteAllText(Path.Combine(incomingDir,"rom","mod_pv_db.txt"),"pv_001.song_file_name=other.ogg");
+            Is(Compatibility.Inspect(cm,configs,null).Count==2,"Conflicting song ID and audio detected");
+            var bar=new ProgressBar{Height=14,VerticalAlignment=VerticalAlignment.Center};
+            var overlay=ManagerUpdate.Overlay(bar,new TextBlock(),new Button());
+            foreach(var size in new[]{new Size(1280,720),new Size(1701,977),new Size(1024,768)}){
+                overlay.Measure(size);overlay.Arrange(new Rect(size));overlay.UpdateLayout();
+                var center=bar.TranslatePoint(new Point(bar.ActualWidth/2,bar.ActualHeight/2),overlay);
+                Is(bar.ActualWidth>0 && Math.Abs(center.X-size.Width/2)<1 && Math.Abs(center.Y-size.Height/2)<1,"Update progress centered "+size);
+            }
+            var current=new Version(1,7,0);
+            var data=System.Text.Json.JsonSerializer.Serialize(new{tag_name="v1.8.0",draft=false,prerelease=false,assets=new[]{new{name=ManagerUpdate.Setup,size=123456,digest="sha256:"+new string('1',64)},new{name=ManagerUpdate.Setup+".sig",size=384,digest=""}}});
+            var release=ManagerUpdate.Parse(data,current);
+            Is(release.Version==new Version(1,8,0),"New release found");
+            Is(ManagerUpdate.Parse(data,release.Version)==null && ManagerUpdate.Parse(data,new Version(2,0,0))==null,"No reinstall or downgrade");
+            Is(!ManagerUpdate.Verify(release,Convert.FromHexString(release.Digest),new byte[384]),"Forged update signature rejected");
+            using(var mock=new System.Net.Http.HttpClient(new ModelStub())){
+                string modelSample=Path.Combine(dir,"test-model.bin");
+                string goodDigest=Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(new byte[]{1,2,3}));
+                Task FetchSample(long size,string expected,System.Threading.CancellationToken ct=default)=>TranslationAssets.Fetch(mock,"https://example.invalid/model",modelSample,size,expected,_=>{},ct);
+                await FetchSample(3,goodDigest);
+                Is(File.ReadAllBytes(modelSample).SequenceEqual(new byte[]{1,2,3}),"Verified optional file installed");
+                File.WriteAllText(modelSample,"keep");
+                foreach(var invalid in new[]{(3,new string('0',64)),(4,goodDigest),(2,goodDigest)}){
+                    try{await FetchSample(invalid.Item1,invalid.Item2);throw new Exception("Bad model accepted");}catch(InvalidDataException){}
+                    Is(File.ReadAllText(modelSample)=="keep","Wrong digest or size preserves existing model");
+                }
+                try{await FetchSample(3,goodDigest,new System.Threading.CancellationToken(true));throw new Exception("Cancellation ignored");}catch(OperationCanceledException){}
+                Is(File.ReadAllText(modelSample)=="keep"&&!Directory.EnumerateFiles(dir,"test-model.bin.*.part").Any(),"Cancellation leaves no partial download");
+            }
+
+            Is(Locale.T("Download")=="下載"&&Locale.T("Warning")=="警告","Chinese catalog loads");
+            Is((await LocalTranslation.Translate("Install DivaModLoader before installing this mod.","TW",default))=="請先安裝 DivaModLoader，再安裝此模組。","Prerequisite order preserved");
+            Is((await LocalTranslation.Translate("Delete this folder after launching.","TW",default)).Contains("Original"),"Unverified destructive instruction left unchanged");
+            Is(!LocalTranslation.Check("Do not delete your save files.","刪除存檔。","TW"),"Missing negation rejected");
+            var property=typeof(Locale).GetProperty("Code",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic);
+            foreach(var code in new[]{"EN","JP","TW"}){
+                property.SetValue(null,code);
+                var fake=new GuardDialog("example.zip","test",true,true,null,true,true);
+                Is(fake.Title.Contains(Locale.Pick("安裝已暫停","Installation paused","導入を一時停止しました")),"Guard dialog "+code);
+                var options=new Grid();
+                Locale.Options(options);
+                Is(options.Children.OfType<WrapPanel>().Any() && options.Children.OfType<TextBlock>().Any(),"Options "+code);
+                var preference=options.Children.OfType<CheckBox>().Single();
+                Is(preference.IsChecked==ManagerUpdate.Automatic && Grid.GetRow(preference)==1 && !string.IsNullOrWhiteSpace(preference.Content as string),"Automatic update option "+code);
+                var document=new System.Windows.Documents.FlowDocument(new System.Windows.Documents.Paragraph(new System.Windows.Documents.Run("test")));
+                Locale.Add(document,"Some description");
+                Is(document.Blocks.Count==2,"Translation control "+code);
+                var view=new MainWindow();
+                Is(view.LaunchButton.Content.ToString()==Locale.Pick("啟動","Launch","起動"),"Main window "+code);
+            }
             File.AppendAllText(log,"DONE\n");
         }
         catch(Exception ex){File.AppendAllText(log,"FAIL "+ex.ToString());}

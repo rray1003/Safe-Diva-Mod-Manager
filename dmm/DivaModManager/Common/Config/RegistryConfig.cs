@@ -1,4 +1,4 @@
-using Microsoft.Win32;
+﻿using Microsoft.Win32;
 using System;
 using System.Windows;
 namespace DivaModManager.Common.Config;
@@ -17,11 +17,11 @@ public static class RegistryConfig
             using var root=Registry.CurrentUser;
             using var command=root.OpenSubKey(Command);
             bool ours=string.Equals(command?.GetValue("") as string,Handler,StringComparison.OrdinalIgnoreCase);
-            var question=ours?"要取消 Safe Diva Mod Manager 的一鍵安裝，並還原先前的關聯嗎？":"要讓 Safe Diva Mod Manager 處理 GameBanana 和 Diva Mod Archive 的一鍵安裝嗎？";
+            var question=ours?Locale.Pick("要取消 Safe Diva Mod Manager 的一鍵安裝，並還原先前的關聯嗎？","Disable one-click installation and restore the previous association?","ワンクリック導入を解除して以前の関連付けに戻しますか？"):Locale.Pick("要讓 Safe Diva Mod Manager 處理 GameBanana 和 Diva Mod Archive 的一鍵安裝嗎？","Handle GameBanana and Diva Mod Archive one-click links with Safe Diva Mod Manager?","GameBanana と Diva Mod Archive のワンクリック導入に本ツールを使用しますか？");
             if(MessageBox.Show(question,"Safe Diva Mod Manager",MessageBoxButton.YesNo,MessageBoxImage.Question)!=MessageBoxResult.Yes)return;
             SetAssociation(root,!ours);
         }
-        catch(Exception e){MessageBox.Show("一鍵安裝設定失敗。\n"+e.Message,"Safe Diva Mod Manager");}
+        catch(Exception e){MessageBox.Show(Locale.Pick("一鍵安裝設定失敗。\n","Could not configure one-click installation.\n","ワンクリック導入の設定に失敗しました。\n")+e.Message,"Safe Diva Mod Manager");}
     }
     internal static void SetAssociation(RegistryKey root,bool enable)
     {

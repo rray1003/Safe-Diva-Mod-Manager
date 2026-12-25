@@ -75,7 +75,7 @@ internal sealed class ArchiveTransfer
             if(time-lastTime<250 && activity==null && !final)return;
             double speed=final?(received-resumed)/1000d/Math.Max(1,time):(received-last)/1000d/Math.Max(1,time-lastTime);
             if(time-lastTime>=250){lastTime=time;last=received;}
-            var summary=final?$"下載完成  {node.Host}  ·  續傳 {resumed/1e6:F1} MB  ·  重連 {retries} 次  ·  切換 {changes} 次  ·  平均 {speed:F2} MB/s":null;
+            var summary=final?Locale.Pick($"下載完成  {node.Host}  ·  續傳 {resumed/1e6:F1} MB  ·  重連 {retries} 次  ·  切換 {changes} 次  ·  平均 {speed:F2} MB/s",$"Complete  {node.Host} · Resumed {resumed/1e6:F1} MB · Retries {retries} · Switches {changes} · Avg {speed:F2} MB/s",$"完了  {node.Host} · 再開 {resumed/1e6:F1} MB · 再接続 {retries} 回 · 切替 {changes} 回 · 平均 {speed:F2} MB/s"):null;
             progress?.Report(new DownloadProgress(final?1:Math.Min(.9999f,(float)received/size),received,size,name)
                 {Speed=speed,Connections=4,Summary=summary,Activity=activity,CanResume=true});
         }
@@ -100,7 +100,7 @@ internal sealed class ArchiveTransfer
             var candidate=await Resolve(false).ConfigureAwait(false);
             if(candidate!=null && candidate.Host!=old.Host)
             {
-                Report(0,"測試官方節點 "+candidate.Host);
+                Report(0,Locale.Pick("測試官方節點 ","Testing official mirror ","公式ミラーを確認中 ")+candidate.Host);
                 return candidate;
             }
         }
@@ -109,7 +109,7 @@ internal sealed class ArchiveTransfer
 
     internal async Task<bool> Run(Stream target)
     {
-        if(size>Shield.Limit)throw new IOException("下載磁碟空間不足。");
+        if(size>Shield.Limit)throw new IOException(Locale.Pick("下載磁碟空間不足。","Insufficient space for download.","ダウンロード用の空き容量が不足しています。"));
         node=await Resolve(true).ConfigureAwait(false);
         if(node==null)return false;
         var token=stop.Token;
@@ -136,9 +136,9 @@ internal sealed class ArchiveTransfer
                 File.ReadAllText(part+".sha")==Convert.ToHexString(await SHA256.HashDataAsync(file,token).ConfigureAwait(false)))
                 resumed+=offsets[i]=file.Length;
         }
-        if(size-resumed>Shield.Limit-size)throw new IOException("續傳與組合檔案需要更多磁碟空間。");
+        if(size-resumed>Shield.Limit-size)throw new IOException(Locale.Pick("續傳與組合檔案需要更多磁碟空間。","More free space needed to resume and merge.","再開と結合のための空き容量が不足しています。"));
         last=received=resumed;
-        Report(0,(resumed>0?"斷點續傳 ":"四線下載 ")+node.Host);
+        Report(0,(resumed>0?Locale.Pick("斷點續傳 ","Resuming ","再開中 "):Locale.Pick("四線下載 ","Four connections ","4 接続 "))+node.Host);
         int next=-1;
         async Task Lane()
         {
@@ -188,7 +188,7 @@ internal sealed class ArchiveTransfer
                                 {
                                     idle.CancelAfter(15000);
                                     int n=await input.ReadAsync(buffer.AsMemory(0,(int)Math.Min(buffer.Length,Length(i)-file.Position)),idle.Token).ConfigureAwait(false);
-                                    if(n==0)throw new HttpRequestException("下載中斷");
+                                    if(n==0)throw new HttpRequestException(Locale.Pick("下載中斷","Download interrupted","ダウンロード中断"));
                                     await file.WriteAsync(buffer.AsMemory(0,n),token).ConfigureAwait(false);
                                     failures=0;
                                     Report(n);
@@ -201,7 +201,7 @@ internal sealed class ArchiveTransfer
                                             if(rate>reference*1.25)
                                             {
                                                 node=endpoint;changes++;
-                                                Report(0,"已切換 "+node.Host);
+                                                Report(0,Locale.Pick("已切換 ","Switched to ","切り替えました ")+node.Host);
                                             }
                                             else { endpoint=node;sluggish=true; }
                                             reference=0;
@@ -221,14 +221,14 @@ internal sealed class ArchiveTransfer
                                 ex is HttpIOException || ex is HttpRequestException {StatusCode:null}))
                             {
                                 reference=1; // No useful throughput on a failed request.
-                                if(++failures>4)throw new IOException("下載多次中斷，請稍後重新選取同一檔案續傳。",ex);
+                                if(++failures>4)throw new IOException(Locale.Pick("下載多次中斷，請稍後重新選取同一檔案續傳。","Repeated interruptions. Choose the same file later to resume.","中断が続いています。後で同じファイルを選んで再開してください。"),ex);
                                 await Task.Delay(failures*700,token).ConfigureAwait(false);
                             }
                             wire.Dispose();wire=null;
                             var previous=endpoint;
                             endpoint=await Reconnect(previous).ConfigureAwait(false);
                             if(endpoint.Host==previous.Host)reference=0;
-                            Report(0,"重新連線 "+endpoint.Host);
+                            Report(0,Locale.Pick("重新連線 ","Reconnecting ","再接続中 ")+endpoint.Host);
                         }
                     }
                     finally
@@ -248,19 +248,19 @@ internal sealed class ArchiveTransfer
         }
         try {await Task.WhenAll(Enumerable.Range(0,4).Select(_=>Lane())).ConfigureAwait(false);}
         catch(NoRanges){return false;}
-        Report(0,"正在核對並組合檔案");
+        Report(0,Locale.Pick("正在核對並組合檔案","Verifying and merging","検証・結合中"));
         for(int i=0;i<count;i++)
         {
             var path=PathFor(i);
             Shield.NoLinks(path);Shield.NoLinks(path+".sha");
             using var file=File.OpenRead(path);
             if(file.Length!=Length(i)||Convert.ToHexString(await SHA256.HashDataAsync(file,token).ConfigureAwait(false))!=File.ReadAllText(path+".sha"))
-                throw new InvalidDataException("續傳資料有變動，已停止安裝。");
+                throw new InvalidDataException(Locale.Pick("續傳資料有變動，已停止安裝。","Resume data changed. Installation stopped.","再開データが変化したため導入を中止しました。"));
             file.Position=0;
             await file.CopyToAsync(target,131072,token).ConfigureAwait(false);
         }
         await target.FlushAsync(token).ConfigureAwait(false);
-        if(target.Length!=size||received!=size)throw new InvalidDataException("下載大小不符。");
+        if(target.Length!=size||received!=size)throw new InvalidDataException(Locale.Pick("下載大小不符。","Download size mismatch.","ダウンロードサイズが一致しません。"));
         for(int i=0;i<count;i++)
         {
             File.Delete(PathFor(i));File.Delete(PathFor(i)+".sha");

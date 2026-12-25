@@ -1,10 +1,10 @@
 ﻿<Window x:Class="DivaModManager.FetchMetadataWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:sd="clr-namespace:DivaModManager" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:DivaModManager" FocusManager.FocusedElement="{Binding ElementName=UrlBox}"
-        mc:Ignorable="d" Background="#202020" Title="Fetch Metadata" WindowStartupLocation="CenterScreen" FontFamily="{StaticResource DmmFont}"
+        mc:Ignorable="d" Background="#202020" Title="{sd:Word 43}" WindowStartupLocation="CenterScreen" FontFamily="{StaticResource DmmFont}"
         Height="120" Width="500" MinHeight="120" MinWidth="500">
     <Grid>
         <Grid.RowDefinitions>
@@ -23,8 +23,8 @@
                 <ColumnDefinition/>
                 <ColumnDefinition/>
             </Grid.ColumnDefinitions>
-            <Button Name="ConfirmButton" Click="ConfirmButton_Click" Background="#494949" Foreground="#f2f2f2" Margin="110,0,30,10" Content="Confirm"/>
-            <Button Name="CancelButton" Click="CancelButton_Click" Background="#494949" Foreground="#f2f2f2" Margin="30,0,110,10" Grid.Column="1" Content="Cancel"/>
+            <Button Name="ConfirmButton" Click="ConfirmButton_Click" Background="#494949" Foreground="#f2f2f2" Margin="110,0,30,10" Content="{sd:Word 101}"/>
+            <Button Name="CancelButton" Click="CancelButton_Click" Background="#494949" Foreground="#f2f2f2" Margin="30,0,110,10" Grid.Column="1" Content="{sd:Word 67}"/>
         </Grid>
     </Grid>
 </Window>

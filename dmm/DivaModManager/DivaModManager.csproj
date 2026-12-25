@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
@@ -6,8 +6,10 @@
     <Product>Safe Diva Mod Manager</Product>
     <Title>Safe Diva Mod Manager</Title>
     <Description>Safe Diva Mod Manager · Diva Mod Manager 防護版</Description>
-    <Version>1.6.0</Version>
+    <Version>1.7.1</Version>
+    <FileVersion>1.7.1.0</FileVersion>
     <RootNamespace>DivaModManager</RootNamespace>
+    <SatelliteResourceLanguages>en;ja;zh-Hant</SatelliteResourceLanguages>
     <UseWPF>true</UseWPF>
     <NoWarn>$(NoWarn);XDG0003</NoWarn>
     <ApplicationIcon>Assets\safe.ico</ApplicationIcon>
@@ -105,6 +107,8 @@
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="LLamaSharp" Version="0.25.0" />
+    <EmbeddedResource Include="Resources\UI.tsv" />
     <PackageReference Include="Ben.Demystifier" Version="0.4.1" />
     <PackageReference Include="FontAwesome5" Version="2.1.11" />
     <PackageReference Include="gong-wpf-dragdrop" Version="4.0.0" />
@@ -240,4 +244,3 @@
   </ItemGroup>
 
 </Project>
-
