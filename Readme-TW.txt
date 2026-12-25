@@ -1,7 +1,7 @@
-﻿Safe Diva Mod Manager 1.7.2  |  Diva Mod Manager 防護版
+﻿Safe Diva Mod Manager 1.7.3  |  Diva Mod Manager 防護版
 適用於 Windows 11 22H2 以上的 x64 電腦，需啟用 Microsoft Defender 防毒。已包含 .NET 執行環境。
 
-2026-12-25 版本 1.7.2
+2026-12-25 版本 1.7.3
 首次按翻譯並同意後才下載 Qwen3-1.7B 和運算元件（共約 1.87 GB），後續可離線使用。選項可切換語言，重新啟動後套用。模型首次載入需要時間，請核對原文，尤其是安裝順序與存檔指示。未能確認的句子會保留原文。相容性檢查會比對載入的同名程式庫、歌曲音訊 ID 和明列的嚴重衝突，無法預測所有遊戲行為。
 
 開始使用
@@ -54,6 +54,6 @@ https://jrsoftware.org/
 原作 TekkaGB 的 Diva Mod Manager 1.3.1，經 Enomoto 修改後，由 rray1003 維護此非官方防護分支。
 https://github.com/TekkaGB/DivaModManager
 https://github.com/rray1003/Safe-Diva-Mod-Manager
-2026-12-25 公開版另換用自製圖示與預覽圖，補充第三方授權。目的為協助管理合法取得的模組，降低安裝風險並備份存檔。依 GPL v3 提供，無任何保證。
+2026-12-25 公開版還原原版圖示與預覽圖，補充第三方授權。目的為協助管理合法取得的模組，降低安裝風險並備份存檔。依 GPL v3 提供，無任何保證。
 7-Zip 26.01 © 1999–2026 Igor Pavlov，依 GNU LGPL 及部分程式碼的 BSD、unRAR 限制等條款提供，原始碼見 https://www.7-zip.org/ 及 https://github.com/ip7z/7zip/releases/tag/26.01 。
 完整來源、作者與條款請見 Licenses/THIRD_PARTY.md 及 Licenses/notices。
