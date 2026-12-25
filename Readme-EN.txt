@@ -1,4 +1,4 @@
-﻿Safe Diva Mod Manager 1.7.2
+﻿Safe Diva Mod Manager 1.7.3
 
 Windows 11 22H2+ x64 with Microsoft Defender. Click Translate and approve the optional Qwen3-1.7B and engine download (about 1.87 GB) for offline translation. Switch languages in Options and restart. Machine translations may be incorrect. Check installation order and save instructions against the original. Checks include conflicting DLL builds, song audio IDs and declared serious conflicts. No guarantee of compatibility. Startup checks this fork’s GitHub releases. Updates download automatically, verify signatures, install when idle and restart the manager. Disable in Options.
 
@@ -52,10 +52,10 @@ Before mod installation or updates, checks look for save paths, possible deletio
 
 ### Project history and rights
 
-[TekkaGB and contributors](https://github.com/TekkaGB/DivaModManager) created the original manager and download features. [Enomoto and contributors](dmm/README.md) extended v1.3.1 with multiple selection, sorting, filtering and fixes. **rray1003** maintains this independent fork of [Enomoto 1.3.1.35](https://github.com/enomoto-r02/DivaModManager-by-Enomoto/tree/0d3e5f78b56f5a85c360dd696b6b1c5e76271bd1). AI-assisted changes on 2026-12-24 covered downloads, extraction, scanning, installation, updates, prompts, authentication and save protection. On 2026-12-25 the public build replaced icons, previews and loading graphics and expanded licensing and packaging documentation.
+[TekkaGB and contributors](https://github.com/TekkaGB/DivaModManager) created the original manager and download features. [Enomoto and contributors](dmm/README.md) extended v1.3.1 with multiple selection, sorting, filtering and fixes. **rray1003** maintains this independent fork of [Enomoto 1.3.1.35](https://github.com/enomoto-r02/DivaModManager-by-Enomoto/tree/0d3e5f78b56f5a85c360dd696b6b1c5e76271bd1). AI-assisted changes on 2026-12-24 covered downloads, extraction, scanning, installation, updates, prompts, authentication and save protection. On 2026-12-25 the public build restored the original icons, previews and loading graphics and expanded licensing and packaging documentation.
 
 This fork has no official affiliation with or endorsement from SEGA, Crypton Future Media, upstream authors or mod sites. [Report issues here](https://github.com/rray1003/Safe-Diva-Mod-Manager/issues) after removing account details, personal paths and save contents.
 
 The manager and modifications are distributed under [GNU GPL v3](LICENSE) without warranty. Preserve credits, licenses and modification dates when redistributing and provide corresponding source as required by the GPL. See the release tag and installed `SafeDivaModManager-source.zip` for source and build scripts. Third-party terms remain in effect. See `Licenses/THIRD_PARTY.md` and `Licenses/notices` in the installation folder or the [English component list](THIRD_PARTY.md#en) for SharpCompress, 7-Zip, Inno Setup and other components.
 
-Use this tool for mods you have permission to use and for your personal saves. No game, character art, music, DLC, player saves or third-party mods are bundled. Names and trademarks belong to their owners and identify compatibility and sources. Follow each author's and platform's terms for downloads and redistribution.
+Use this tool for mods you have permission to use and for your personal saves. No game, music, DLC, player saves or third-party mods are bundled. Names and trademarks belong to their owners and identify compatibility and sources. Follow each author's and platform's terms for downloads and redistribution.

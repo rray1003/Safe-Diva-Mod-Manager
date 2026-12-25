@@ -1,6 +1,6 @@
 # Safe Diva Mod Manager · Credits
 
-2026-12-25 · 1.7.2 · 本機翻譯與三語介面、相容性檢查、更新驗證 / Local translation, multilingual UI, compatibility and release verification / オフライン翻訳、多言語 UI、互換性検査、更新検証
+2026-12-25 · 1.7.3 · 本機翻譯與三語介面、相容性檢查、更新驗證 / Local translation, multilingual UI, compatibility and release verification / オフライン翻訳、多言語 UI、互換性検査、更新検証
 
 - [Diva Mod Manager · miku.ico](https://github.com/enomoto-r02/DivaModManager-by-Enomoto/blob/0d3e5f78b56f5a85c360dd696b6b1c5e76271bd1/DivaModManager/Assets/miku.ico) · TekkaGB / Enomoto & contributors · 原版八角星圖示，未修改 / Original eight-point star icon, unmodified / オリジナルの八芒星アイコン（改変なし） · [Upstream license](dmm/LICENSE)
 - [Qwen3-1.7B-Q8_0.gguf](https://huggingface.co/Qwen/Qwen3-1.7B-GGUF/tree/90862c4b9d2787eaed51d12237eafdfe7c5f6077) · Qwen Team · optional on-demand download, unmodified model · [Apache 2.0](notices/Qwen3.txt)
@@ -13,13 +13,13 @@
 
 [繁體中文](#zh-tw) · [English](#en) · [日本語](#ja)
 
-## 來源與第三方權利聲明 · v1.7.2
+## 來源與第三方權利聲明 · v1.7.3
 
 管理器程式依 GNU GPL v3 發布。原作者及所有貢獻者保有各自權利。2026-12-24 至 25 由 rray1003 維護的修改涉及下載與前置模組、隔離解壓、安全掃描、封鎖、驗證、存檔、相容性提示、測試、圖像及安裝程式。此分支自行負責變更。上游歷史文件中舊版本號和通用範本僅供追溯，下列清單對應本次發行。
 
 - 原作 [TekkaGB/DivaModManager](https://github.com/TekkaGB/DivaModManager) v1.3.1 及其貢獻者。
 - 直接來源 [enomoto-r02/DivaModManager-by-Enomoto](https://github.com/enomoto-r02/DivaModManager-by-Enomoto/tree/0d3e5f78b56f5a85c360dd696b6b1c5e76271bd1) 1.3.1.35，包含 WPF 介面、管理邏輯、資料夾結構與 BASE 路徑索引。索引僅記錄檔名與路徑。
-- [本分支](https://github.com/rray1003/Safe-Diva-Mod-Manager) 的 make_assets.py 產生公開版全部 PNG、GIF 及 ICO，保留部分舊檔名供程式引用。隨附 Anek Latin 字型未修改。
+- 17 個 PNG、GIF 及 ICO 圖檔均沿用 [Enomoto 版原始檔](https://github.com/enomoto-r02/DivaModManager-by-Enomoto/tree/0d3e5f78b56f5a85c360dd696b6b1c5e76271bd1/DivaModManager/Assets)，未修改。圖示與標誌歸各權利人所有。
 
 ### 元件清單
 
@@ -48,13 +48,13 @@
 
 [繁體中文](#zh-tw) · [English](#en) · [日本語](#ja)
 
-## Credits and third-party notices · v1.7.2
+## Credits and third-party notices · v1.7.3
 
 The manager is distributed under GNU GPL v3. The original authors and contributors retain their rights. On 24–25 December 2026, rray1003's fork changed downloads, dependency handling, isolated extraction, scanning, blocking, authentication, save protection, compatibility warnings, tests, graphics and setup. This fork is responsible for those changes. Historical upstream version numbers and templates are retained for reference. The table covers this release.
 
 - Original work by [TekkaGB and contributors](https://github.com/TekkaGB/DivaModManager), Diva Mod Manager v1.3.1.
 - Direct base [Enomoto 1.3.1.35](https://github.com/enomoto-r02/DivaModManager-by-Enomoto/tree/0d3e5f78b56f5a85c360dd696b6b1c5e76271bd1) includes the WPF interface, management logic, folder structure and BASE index of filenames and paths only.
-- [This fork](https://github.com/rray1003/Safe-Diva-Mod-Manager) generates all public PNG, GIF and ICO assets with `make_assets.py`. Some filenames are retained for compatibility. Anek Latin fonts are unmodified.
+- All 17 PNG, GIF and ICO files come unchanged from [Enomoto’s assets](https://github.com/enomoto-r02/DivaModManager-by-Enomoto/tree/0d3e5f78b56f5a85c360dd696b6b1c5e76271bd1/DivaModManager/Assets). Icons and logos belong to their respective owners.
 
 ### Components
 
@@ -83,13 +83,13 @@ The manager is distributed under GNU GPL v3. The original authors and contributo
 
 [繁體中文](#zh-tw) · [English](#en) · [日本語](#ja)
 
-## クレジットと第三者の権利表示 · v1.7.2
+## クレジットと第三者の権利表示 · v1.7.3
 
 管理ツールは GNU GPL 第 3 版に基づいて配布します。原作者と各コントリビューターはそれぞれの権利を保持します。2026 年 12 月 24～25 日に rray1003 が管理する本フォークで、ダウンロード、前提 MOD、隔離領域への展開、スキャン、ブロック、認証、セーブ保護、互換性の警告、テスト、画像、インストーラーを変更しました。変更に関する責任は本フォークが負います。上流の旧バージョン表記と汎用テンプレートは履歴の参照用に残しています。今回の配布内容は下表のとおりです。
 
 - 原作は [TekkaGB とコントリビューター](https://github.com/TekkaGB/DivaModManager) による Diva Mod Manager v1.3.1 です。
 - 直接のベースは [Enomoto 版 1.3.1.35](https://github.com/enomoto-r02/DivaModManager-by-Enomoto/tree/0d3e5f78b56f5a85c360dd696b6b1c5e76271bd1) です。WPF 画面、管理処理、フォルダー構成、BASE の索引を引き継いでいます。索引にはファイル名とパスだけが含まれます。
-- [本フォーク](https://github.com/rray1003/Safe-Diva-Mod-Manager) の公開版の PNG、GIF、ICO はすべて `make_assets.py` で生成しています。参照の互換性のため一部の旧ファイル名を保持しています。同梱の Anek Latin フォントは変更していません。
+- PNG、GIF、ICO の全 17 点は [Enomoto 版の画像](https://github.com/enomoto-r02/DivaModManager-by-Enomoto/tree/0d3e5f78b56f5a85c360dd696b6b1c5e76271bd1/DivaModManager/Assets) を改変せずに使用しています。アイコンとロゴの権利は各権利者に帰属します。
 
 ### 構成要素
 

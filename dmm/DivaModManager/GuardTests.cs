@@ -474,6 +474,30 @@ internal static class GuardTests
             Is((await LocalTranslation.Translate("Install DivaModLoader before installing this mod.","TW",default))=="請先安裝 DivaModLoader，再安裝此模組。","Prerequisite order preserved");
             Is((await LocalTranslation.Translate("Delete this folder after launching.","TW",default)).Contains("Original"),"Unverified destructive instruction left unchanged");
             Is(!LocalTranslation.Check("Do not delete your save files.","刪除存檔。","TW"),"Missing negation rejected");
+            // Pinned to the original Enomoto 1.3.1.35 WPF resources at 0d3e5f7.
+            foreach(var (assetPath,assetDigest) in new[]{
+                ("Assets/caution.png","59A28DB3382051BC6A708932BE0B9AB2823135E38C19CAFBA4E208F5773BD76C"),
+                ("Assets/DMA_BLACK.png","97A10B47230EA1B0255E2061CBCEF569199D8C3C3F623EC9FFB539A41D9CFED8"),
+                ("Assets/dml.png","8D4201CD3AA0FAB19E7CA0E2E0DC18769B3B99EBA7D43F7A99D153176F466984"),
+                ("Assets/dummy.png","10B0ACD26FBC6EF81061BEB156F8F98D5B33DACDDFEC7E76FC1B2878FE6D12C3"),
+                ("Assets/fontawesome/circle-info.png","DC42327D9C78EB5839CB7AD7F5B80DFF7CC01FCC1138E3ED6483E700BA85787F"),
+                ("Assets/fontawesome/discord.png","20C38F39D9801C309031E503704FB3A3C5A479354EF663121EA1A6B8C1E9A714"),
+                ("Assets/fontawesome/search.png","44A77C0106F3EC764F1DB8E617780F9C6843028C32D52075F71411FE7C481C5C"),
+                ("Assets/fontawesome/times-circle.png","E0D2846234750907C5E998160737DA5913722A2086E38CF1D6A9E3614FC9F9CC"),
+                ("Assets/GameBanana.png","F1C1D181497E5CC6F1C026AB2D0EB41B32A0FF132E0859738800FC4C9C8FD43B"),
+                ("Assets/gift-solid.png","1ED06EDAC94EE877AD36CFEE203556F5C4C794A20AA1B9E80C1D517C439D528D"),
+                ("Assets/github-mark-white.png","60D03F0F1A09AAFCC2DF2E10B4FFD24EAB44787B451F8FDB367C3BAF589CF95A"),
+                ("Assets/load.gif","1625CDA51E4EE3E30B0558642BDE7C9E893AFCD1597E0FB0A36776274150EEC5"),
+                ("Assets/miku.ico","0C259E5EDAAF3BE1157343BA0F486341F32D44C85C2ED5877EC4904240F336C8"),
+                ("Assets/mmplus.png","007CF54F909108526FB25D149E6AB791B5D1A7E3DB855DB16B9851F22EC05970"),
+                ("Assets/noimage.png","F337FC8D6DD35E96DA36DBCDA3786843ED4AF57FE990E9A608726EA2BA0CF52B"),
+                ("Assets/preview.png","7F42D0C61A080CC0D771D3CD7167088F48688E25477E4652E12CA8972DB06EE8"),
+                ("Assets/preview_enomoto.png","A72437EAEEB517C242BADB3D5AB76A40CABA758DBE72D51F80A989E910453981"),
+            }){
+                var uri=new Uri("pack://application:,,,/DivaModManager;component/"+assetPath);
+                using var embedded=Application.GetResourceStream(uri).Stream;
+                Is(Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(embedded))==assetDigest,"Original embedded "+assetPath);
+            }
             var property=typeof(Locale).GetProperty("Code",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic);
             foreach(var code in new[]{"EN","JP","TW"}){
                 property.SetValue(null,code);
@@ -488,6 +512,8 @@ internal static class GuardTests
                 Locale.Add(document,"Some description");
                 Is(document.Blocks.Count==2,"Translation control "+code);
                 var view=new MainWindow();
+                var previewSource=WpfAnimatedGif.ImageBehavior.GetAnimatedSource(view.Preview) as BitmapImage;
+                Is(previewSource?.UriSource?.OriginalString.EndsWith("/Assets/preview_enomoto.png")==true && previewSource.PixelWidth>0,"Default Enomoto preview "+code);
                 Is(view.LaunchButton.Content.ToString()==Locale.Pick("啟動","Launch","起動"),"Main window "+code);
             }
             File.AppendAllText(log,"DONE\n");

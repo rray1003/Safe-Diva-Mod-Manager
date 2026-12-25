@@ -4,9 +4,9 @@
 
 [繁體中文](#zh-tw) · [English](#en) · [日本語](#ja)
 
-## 繁體中文 · Safe Diva Mod Manager 1.7.2
+## 繁體中文 · Safe Diva Mod Manager 1.7.3
 
-1.7.2 還原原版八角星圖示，覆蓋安裝前會檢查檔案能否替換。
+1.7.3 已還原 Enomoto 版全部圖示、預覽圖與載入動畫。
 
 安裝及防護介面可切換繁中、英文、日文。選項中變更語言後請重新啟動。首次按翻譯並同意後才下載 Qwen3-1.7B 和運算元件（共約 1.87 GB），後續可離線使用，請核對原文。相容性檢查會比對兩個模組的同名 DLL 版本、同一歌曲 ID 的相異音訊與明列重大衝突。啟動時檢查防護版 GitHub 更新，自動下載、驗證簽章、安裝並重啟管理器。可在選項關閉。
 
@@ -18,7 +18,7 @@
 
 1. **TekkaGB 與貢獻者** 開發了 [Diva Mod Manager](https://github.com/TekkaGB/DivaModManager)。原作提供模組管理與下載的基礎。
 2. **Enomoto（enomoto-r02）與貢獻者** 從原作 v1.3.1 延伸出 [DivaModManager-by-Enomoto](https://github.com/enomoto-r02/DivaModManager-by-Enomoto)，增加多選、排序、篩選與多項修正。詳見[上游原始說明](dmm/README.md)。
-3. **rray1003** 維護這個獨立分支，直接基於 Enomoto 1.3.1.35 的 [0d3e5f7](https://github.com/enomoto-r02/DivaModManager-by-Enomoto/tree/0d3e5f78b56f5a85c360dd696b6b1c5e76271bd1)。2026-12-24 以 AI 協助修改下載、解壓、掃描、安裝、更新、提示和存檔保護流程。2026-12-25 公開版更換圖示、預覽及載入圖，補充授權與打包文件。
+3. **rray1003** 維護這個獨立分支，直接基於 Enomoto 1.3.1.35 的 [0d3e5f7](https://github.com/enomoto-r02/DivaModManager-by-Enomoto/tree/0d3e5f78b56f5a85c360dd696b6b1c5e76271bd1)。2026-12-24 以 AI 協助修改下載、解壓、掃描、安裝、更新、提示和存檔保護流程。2026-12-25 公開版還原原版圖示、預覽及載入圖，補充授權與打包文件。
 
 本專案與 SEGA、Crypton Future Media、原作及上游維護者、模組網站均無官方隸屬或背書關係。請將此分支的問題回報到[本專案 Issues](https://github.com/rray1003/Safe-Diva-Mod-Manager/issues)，並移除帳號、個人路徑和存檔內容。
 
@@ -36,7 +36,7 @@
 
 管理器與本分支修改依 [GNU GPL 第 3 版](LICENSE) 提供，無任何擔保。再散布時請保留作者、授權和修改日期，並依 GPL 提供對應原始碼。第三方元件保留各自條款。原始碼與建置腳本見對應版本標籤及安裝目錄的 SafeDivaModManager-source.zip。
 
-僅供管理有權使用的模組與備份個人存檔。未附遊戲本體、角色立繪、音樂、DLC、玩家存檔或第三方模組。遊戲、角色、服務名稱及商標歸各權利人所有，僅用於說明相容性及來源。模組下載或再散布須另遵守作者與平台條款。
+僅供管理有權使用的模組與備份個人存檔。未附遊戲本體、音樂、DLC、玩家存檔或第三方模組。遊戲、角色、服務名稱及商標歸各權利人所有，僅用於說明相容性及來源。模組下載或再散布須另遵守作者與平台條款。
 
 下載 `Safe-Diva-Mod-Manager-Setup.exe` 後，請用 `SHA256SUMS.txt` 核對雜湊。
 
@@ -83,9 +83,9 @@
 
 [繁體中文](#zh-tw) · [English](#en) · [日本語](#ja)
 
-## English · Safe Diva Mod Manager 1.7.2
+## English · Safe Diva Mod Manager 1.7.3
 
-1.7.2 restores the original star icon and checks for locked files before upgrading.
+1.7.3 restores all original Enomoto icons, previews and loading graphics.
 
 Choose Traditional Chinese, English or Japanese in Options and restart. Click Translate and approve the optional Qwen3-1.7B and engine download (about 1.87 GB) for offline translation. Check the original. Compatibility checks compare conflicting DLL builds, song IDs with different audio and declared serious conflicts. Startup checks this fork’s GitHub Releases. Updates download automatically, verify signatures, install when idle and restart the manager. Disable in Options.
 
@@ -139,21 +139,21 @@ Before mod installation or updates, checks look for save paths, possible deletio
 
 ### Project history and rights
 
-[TekkaGB and contributors](https://github.com/TekkaGB/DivaModManager) created the original manager and download features. [Enomoto and contributors](dmm/README.md) extended v1.3.1 with multiple selection, sorting, filtering and fixes. **rray1003** maintains this independent fork of [Enomoto 1.3.1.35](https://github.com/enomoto-r02/DivaModManager-by-Enomoto/tree/0d3e5f78b56f5a85c360dd696b6b1c5e76271bd1). AI-assisted changes on 2026-12-24 covered downloads, extraction, scanning, installation, updates, prompts, authentication and save protection. On 2026-12-25 the public build replaced icons, previews and loading graphics and expanded licensing and packaging documentation.
+[TekkaGB and contributors](https://github.com/TekkaGB/DivaModManager) created the original manager and download features. [Enomoto and contributors](dmm/README.md) extended v1.3.1 with multiple selection, sorting, filtering and fixes. **rray1003** maintains this independent fork of [Enomoto 1.3.1.35](https://github.com/enomoto-r02/DivaModManager-by-Enomoto/tree/0d3e5f78b56f5a85c360dd696b6b1c5e76271bd1). AI-assisted changes on 2026-12-24 covered downloads, extraction, scanning, installation, updates, prompts, authentication and save protection. On 2026-12-25 the public build restored the original icons, previews and loading graphics and expanded licensing and packaging documentation.
 
 This fork has no official affiliation with or endorsement from SEGA, Crypton Future Media, upstream authors or mod sites. [Report issues here](https://github.com/rray1003/Safe-Diva-Mod-Manager/issues) after removing account details, personal paths and save contents.
 
 The manager and modifications are distributed under [GNU GPL v3](LICENSE) without warranty. Preserve credits, licenses and modification dates when redistributing and provide corresponding source as required by the GPL. See the release tag and installed `SafeDivaModManager-source.zip` for source and build scripts. Third-party terms remain in effect. See `Licenses/THIRD_PARTY.md` and `Licenses/notices` in the installation folder or the [English component list](THIRD_PARTY.md#en) for SharpCompress, 7-Zip, Inno Setup and other components.
 
-Use this tool for mods you have permission to use and for your personal saves. No game, character art, music, DLC, player saves or third-party mods are bundled. Names and trademarks belong to their owners and identify compatibility and sources. Follow each author's and platform's terms for downloads and redistribution.
+Use this tool for mods you have permission to use and for your personal saves. No game, music, DLC, player saves or third-party mods are bundled. Names and trademarks belong to their owners and identify compatibility and sources. Follow each author's and platform's terms for downloads and redistribution.
 
 <a id="ja"></a>
 
 [繁體中文](#zh-tw) · [English](#en) · [日本語](#ja)
 
-## 日本語 · Safe Diva Mod Manager 1.7.2
+## 日本語 · Safe Diva Mod Manager 1.7.3
 
-1.7.2 では元の星形アイコンを復元し、更新前にファイルのロックを確認します。
+1.7.3 では Enomoto 版のアイコン、プレビュー、読み込みアニメーションをすべて復元しました。
 
 オプションで繁体字中国語、英語、日本語を選んで再起動してください。初回の翻訳時に同意すると Qwen3-1.7B と実行用ファイル（約 1.87 GB）を取得します。以降はオフラインで翻訳できます。原文も確認してください。同名 DLL の相違、同じ楽曲 ID に対する異なる音源、明記された重大な競合を確認します。起動時に本フォークの更新を確認し、自動ダウンロードと署名検証後、待機時にインストールして管理ツールを再起動します。オプションで無効にできます。
 
@@ -207,10 +207,10 @@ MOD の導入・更新前に、セーブ先のパス、削除や上書きの可�
 
 ### 開発の経緯と権利関係
 
-[TekkaGB とコントリビューター](https://github.com/TekkaGB/DivaModManager) が原版の MOD 管理・ダウンロード機能を開発しました。[Enomoto とコントリビューター](dmm/README.md) は原版 v1.3.1 に複数選択、並べ替え、絞り込み、各種修正を加えました。**rray1003** が [Enomoto 版 1.3.1.35](https://github.com/enomoto-r02/DivaModManager-by-Enomoto/tree/0d3e5f78b56f5a85c360dd696b6b1c5e76271bd1) を基に本フォークを管理しています。2026 年 12 月 24 日に AI を活用してダウンロード、展開、スキャン、導入、更新、通知、認証、セーブ保護を変更しました。翌 25 日に公開版のアイコン、プレビュー、読み込み画像を差し替え、ライセンスと配布手順の説明を追加しました。
+[TekkaGB とコントリビューター](https://github.com/TekkaGB/DivaModManager) が原版の MOD 管理・ダウンロード機能を開発しました。[Enomoto とコントリビューター](dmm/README.md) は原版 v1.3.1 に複数選択、並べ替え、絞り込み、各種修正を加えました。**rray1003** が [Enomoto 版 1.3.1.35](https://github.com/enomoto-r02/DivaModManager-by-Enomoto/tree/0d3e5f78b56f5a85c360dd696b6b1c5e76271bd1) を基に本フォークを管理しています。2026 年 12 月 24 日に AI を活用してダウンロード、展開、スキャン、導入、更新、通知、認証、セーブ保護を変更しました。翌 25 日に原版のアイコン、プレビュー、読み込み画像を復元し、ライセンスと配布手順の説明を追加しました。
 
 SEGA、クリプトン・フューチャー・メディア、原作者、上流の開発者、MOD 配信サイトから公式の承認や推奨を受けているものではありません。このフォークの不具合はアカウント情報、個人用パス、セーブ内容を除いて[本プロジェクトの Issues](https://github.com/rray1003/Safe-Diva-Mod-Manager/issues) にご報告ください。
 
 管理ツールと本フォークの変更部分は [GNU GPL 第 3 版](LICENSE) に基づき無保証で提供します。再配布時は作者名、ライセンス、変更日を保持し、GPL に従って対応するソースコードを提供してください。ソースコードとビルドスクリプトはリリースタグとインストール先の `SafeDivaModManager-source.zip` にあります。SharpCompress、7-Zip、Inno Setup などには各自の条件が適用されます。[日本語の構成要素一覧](THIRD_PARTY.md#ja) とインストール先の `Licenses/THIRD_PARTY.md`、`Licenses/notices` を参照してください。
 
-利用権限のある MOD の管理と個人のセーブデータのバックアップにお使いください。ゲーム本体、キャラクター画像、音楽、DLC、プレイヤーのセーブデータ、第三者の MOD は同梱していません。名称と商標は各権利者に帰属し、互換性と出典を示すために使用しています。ダウンロードと再配布には各作者およびサイトの条件が適用されます。
+利用権限のある MOD の管理と個人のセーブデータのバックアップにお使いください。ゲーム本体、音楽、DLC、プレイヤーのセーブデータ、第三者の MOD は同梱していません。名称と商標は各権利者に帰属し、互換性と出典を示すために使用しています。ダウンロードと再配布には各作者およびサイトの条件が適用されます。
