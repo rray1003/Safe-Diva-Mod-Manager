@@ -4,7 +4,9 @@
 
 [繁體中文](#zh-tw) · [English](#en) · [日本語](#ja)
 
-## 繁體中文 · Safe Diva Mod Manager 1.7.1
+## 繁體中文 · Safe Diva Mod Manager 1.7.2
+
+1.7.2 還原原版八角星圖示，覆蓋安裝前會檢查檔案能否替換。
 
 安裝及防護介面可切換繁中、英文、日文。選項中變更語言後請重新啟動。首次按翻譯並同意後才下載 Qwen3-1.7B 和運算元件（共約 1.87 GB），後續可離線使用，請核對原文。相容性檢查會比對兩個模組的同名 DLL 版本、同一歌曲 ID 的相異音訊與明列重大衝突。啟動時檢查防護版 GitHub 更新，自動下載、驗證簽章、安裝並重啟管理器。可在選項關閉。
 
@@ -81,7 +83,9 @@
 
 [繁體中文](#zh-tw) · [English](#en) · [日本語](#ja)
 
-## English · Safe Diva Mod Manager 1.7.1
+## English · Safe Diva Mod Manager 1.7.2
+
+1.7.2 restores the original star icon and checks for locked files before upgrading.
 
 Choose Traditional Chinese, English or Japanese in Options and restart. Click Translate and approve the optional Qwen3-1.7B and engine download (about 1.87 GB) for offline translation. Check the original. Compatibility checks compare conflicting DLL builds, song IDs with different audio and declared serious conflicts. Startup checks this fork’s GitHub Releases. Updates download automatically, verify signatures, install when idle and restart the manager. Disable in Options.
 
@@ -147,7 +151,9 @@ Use this tool for mods you have permission to use and for your personal saves. N
 
 [繁體中文](#zh-tw) · [English](#en) · [日本語](#ja)
 
-## 日本語 · Safe Diva Mod Manager 1.7.1
+## 日本語 · Safe Diva Mod Manager 1.7.2
+
+1.7.2 では元の星形アイコンを復元し、更新前にファイルのロックを確認します。
 
 オプションで繁体字中国語、英語、日本語を選んで再起動してください。初回の翻訳時に同意すると Qwen3-1.7B と実行用ファイル（約 1.87 GB）を取得します。以降はオフラインで翻訳できます。原文も確認してください。同名 DLL の相違、同じ楽曲 ID に対する異なる音源、明記された重大な競合を確認します。起動時に本フォークの更新を確認し、自動ダウンロードと署名検証後、待機時にインストールして管理ツールを再起動します。オプションで無効にできます。
 

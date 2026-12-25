@@ -1,8 +1,8 @@
 ﻿[Setup]
 AppId=SafeDivaModManager.DMM.Guard
 AppName=Safe Diva Mod Manager
-AppVersion=1.7.1
-AppVerName=Safe Diva Mod Manager 1.7.1
+AppVersion=1.7.2
+AppVerName=Safe Diva Mod Manager 1.7.2
 AppPublisher=Safe Diva Mod Manager
 DefaultDirName={localappdata}\Programs\Safe Diva Mod Manager
 DefaultGroupName=Safe Diva Mod Manager
@@ -12,7 +12,7 @@ PrivilegesRequired=lowest
 ArchitecturesAllowed=x64
 ArchitecturesInstallIn64BitMode=x64
 MinVersion=10.0.22621
-SetupIconFile=dmm\DivaModManager\Assets\safe.ico
+SetupIconFile=dmm\DivaModManager\Assets\miku.ico
 UninstallDisplayIcon={app}\Safe Diva Mod Manager.exe
 WizardStyle=modern
 #ifdef LocalSign
@@ -21,19 +21,23 @@ SignedUninstaller=yes
 #endif
 Compression=lzma2/fast
 SolidCompression=yes
-OutputDir=..\..\outputs\v1.7.1
+OutputDir=..\..\outputs\v1.7.2
 OutputBaseFilename=Safe-Diva-Mod-Manager-Setup
 ChangesAssociations=yes
-CloseApplications=no
+CloseApplications=yes
+CloseApplicationsFilter=*.exe,*.dll
 RestartApplications=no
 VersionInfoDescription=Safe Diva Mod Manager 安裝程式
-VersionInfoVersion=1.7.1.0
+VersionInfoVersion=1.7.2.0
 ShowLanguageDialog=yes
 [Languages]
 Name: "chinesetraditional"; MessagesFile: "ChineseTraditional.isl"; InfoBeforeFile: "Readme-TW.txt"
 Name: "english"; MessagesFile: "compiler:Default.isl"; InfoBeforeFile: "Readme-EN.txt"
 Name: "japanese"; MessagesFile: "compiler:Languages\Japanese.isl"; InfoBeforeFile: "Readme-JP.txt"
 [CustomMessages]
+chinesetraditional.SDLocked=無法替換 %1。請關閉所有 Safe Diva Mod Manager 視窗後重試。若仍失敗，請檢查安裝資料夾的寫入權限。Windows 錯誤 %2。
+english.SDLocked=Cannot replace %1. Close all Safe Diva Mod Manager windows and retry. If this persists, check write access to the installation folder. Windows error %2.
+japanese.SDLocked=%1 を置き換えられません。Safe Diva Mod Manager をすべて終了し、再試行してください。解決しない場合はインストール先の書き込み権限を確認してください。Windows エラー %2。
 chinesetraditional.SDDesktop=建立 Safe Diva Mod Manager 桌面捷徑
 english.SDDesktop=Create a Safe Diva Mod Manager desktop shortcut
 japanese.SDDesktop=デスクトップにショートカットを作成
@@ -102,6 +106,27 @@ begin
       CloseHandle(Parent);
     end else Result := DLLGetLastError=87;
   end;
+end;
+function OpenExistingFile(Name: string; Access, Share, Security, Disposition, Flags, Template: LongWord): THandle;
+  external 'CreateFileW@kernel32.dll stdcall';
+function CheckReplacement(Name: string): string;
+var Path: string; H: THandle; Err: Integer;
+begin
+  Result := '';
+  Path := ExpandConstant('{app}\')+Name;
+  if not FileExists(Path) then exit;
+  // Request write and delete access without modifying the existing file.
+  H := OpenExistingFile(Path,$40010000,7,0,3,0,0);
+  if H = THandle(-1) then begin
+    Err := DLLGetLastError;
+    Result := FmtMessage(CustomMessage('SDLocked'), [Path,IntToStr(Err)]);
+  end else CloseHandle(H);
+end;
+function PrepareToInstall(var NeedsRestart: Boolean): string;
+begin
+  Result := CheckReplacement('Accessibility.dll');
+  if Result='' then Result := CheckReplacement('Safe Diva Mod Manager.exe');
+  if Result='' then Result := CheckReplacement('DivaModManager.dll');
 end;
 function Handler: string;
 begin

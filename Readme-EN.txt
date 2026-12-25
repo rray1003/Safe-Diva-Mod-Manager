@@ -1,4 +1,4 @@
-﻿Safe Diva Mod Manager 1.7.1
+﻿Safe Diva Mod Manager 1.7.2
 
 Windows 11 22H2+ x64 with Microsoft Defender. Click Translate and approve the optional Qwen3-1.7B and engine download (about 1.87 GB) for offline translation. Switch languages in Options and restart. Machine translations may be incorrect. Check installation order and save instructions against the original. Checks include conflicting DLL builds, song audio IDs and declared serious conflicts. No guarantee of compatibility. Startup checks this fork’s GitHub releases. Updates download automatically, verify signatures, install when idle and restart the manager. Disable in Options.
 
