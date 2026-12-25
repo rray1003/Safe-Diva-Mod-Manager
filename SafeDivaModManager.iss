@@ -1,8 +1,8 @@
-﻿[Setup]
+[Setup]
 AppId=SafeDivaModManager.DMM.Guard
 AppName=Safe Diva Mod Manager
-AppVersion=1.7.4
-AppVerName=Safe Diva Mod Manager 1.7.4
+AppVersion=1.7.5
+AppVerName=Safe Diva Mod Manager 1.7.5
 AppPublisher=Safe Diva Mod Manager
 DefaultDirName={localappdata}\Programs\Safe Diva Mod Manager
 DefaultGroupName=Safe Diva Mod Manager
@@ -21,14 +21,14 @@ SignedUninstaller=yes
 #endif
 Compression=lzma2/fast
 SolidCompression=yes
-OutputDir=..\..\outputs\v1.7.4
+OutputDir=..\..\outputs\v1.7.5
 OutputBaseFilename=Safe-Diva-Mod-Manager-Setup
 ChangesAssociations=yes
 CloseApplications=yes
 CloseApplicationsFilter=*.exe,*.dll
 RestartApplications=no
 VersionInfoDescription=Safe Diva Mod Manager 安裝程式
-VersionInfoVersion=1.7.4.0
+VersionInfoVersion=1.7.5.0
 ShowLanguageDialog=yes
 [Languages]
 Name: "chinesetraditional"; MessagesFile: "ChineseTraditional.isl"; InfoBeforeFile: "Readme-TW.txt"

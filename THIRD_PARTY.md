@@ -1,6 +1,6 @@
 # Safe Diva Mod Manager · Credits
 
-2026-12-25 · 1.7.4 · 本機翻譯與三語介面、相容性檢查、更新驗證 / Local translation, multilingual UI, compatibility and release verification / オフライン翻訳、多言語 UI、互換性検査、更新検証
+2026-12-25 · 1.7.5 · 本機翻譯與三語介面、相容性檢查、更新驗證 / Local translation, multilingual UI, compatibility and release verification / オフライン翻訳、多言語 UI、互換性検査、更新検証
 
 - [Diva Mod Manager · miku.ico](https://github.com/enomoto-r02/DivaModManager-by-Enomoto/blob/0d3e5f78b56f5a85c360dd696b6b1c5e76271bd1/DivaModManager/Assets/miku.ico) · TekkaGB / Enomoto & contributors · 原版八角星圖示，未修改 / Original eight-point star icon, unmodified / オリジナルの八芒星アイコン（改変なし） · [Upstream license](dmm/LICENSE)
 - [Qwen3-1.7B-Q8_0.gguf](https://huggingface.co/Qwen/Qwen3-1.7B-GGUF/tree/90862c4b9d2787eaed51d12237eafdfe7c5f6077) · Qwen Team · optional on-demand download, unmodified model · [Apache 2.0](notices/Qwen3.txt)
@@ -13,7 +13,7 @@
 
 [繁體中文](#zh-tw) · [English](#en) · [日本語](#ja)
 
-## 來源與第三方權利聲明 · v1.7.4
+## 來源與第三方權利聲明 · v1.7.5
 
 管理器程式依 GNU GPL v3 發布。原作者及所有貢獻者保有各自權利。2026-12-24 至 25 由 rray1003 維護的修改涉及下載與前置模組、隔離解壓、安全掃描、封鎖、驗證、存檔、相容性提示、測試、圖像及安裝程式。此分支自行負責變更。上游歷史文件中舊版本號和通用範本僅供追溯，下列清單對應本次發行。
 
@@ -48,7 +48,7 @@
 
 [繁體中文](#zh-tw) · [English](#en) · [日本語](#ja)
 
-## Credits and third-party notices · v1.7.4
+## Credits and third-party notices · v1.7.5
 
 The manager is distributed under GNU GPL v3. The original authors and contributors retain their rights. On 24–25 December 2026, rray1003's fork changed downloads, dependency handling, isolated extraction, scanning, blocking, authentication, save protection, compatibility warnings, tests, graphics and setup. This fork is responsible for those changes. Historical upstream version numbers and templates are retained for reference. The table covers this release.
 
@@ -83,7 +83,7 @@ The manager is distributed under GNU GPL v3. The original authors and contributo
 
 [繁體中文](#zh-tw) · [English](#en) · [日本語](#ja)
 
-## クレジットと第三者の権利表示 · v1.7.4
+## クレジットと第三者の権利表示 · v1.7.5
 
 管理ツールは GNU GPL 第 3 版に基づいて配布します。原作者と各コントリビューターはそれぞれの権利を保持します。2026 年 12 月 24～25 日に rray1003 が管理する本フォークで、ダウンロード、前提 MOD、隔離領域への展開、スキャン、ブロック、認証、セーブ保護、互換性の警告、テスト、画像、インストーラーを変更しました。変更に関する責任は本フォークが負います。上流の旧バージョン表記と汎用テンプレートは履歴の参照用に残しています。今回の配布内容は下表のとおりです。
 
