@@ -16,7 +16,6 @@ def emblem():
     g.line([(152,238),(228,314),(360,174)],ink,42,joint="curve")
     return im
 badge=emblem()
-badge.save(assets/"safe.ico",sizes=[(n,n) for n in (16,20,24,32,40,48,64,128,256)])
 for filename,caption in [("preview","MOD LIBRARY"),("preview_enomoto","MOD LIBRARY"),("noimage","NO PREVIEW")]:
     im=Image.new("RGB",(960,540),ink)
     g=ImageDraw.Draw(im)

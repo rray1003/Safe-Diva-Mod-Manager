@@ -42,12 +42,12 @@ if($LASTEXITCODE){throw 'package failed'}
 
 
 if($env:SDMM_SIGNING_CERT){
-    $setup=(Resolve-Path ..\..\outputs\v1.7.1\Safe-Diva-Mod-Manager-Setup.exe).Path
+    $setup=(Resolve-Path ..\..\outputs\v1.7.2\Safe-Diva-Mod-Manager-Setup.exe).Path
     $hash=(Get-FileHash $setup).Hash
     $cert=Get-Item -LiteralPath "Cert:\CurrentUser\My\$env:SDMM_SIGNING_CERT"
     $rsa=[System.Security.Cryptography.X509Certificates.RSACertificateExtensions]::GetRSAPrivateKey($cert)
     try{
-        $payload=[Text.Encoding]::ASCII.GetBytes("SDMM|1.7.1|$hash")
+        $payload=[Text.Encoding]::ASCII.GetBytes("SDMM|1.7.2|$hash")
         $sig=$rsa.SignData($payload,[Security.Cryptography.HashAlgorithmName]::SHA256,[Security.Cryptography.RSASignaturePadding]::Pkcs1)
         [IO.File]::WriteAllBytes("$setup.sig",$sig)
     } finally {$rsa.Dispose()}
