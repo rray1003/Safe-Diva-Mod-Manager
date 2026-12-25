@@ -24,12 +24,12 @@
                             <Setter Property="BorderBrush" TargetName="border" Value="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}"/>
                         </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter Property="Background" TargetName="border" Value="#115F58"/>
-                            <Setter Property="BorderBrush" TargetName="border" Value="#115F58"/>
+                            <Setter Property="Background" TargetName="border" Value="#6CB4EE"/>
+                            <Setter Property="BorderBrush" TargetName="border" Value="#6CB4EE"/>
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
-                            <Setter Property="Background" TargetName="border" Value="#115F58"/>
-                            <Setter Property="BorderBrush" TargetName="border" Value="#115F58"/>
+                            <Setter Property="Background" TargetName="border" Value="#6CB4EE"/>
+                            <Setter Property="BorderBrush" TargetName="border" Value="#6CB4EE"/>
                         </Trigger>
                         <Trigger Property="ToggleButton.IsChecked" Value="True">
                             <Setter Property="Background" TargetName="border" Value="#FFBCDDEE"/>
