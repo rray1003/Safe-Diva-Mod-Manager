@@ -6,8 +6,8 @@
     <Product>Safe Diva Mod Manager</Product>
     <Title>Safe Diva Mod Manager</Title>
     <Description>Safe Diva Mod Manager · Diva Mod Manager 防護版</Description>
-    <Version>1.7.4</Version>
-    <FileVersion>1.7.4.0</FileVersion>
+    <Version>1.7.5</Version>
+    <FileVersion>1.7.5.0</FileVersion>
     <RootNamespace>DivaModManager</RootNamespace>
     <SatelliteResourceLanguages>en;ja;zh-Hant</SatelliteResourceLanguages>
     <UseWPF>true</UseWPF>

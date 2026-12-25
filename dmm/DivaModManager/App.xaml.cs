@@ -1,4 +1,4 @@
-﻿using DivaModManager.Common.Config;
+using DivaModManager.Common.Config;
 using DivaModManager.Common.Helpers;
 using DivaModManager.Common.MessageWindow;
 using DivaModManager.Features.Debug;
@@ -28,10 +28,58 @@ namespace DivaModManager
         [return: MarshalAs(UnmanagedType.Bool)]
         static extern bool SetWindowPos(IntPtr hWnd, IntPtr hWndInsertAfter, int X, int Y, int cx, int cy, uint uFlags);
 
+        private delegate bool EnumWindowsProc(IntPtr hWnd, IntPtr lParam);
+
+        [DllImport("user32.dll")]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        static extern bool EnumWindows(EnumWindowsProc lpEnumFunc, IntPtr lParam);
+
+        [DllImport("user32.dll")]
+        static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint lpdwProcessId);
+
+        [DllImport("user32.dll")]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        static extern bool IsWindowVisible(IntPtr hWnd);
+
+        [DllImport("user32.dll")]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        static extern bool IsIconic(IntPtr hWnd);
+
+        [DllImport("user32.dll")]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        static extern bool IsZoomed(IntPtr hWnd);
+
+        [DllImport("user32.dll")]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
+
+        [DllImport("user32.dll")]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        static extern bool SetForegroundWindow(IntPtr hWnd);
+
+        [DllImport("user32.dll")]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        static extern bool GetWindowRect(IntPtr hWnd, out RECT lpRect);
+
+        [DllImport("user32.dll")]
+        static extern int GetSystemMetrics(int nIndex);
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct RECT
+        {
+            public int Left;
+            public int Top;
+            public int Right;
+            public int Bottom;
+        }
+
         // 定義定数
         const uint SWP_NOSIZE = 0x0001;
         const uint SWP_SHOWWINDOW = 0x0040;
         const uint SWP_NOZORDER = 0x0004;
+        const int SW_RESTORE = 9;
+        const int SM_CXSCREEN = 0;
+        const int SM_CYSCREEN = 1;
 
         //public App()
         //{
@@ -148,9 +196,47 @@ namespace DivaModManager
                 MainWindow = mw;
                 mw.Show();
             }
+            else if (noneOtherProcess > 0)
+            {
+                Logger.WriteLine($"App.OnStartup End (other instance already running).", LoggerType.Debug, dump: args);
+                Environment.Exit(0);
+            }
             Logger.WriteLine($"App.OnStartup End.", LoggerType.Debug, dump: args);
         }
 
+        private static string TryGetProcessFileName(Process p)
+        {
+            try
+            {
+                return p.MainModule?.FileName;
+            }
+            catch
+            {
+                return null;
+            }
+        }
+
+        private static List<Process> GetOtherRunningProcesses()
+        {
+            List<Process> otherProsessList = new();
+            Process currentProcess = Process.GetCurrentProcess();
+            string currentFileName = TryGetProcessFileName(currentProcess);
+            if (string.IsNullOrEmpty(currentFileName))
+            {
+                return otherProsessList;
+            }
+
+            foreach (var p in Process.GetProcessesByName(currentProcess.ProcessName))
+            {
+                if (p.Id != currentProcess.Id &&
+                    string.Equals(TryGetProcessFileName(p), currentFileName, StringComparison.OrdinalIgnoreCase))
+                {
+                    otherProsessList.Add(p);
+                }
+            }
+
+            return otherProsessList;
+        }
 
         public static int IsAlreadyRunningOtherProcess(bool killOtherProccess = true, [CallerMemberName] string caller = "")
         {
@@ -158,35 +244,12 @@ namespace DivaModManager
             string ParamInfo = $"caller:{caller}, id:{Thread.CurrentThread.ManagedThreadId}, Global.IsMainWindowLoaded:{Global.IsMainWindowLoaded}, Global.IsModGridLoaded:{Global.IsModGridLoaded}";
             //Logger.WriteLine(string.Join(" ", MeInfo, $"Start."), LoggerType.Debug, param: ParamInfo);
 
-            List<Process> otherProsessList = new();
-
-            // Getting collection of process  
-            Process currentProcess = Process.GetCurrentProcess();
-
-            // Check with other process already running   
-            foreach (var p in Process.GetProcesses())
+            List<Process> otherProsessList = GetOtherRunningProcesses();
+            if (otherProsessList.Count > 0 && killOtherProccess)
             {
-                // Check running process
-                if (p.Id != currentProcess.Id)
+                if (KilledAlreadyRunningOtherProcess(caller))
                 {
-                    if (p.ProcessName.Equals(currentProcess.ProcessName))
-                    {
-                        if (p.MainModule.FileName.Equals(currentProcess.MainModule.FileName))
-                        {
-
-                            if (killOtherProccess)
-                            {
-                                if (!KilledAlreadyRunningOtherProcess(caller))
-                                {
-                                    otherProsessList.Add(p);
-                                }
-                            }
-                            else
-                            {
-                                otherProsessList.Add(p);
-                            }
-                        }
-                    }
+                    return 0;
                 }
             }
 
@@ -201,66 +264,73 @@ namespace DivaModManager
             //Logger.WriteLine(string.Join(" ", MeInfo, $"Start."), LoggerType.Debug, param: ParamInfo);
 
             var ret = true;
-            List<Process> otherProsessList = new();
-
-            // Getting collection of process  
-            Process currentProcess = Process.GetCurrentProcess();
-
-            // Check with other process already running   
-            foreach (var p in Process.GetProcesses())
-            {
-                // Check running process
-                if (p.Id != currentProcess.Id)
-                {
-                    if (p.ProcessName.Equals(currentProcess.ProcessName))
-                    {
-                        if (p.MainModule.FileName.Equals(currentProcess.MainModule.FileName))
-                        {
-                            otherProsessList.Add(p);
-                        }
-                    }
-                }
-            }
+            List<Process> otherProsessList = GetOtherRunningProcesses();
             if (otherProsessList.Count != 0)
             {
                 var dumpStr = ObjectDumper.Dump(otherProsessList, "otherProsessList");
                 var paramStr = $"[otherProsessList.Count:{otherProsessList.Count}]";
                 Logger.WriteLine("", LoggerType.Debug, param: paramStr, dump: dumpStr);
+                var cnt = 0;
                 foreach (Process p in otherProsessList)
                 {
-                    var cnt = 0;
-                    if (otherProsessList.Count > 0)
+                    bool responding;
+                    try
                     {
-                        if (!p.Responding)
+                        if (p.HasExited)
                         {
-                            cnt++;
-                            var resMessageBox = MessageBox.Show($"DivaModManager by Enomoto ({cnt}) is already running but is not responding.\nDo you want to force quit it?", "Warning", MessageBoxButton.OKCancel, MessageBoxImage.Exclamation);
-                            if (resMessageBox == MessageBoxResult.OK)
+                            continue;
+                        }
+                        responding = p.Responding;
+                    }
+                    catch
+                    {
+                        continue;
+                    }
+
+                    if (!responding)
+                    {
+                        cnt++;
+                        var resMessageBox = MessageBox.Show($"DivaModManager by Enomoto ({cnt}) is already running but is not responding.\nDo you want to force quit it?", "Warning", MessageBoxButton.OKCancel, MessageBoxImage.Exclamation);
+                        if (resMessageBox == MessageBoxResult.OK)
+                        {
+                            try
                             {
-                                try
-                                {
-                                    p.Kill();
-                                }
-                                catch (Exception ex)
-                                {
-                                    MessageBox.Show($"Couldn't kill the process ({ex.Message})", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                                }
+                                p.Kill();
+                            }
+                            catch (Exception ex)
+                            {
+                                ret = false;
+                                MessageBox.Show($"Couldn't kill the process ({ex.Message})", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                             }
                         }
                         else
                         {
+                            ret = false;
+                        }
+                    }
+                    else
+                    {
+                        try
+                        {
+                            // 応答しているプロセスが存在する場合、アクティブにして画面内に移動
+                            ActiveAndMoveRunningProcess(p);
+                            Logger.WriteLine(string.Join(" ", MeInfo, "Other Process ActiveAndMoveRunningProcess."), LoggerType.Debug, param: ParamInfo);
+                            ret = false;
+                        }
+                        catch (ArgumentException)
+                        {
+                            // 応答しているプロセスが見つからなかった場合、killする
                             try
                             {
-                                // 応答しているプロセスが存在する場合、アクティブにして画面内に移動
-                                ActiveAndMoveRunningProcess(p);
-                                Logger.WriteLine(string.Join(" ", MeInfo, "Other Process ActiveAndMoveRunningProcess."), LoggerType.Debug, param: ParamInfo);
-                                ret = false;
-                            }
-                            catch (ArgumentException)
-                            {
-                                // 応答しているプロセスが見つからなかった場合、killする
-                                p.Kill();
+                                if (!p.HasExited)
+                                {
+                                    p.Kill();
+                                }
                                 Logger.WriteLine(string.Join(" ", MeInfo, "Other Process Killed."), LoggerType.Debug, param: ParamInfo);
+                            }
+                            catch (Exception ex)
+                            {
+                                Logger.WriteLine(string.Join(" ", MeInfo, $"Other Process Kill skipped ({ex.Message})."), LoggerType.Debug, param: ParamInfo);
                             }
                         }
                     }
@@ -270,28 +340,91 @@ namespace DivaModManager
             return ret;
         }
 
+        private static IntPtr FindProcessWindowHandle(Process p)
+        {
+            try
+            {
+                p.Refresh();
+                if (p.HasExited)
+                {
+                    return IntPtr.Zero;
+                }
+
+                IntPtr mainWindowHandle = p.MainWindowHandle;
+                if (mainWindowHandle != IntPtr.Zero)
+                {
+                    return mainWindowHandle;
+                }
+            }
+            catch
+            {
+                return IntPtr.Zero;
+            }
+
+            uint targetPid = (uint)p.Id;
+            IntPtr foundHandle = IntPtr.Zero;
+            EnumWindows((hWnd, _) =>
+            {
+                GetWindowThreadProcessId(hWnd, out uint pid);
+                if (pid == targetPid && IsWindowVisible(hWnd))
+                {
+                    foundHandle = hWnd;
+                    return false;
+                }
+                return true;
+            }, IntPtr.Zero);
+
+            return foundHandle;
+        }
+
         private static void ActiveAndMoveRunningProcess(Process p)
         {
-            IntPtr mainWindowHandle = IntPtr.Zero;
-
             // 応答するが画面に表示されないプロセスはここでエラーになる
-            Microsoft.VisualBasic.Interaction.AppActivate(p.Id);
-            mainWindowHandle = p.MainWindowHandle;
-
-            if (mainWindowHandle != IntPtr.Zero)
+            IntPtr mainWindowHandle = FindProcessWindowHandle(p);
+            if (mainWindowHandle == IntPtr.Zero)
             {
-                //p.WaitForInputIdle();
+                throw new ArgumentException($"Process '{p.Id}' has no visible window.");
+            }
 
-                MessageBox.Show("DivaModManager by Enomoto is already running", "Warning", MessageBoxButton.OK, MessageBoxImage.Exclamation);
+            if (IsIconic(mainWindowHandle))
+            {
+                ShowWindow(mainWindowHandle, SW_RESTORE);
+            }
+            SetForegroundWindow(mainWindowHandle);
 
-                using MainWindow mainWindow = new();
-                var x = (SystemParameters.PrimaryScreenWidth / 2) - (mainWindow.MinWidth / 2);
-                var y = (SystemParameters.PrimaryScreenHeight / 2) - (mainWindow.MinHeight / 2);
+            MessageBox.Show("DivaModManager by Enomoto is already running", "Warning", MessageBoxButton.OK, MessageBoxImage.Exclamation);
+
+            if (IsIconic(mainWindowHandle))
+            {
+                ShowWindow(mainWindowHandle, SW_RESTORE);
+            }
+
+            if (!IsZoomed(mainWindowHandle))
+            {
+                int width = 1024;
+                int height = 576;
+                if (GetWindowRect(mainWindowHandle, out RECT rect))
+                {
+                    int rectWidth = rect.Right - rect.Left;
+                    int rectHeight = rect.Bottom - rect.Top;
+                    if (rectWidth > 0 && rectHeight > 0)
+                    {
+                        width = rectWidth;
+                        height = rectHeight;
+                    }
+                }
+
+                int screenWidth = GetSystemMetrics(SM_CXSCREEN);
+                int screenHeight = GetSystemMetrics(SM_CYSCREEN);
+                int x = Math.Max(0, (screenWidth - width) / 2);
+                int y = Math.Max(0, (screenHeight - height) / 2);
 
                 // ウィンドウを最前面に移動し、表示状態にする
                 // IntPtr.Zero後の引数が座標X、Y
-                SetWindowPos(mainWindowHandle, IntPtr.Zero, (int)x, (int)y, 0, 0, SWP_NOSIZE | SWP_NOZORDER);
+                SetWindowPos(mainWindowHandle, IntPtr.Zero, x, y, 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_SHOWWINDOW);
             }
+
+            SetForegroundWindow(mainWindowHandle);
         }
 
         private void App_Exit(object sender, EventArgs e)
