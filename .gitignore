@@ -11,3 +11,4 @@
 *.log
 .env
 signing-id.txt
+graphify-out/
