@@ -177,8 +177,8 @@ internal sealed class ModRequirements
                     row.Children.Add(btn);return btn;
                 }
                 var all=Add(Locale.T("一鍵下載全部"));
-                all.Background=new SolidColorBrush(Color.FromRgb(15,102,94));
-                all.Foreground=Brushes.White;
+                all.Background=new SolidColorBrush(Color.FromRgb(166,217,250));
+                all.Foreground=new SolidColorBrush(Color.FromRgb(16,44,67));
                 all.IsEnabled=missing.Count>0;
                 all.Click+=(_,_)=>{batch=true;dialog.DialogResult=true;};
                 var copy=Add(Locale.T("複製名稱"));

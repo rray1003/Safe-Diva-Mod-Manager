@@ -31,7 +31,7 @@ internal sealed class GuardDialog : Window
         WindowStartupLocation=WindowStartupLocation.CenterScreen;
         var body=new StackPanel{Margin=new Thickness(28,20,28,22)};
         Content=new ScrollViewer{Content=body,VerticalScrollBarVisibility=ScrollBarVisibility.Auto};
-        body.Children.Add(Line("Safe Diva Mod Manager     /     "+Locale.T("安裝前檢查"),14,"#146C67",true));
+        body.Children.Add(Line("Safe Diva Mod Manager     /     "+Locale.T("安裝前檢查"),14,"#295C82",true));
         body.Children.Add(Line(allow?Locale.T("模組含高風險檔案"):Locale.T("已停止安裝"),25,"#182C3E",true));
         body.Children.Add(Line(System.IO.Path.GetFileName(path),16,"#273E54",true));
         var evidence=Line(detail,14,"#7E3517");
@@ -111,7 +111,7 @@ internal sealed class GuardDialog : Window
         }
         if(allow)
         {
-            var proceed=ActionButton(Locale.T("無視警告繼續安裝"),"#205C63");
+            var proceed=ActionButton(Locale.T("無視警告繼續安裝"),"#294E6D");
             row.Children.Add(proceed);
             foreach (var option in options)
             {

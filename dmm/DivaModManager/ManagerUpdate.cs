@@ -14,7 +14,6 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
-using System.Windows.Shapes;
 using System.Windows.Threading;
 using static DivaModManager.Locale;
 
@@ -100,7 +99,7 @@ internal sealed class ManagerUpdate
             Text=$"Safe Diva Mod Manager {current.ToString(3)} → {latest.Version} ({latest.Size/1e6:F0} MB)",
             FontSize=15,
             FontWeight=FontWeights.SemiBold,
-            Foreground=Ink("#7CE0D6"),
+            Foreground=Ink("#A6D9FA"),
             TextWrapping=TextWrapping.Wrap,
             Margin=new Thickness(0,0,0,10)
         });
@@ -133,14 +132,14 @@ internal sealed class ManagerUpdate
         var update=new Button{
             Content=Pick("更新","Update","更新"),
             Style=null,
-            Background=Ink("#146C67"),
-            Foreground=Brushes.White,
+            Background=Ink("#A6D9FA"),
+            Foreground=Ink("#102C43"),
             BorderThickness=new Thickness(0),
             FontSize=14,
             FontWeight=FontWeights.SemiBold,
             Padding=new Thickness(20,8,20,8),
             MinWidth=92,
-            IsDefault=true,
+            IsDefault=false,
             Cursor=Cursors.Hand
         };
         void Decide(bool answer){
@@ -213,11 +212,21 @@ internal sealed class ManagerUpdate
     }
     void OnAutomaticChanged()
     {
-        if(!started||closed.IsCancellationRequested||!AutoCheckEnabled())return;
+        if(!started||closed.IsCancellationRequested)return;
+        if(!AutoCheckEnabled()){pendingPrompt=null;return;}
         owner.Dispatcher.BeginInvoke(()=>{if(AutoCheckEnabled()) _=Check(false);});
     }
-    static bool AutoCheckEnabled()=>Automatic && (Global.ConfigToml==null || Global.ConfigToml.DivaModManagerUpdateCheck);
+    bool AutoCheckEnabled()=>
+#if MODE_TESTS
+        TestFeed!=null ||
+#endif
+        Automatic && (Global.ConfigToml==null || Global.ConfigToml.DivaModManagerUpdateCheck);
     static Version CurrentVersion()=>Version.Parse(FileVersionInfo.GetVersionInfo(typeof(ManagerUpdate).Assembly.Location).FileVersion);
+#if MODE_TESTS
+    internal Func<Release> TestFeed;
+    internal Func<bool> TestLater;
+    internal void SetTestInterval(TimeSpan interval)=>timer.Interval=interval;
+#endif
     bool CanPromptNow()=>owner.IsVisible && owner.IsEnabled && owner.WindowState!=WindowState.Minimized;
     internal void SetAvailable(Release release)
     {
@@ -240,6 +249,9 @@ internal sealed class ManagerUpdate
     }
     async Task<Release> FetchLatest(HttpClient client,Version current,CancellationToken token)
     {
+#if MODE_TESTS
+        if(TestFeed!=null)return TestFeed();
+#endif
         using var request=new HttpRequestMessage(HttpMethod.Get,$"https://api.github.com/repos/{Repo}/releases/latest");
         if(!string.IsNullOrEmpty(lastEtag) && lastJson!=null)
             request.Headers.TryAddWithoutValidation("If-None-Match",lastEtag);
@@ -257,6 +269,9 @@ internal sealed class ManagerUpdate
     }
     bool AskUser(Version current,Release latest)
     {
+#if MODE_TESTS
+        if(TestLater!=null)return TestLater();
+#endif
         bool accepted=false;
         var dialog=BuildPrompt(owner,current,latest,answer=>accepted=answer);
         dialog.ShowDialog();
@@ -309,8 +324,8 @@ internal sealed class ManagerUpdate
                 if(manual)MessageBox.Show(owner,Pick("目前已是最新版。","You are up to date.","最新版です。"),"Safe Diva Mod Manager");
                 return;
             }
-            SetAvailable(latest);
             if(token.IsCancellationRequested||(!manual&&!AutoCheckEnabled()))return;
+            SetAvailable(latest);
             if(!manual){
                 if(dismissed!=null && latest.Version<=dismissed)return;
                 if(!CanPromptNow()){pendingPrompt=latest;return;}
@@ -337,7 +352,7 @@ internal sealed class ManagerUpdate
         string title=$"Safe Diva Mod Manager {latest.Version} ({latest.Size/1e6:F0} MB)";
         try{
             var label=new TextBlock{Text=title,Foreground=Brushes.White,HorizontalAlignment=HorizontalAlignment.Center,VerticalAlignment=VerticalAlignment.Top,Margin=new Thickness(0,16,0,0),FontSize=16};
-            var progress=new ProgressBar{Height=14,VerticalAlignment=VerticalAlignment.Center,Foreground=Brushes.Turquoise};
+            var progress=new ProgressBar{Height=14,VerticalAlignment=VerticalAlignment.Center,Foreground=Ink("#A6D9FA")};
             var cancel=new Button{Content=Pick("取消下載","Cancel download","ダウンロードを中止"),Style=null,HorizontalAlignment=HorizontalAlignment.Center,VerticalAlignment=VerticalAlignment.Bottom,Padding=new Thickness(18,6,18,6),Margin=new Thickness(0,0,0,8)};
             cancel.Click+=(_,_)=>stop.Cancel();
             layer=Overlay(progress,label,cancel);

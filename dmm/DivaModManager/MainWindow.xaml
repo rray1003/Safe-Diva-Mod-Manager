@@ -673,13 +673,15 @@
                                      Value="True">
                                         <Setter TargetName="Border"
                                         Property="Background"
-                                        Value="#115F58" />
+                                        Value="#D2EDFF" />
+                                        <Setter TargetName="ContentSite" Property="TextElement.Foreground" Value="#102C43" />
                                     </Trigger>
                                     <Trigger Property="IsSelected"
                                      Value="True">
                                         <Setter TargetName="Border"
                                         Property="Background"
-                                        Value="#115F58" />
+                                        Value="#A6D9FA" />
+                                        <Setter TargetName="ContentSite" Property="TextElement.Foreground" Value="#102C43" />
                                     </Trigger>
                                     <Trigger Property="IsEnabled"
                                      Value="False">
@@ -864,9 +866,9 @@
                                     </Style>
                                 </DataGrid.CellStyle>
                                 <DataGrid.Resources>
-                                    <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightBrushKey}" Color="#115F58"/>
+                                    <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightBrushKey}" Color="#294E6D"/>
                                     <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightTextBrushKey}" Color="#f2f2f2"/>
-                                    <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="#115F58" />
+                                    <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="#294E6D" />
                                     <Style BasedOn="{StaticResource {x:Type DataGridColumnHeader}}" TargetType="{x:Type DataGridColumnHeader}">
                                         <Setter Property="Background" Value="#303030" />
                                         <Setter Property="Foreground" Value="#f2f2f2"/>
@@ -951,7 +953,7 @@
                                             <Style TargetType="DataGridCell">
                                                 <Style.Triggers>
                                                     <DataTrigger Binding="{Binding IsCategoryHighlighted}" Value="true">
-                                                        <Setter Property="Foreground" Value="#52FF00" />
+                                                        <Setter Property="Foreground" Value="#A6D9FA" />
                                                     </DataTrigger>
                                                 </Style.Triggers>
                                             </Style>

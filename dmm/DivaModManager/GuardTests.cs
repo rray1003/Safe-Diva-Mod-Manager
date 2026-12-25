@@ -499,7 +499,7 @@ internal static class GuardTests
                 Is(Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(embedded))==assetDigest,"Original embedded "+assetPath);
             }
             var property=typeof(Locale).GetProperty("Code",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic);
-            Is(ManagerUpdate.CheckInterval>TimeSpan.Zero,"Periodic update interval configured");
+            Is(ManagerUpdate.CheckInterval==TimeSpan.FromMinutes(5),"Periodic update interval configured");
             foreach(var code in new[]{"EN","JP","TW"}){
                 property.SetValue(null,code);
                 var fake=new GuardDialog("example.zip","test",true,true,null,true,true);
@@ -513,6 +513,11 @@ internal static class GuardTests
                 Locale.Add(document,"Some description");
                 Is(document.Blocks.Count==2,"Translation control "+code);
                 var view=new MainWindow();
+                view.ModManagerTab.IsSelected=true;
+                view.ModManagerTab.ApplyTemplate();
+                var tabBorder=(Border)view.ModManagerTab.Template.FindName("Border",view.ModManagerTab);
+                var tabTitle=(ContentPresenter)view.ModManagerTab.Template.FindName("ContentSite",view.ModManagerTab);
+                Is(tabBorder.Background.ToString()=="#FFA6D9FA" && System.Windows.Documents.TextElement.GetForeground(tabTitle).ToString()=="#FF102C43","Baby blue active tab and dark text "+code);
                 var previewSource=WpfAnimatedGif.ImageBehavior.GetAnimatedSource(view.Preview) as BitmapImage;
                 Is(previewSource?.UriSource?.OriginalString.EndsWith("/Assets/preview_enomoto.png")==true && previewSource.PixelWidth>0,"Default Enomoto preview "+code);
                 Is(view.LaunchButton.Content.ToString()==Locale.Pick("啟動","Launch","起動"),"Main window "+code);
@@ -523,12 +528,49 @@ internal static class GuardTests
                     && promptButtons.Any(b=>(string)b.Content==Locale.Pick("稍後","Later","後で")),"Update prompt buttons "+code);
                 promptButtons.Single(b=>(string)b.Content==Locale.Pick("稍後","Later","後で")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 Is(decision==false,"Update prompt later decision "+code);
+                var acceptPrompt=ManagerUpdate.BuildPrompt(view,current,release,v=>decision=v);
+                var acceptButton=((StackPanel)((StackPanel)acceptPrompt.Content).Children[^1]).Children.OfType<Button>().Single(b=>(string)b.Content==Locale.Pick("更新","Update","更新"));
+                acceptButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                Is(decision==true && acceptButton.Background.ToString()=="#FFA6D9FA","Update acceptance and baby blue button "+code);
                 Is(view.OptionUpdateArrow.Visibility==Visibility.Collapsed,"Option arrow initially hidden "+code);
+                var updateIndicator=view.OptionGrid.Children.OfType<Button>().Select(x=>x.Content).OfType<StackPanel>().SelectMany(x=>x.Children.OfType<System.Windows.Shapes.Path>()).Single();
                 view.UpdateManager.SetAvailable(release);
+                Is(updateIndicator.Visibility==Visibility.Visible && ((SolidColorBrush)updateIndicator.Fill).Color==ManagerUpdate.ArrowColor,"Update button red arrow "+code);
                 Is(view.OptionUpdateArrow.Visibility==Visibility.Visible && ((SolidColorBrush)view.OptionUpdateArrow.Fill).Color==ManagerUpdate.ArrowColor,"Option red up arrow visible "+code);
                 view.UpdateManager.SetAvailable(null);
                 Is(view.OptionUpdateArrow.Visibility==Visibility.Collapsed,"Option arrow clears "+code);
             }
+            var timerOwner=new Window{Width=1,Height=1,Opacity=0,ShowActivated=false,ShowInTaskbar=false};
+            timerOwner.Show();
+            var updater=new ManagerUpdate(timerOwner,new Grid());
+            int polls=0, promptCount=0;
+            var nextRelease=release;
+            updater.TestFeed=()=>++polls==1?null:nextRelease;
+            updater.TestLater=()=>{promptCount++;return false;};
+            updater.SetTestInterval(TimeSpan.FromMilliseconds(40));
+            updater.Start();
+            Is(polls==1 && promptCount==0,"No update at startup");
+            for(int i=0;i<80 && polls<4;i++)await Task.Delay(25);
+            Is(polls>=4 && promptCount==1 && updater.Available==release,"While open detects new release, Later keeps badge without repeat");
+            await updater.Check(true);
+            Is(promptCount==2,"Manual check reopens a deferred prompt");
+            nextRelease=release with {Version=new Version(1,9,0)};
+            for(int i=0;i<80 && promptCount<3;i++)await Task.Delay(25);
+            Is(promptCount==3 && updater.Available==nextRelease,"Newer version prompts again");
+            timerOwner.WindowState=WindowState.Minimized;
+            nextRelease=release with {Version=new Version(1,10,0)};
+            for(int i=0;i<80 && updater.Available!=nextRelease;i++)await Task.Delay(25);
+            Is(promptCount==3 && updater.Available==nextRelease,"Minimized window queues update");
+            timerOwner.WindowState=WindowState.Normal;
+            for(int i=0;i<80 && promptCount<4;i++)await Task.Delay(25);
+            Is(promptCount==4,"Restoring the window prompts for queued version");
+            nextRelease=null;
+            for(int i=0;i<80 && updater.Available!=null;i++)await Task.Delay(25);
+            Is(updater.Available==null,"Withdrawn update clears badge");
+            timerOwner.Close();
+            int pollsOnClose=polls;
+            await Task.Delay(125);
+            Is(polls==pollsOnClose,"Closed window stops update timer");
             File.AppendAllText(log,"DONE\n");
         }
         catch(Exception ex){File.AppendAllText(log,"FAIL "+ex.ToString());}

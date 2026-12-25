@@ -6,7 +6,7 @@
 
 ## 繁體中文 · Safe Diva Mod Manager 1.7.4
 
-1.7.4 新增自動更新提醒視窗：啟動時與開啟期間定期檢查新版本，發現更新時會自動跳出提示框，可選擇「更新」或「稍後」；選擇稍後會在選項頁面顯示紅色上升箭頭提醒。
+1.7.4 採用寶寶藍主題。預設啟動時與每 5 分鐘檢查更新。選「稍後」會在選項分頁和更新按鈕顯示紅色上箭頭，本次開啟期間同一版本不再自動彈窗。視窗最小化時，會等還原後再提示。
 
 安裝及防護介面可切換繁中、英文、日文。選項中變更語言後請重新啟動。首次按翻譯並同意後才下載 Qwen3-1.7B 和運算元件（共約 1.87 GB），後續可離線使用，請核對原文。相容性檢查會比對兩個模組的同名 DLL 版本、同一歌曲 ID 的相異音訊與明列重大衝突。啟動時與開啟期間會檢查防護版 GitHub 更新，發現新版本時跳出「更新 / 稍後」提示框，確認後下載、驗證簽章、安裝並重啟管理器。可在選項關閉。
 
@@ -85,7 +85,7 @@
 
 ## English · Safe Diva Mod Manager 1.7.4
 
-1.7.4 adds automatic update prompts on startup and periodically while the manager remains open: choose Update or Later, and a red upward arrow appears on the Option tab when an update is pending.
+1.7.4 uses baby blue accents. By default the manager checks at startup and every 5 minutes. Later leaves red arrows on the Options tab and update button without repeating the prompt for the same version in this session. When minimized, the prompt waits until the window is restored.
 
 Choose Traditional Chinese, English or Japanese in Options and restart. Click Translate and approve the optional Qwen3-1.7B and engine download (about 1.87 GB) for offline translation. Check the original. Compatibility checks compare conflicting DLL builds, song IDs with different audio and declared serious conflicts. Startup and periodic background checks monitor this fork’s GitHub Releases and prompt you to Update or defer Later; confirmed updates download, verify signatures, install when idle and restart the manager. Disable in Options.
 
@@ -153,7 +153,7 @@ Use this tool for mods you have permission to use and for your personal saves. N
 
 ## 日本語 · Safe Diva Mod Manager 1.7.4
 
-1.7.4 では起動時と起動中の定期確認で新しいバージョンを検知したときに「更新 / 後で」の通知ダイアログを自動表示し、「後で」を選ぶとオプションタブに赤い上向き矢印を表示します。
+1.7.4 ではベビーブルーを採用しました。初期設定では起動時と 5 分ごとに更新を確認します。「後で」を選ぶとオプションタブと更新ボタンに赤い上矢印が残り、次の起動まで同じ版の通知は繰り返しません。最小化中の通知は復元時に表示します。
 
 オプションで繁体字中国語、英語、日本語を選んで再起動してください。初回の翻訳時に同意すると Qwen3-1.7B と実行用ファイル（約 1.87 GB）を取得します。以降はオフラインで翻訳できます。原文も確認してください。同名 DLL の相違、同じ楽曲 ID に対する異なる音源、明記された重大な競合を確認します。起動時および起動中も定期的に本フォークの更新を確認し、「更新 / 後で」の通知を表示します。更新を選ぶと署名検証後、待機時にインストールして管理ツールを再起動します。オプションで無効にできます。
 

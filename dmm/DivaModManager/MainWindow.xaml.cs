@@ -1304,6 +1304,7 @@ namespace DivaModManager
 
                 // Update Checkボタンなら設定ファイルを参照しない
                 await managerUpdate.Check(true);
+                if (!IsLoaded) return;
                 Logger.WriteLine("Checking for DivaModManager by Enomoto update...", LoggerType.Info);
                 if (await DMMUpdater.CheckForDMMUpdate(new CancellationTokenSource()))
                     Close();    // DMMeDownloadで展開、手動更新のためCloseしない

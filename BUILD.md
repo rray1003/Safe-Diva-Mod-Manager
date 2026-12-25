@@ -29,4 +29,4 @@ Compatibility recognizes optional TOML [conflicts] entries keyed by mod name or 
 
 2026-12-25 (1.7.2): Restore upstream miku.ico and check existing files before upgrading. Test with Accessibility.dll locked and unlocked in an isolated folder.
 
-2026-12-25 (1.7.4): Periodic background release checks (with ETag) pop up an Update / Later dialog even while the manager remains open; deferring shows a red upward arrow on the Option tab and update button.
+2026-12-25 (1.7.4): Baby blue accents. Background release checks every five minutes (with ETag) pop up an Update / Later dialog even while the manager remains open; deferring shows a red upward arrow on the Option tab and update button.

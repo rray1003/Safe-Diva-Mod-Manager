@@ -93,8 +93,8 @@ internal static class Locale
     }
     internal static StackPanel Panel(string text)
     {
-        var panel=new StackPanel{Background=new SolidColorBrush(Color.FromRgb(27,47,53)),Margin=new Thickness(2)};
-        var button=new Button{Style=null,Background=new SolidColorBrush(Color.FromRgb(25,99,96)),Foreground=Brushes.White,BorderThickness=new Thickness(0),Padding=new Thickness(9,6,9,6),HorizontalContentAlignment=HorizontalAlignment.Left,FontSize=14};
+        var panel=new StackPanel{Background=new SolidColorBrush(Color.FromRgb(26,45,63)),Margin=new Thickness(2)};
+        var button=new Button{Style=null,Background=new SolidColorBrush(Color.FromRgb(166,217,250)),Foreground=new SolidColorBrush(Color.FromRgb(16,44,67)),BorderThickness=new Thickness(0),Padding=new Thickness(9,6,9,6),HorizontalContentAlignment=HorizontalAlignment.Left,FontSize=14};
         var detail=new TextBlock{TextWrapping=TextWrapping.Wrap,Foreground=Brushes.White,Margin=new Thickness(9),FontSize=15,Visibility=Visibility.Collapsed};
         panel.Children.Add(button);panel.Children.Add(detail);
         var start=Pick("顯示譯文 · 繁中","Show English translation","日本語訳を表示");

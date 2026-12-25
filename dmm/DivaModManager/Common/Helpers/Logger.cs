@@ -32,7 +32,7 @@ namespace DivaModManager.Common.Helpers
             switch (type)
             {
                 case LoggerType.Info:
-                    color = "#52FF00";
+                    color = "#A6D9FA";
                     header = "INFO";
                     break;
                 case LoggerType.Warning:

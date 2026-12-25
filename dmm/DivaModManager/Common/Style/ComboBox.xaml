@@ -71,7 +71,7 @@
                             Margin="10,3,23,3"
                             Focusable="True" 
                             Background="#FF3F3F3F"
-                            Foreground="Green"
+                            Foreground="#A6D9FA"
                             Visibility="Hidden"
                             IsReadOnly="{TemplateBinding IsReadOnly}"/>
                         <Popup 
@@ -140,7 +140,7 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsHighlighted" Value="true">
-                            <Setter TargetName="Border" Property="Background" Value="#115F58"/>
+                            <Setter TargetName="Border" Property="Background" Value="#294E6D"/>
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="false">
                             <Setter Property="Foreground" Value="#888888"/>
